@@ -42,43 +42,43 @@ printf( '%s', // WPCS: XSS ok.
 
 ## Available flags for whitelists
 
-### Escaping / XSS
+### Escaping / XSS (WPCS 2013-06-11 +)
 
 `// WPCS: XSS ok.`
 
-### Sanitization
+### Sanitization (WPCS 0.4.0+)
 
 `// WPCS: sanitization ok.`
 
-### Nonce verification / CSRF
+### Nonce verification / CSRF (WPCS 0.5.0+)
 
 `// WPCS: CSRF ok.`
 
-### Loose comparison
+### Loose comparison (WPCS 0.4.0+)
 
 `// WPCS: loose comparison ok.`
 
-### Overriding WordPress globals
+### Overriding WordPress globals (WPCS 0.3.0+)
 
 `// WPCS: override ok.`
 
-### Unprepared SQL
+### Unprepared SQL (WPCS 0.8.0+)
 
 `// WPCS: unprepared SQL ok.`
 
-### Use of superglobal
+### Use of superglobal (WPCS 0.3.0+)
 
 `// WPCS: input var okay.`
 
-### Direct database query*
+### Direct database query* (WPCS 0.3.0+)
 
 `// WPCS: db call ok.`
 
-### Database query without caching*
+### Database query without caching* (WPCS 0.3.0+)
 
 `// WPCS: cache ok.`
 
-### Slow taxonomy queries
+### Slow taxonomy queries (WPCS 0.10.0+)
 
 `// WPCS: tax_query ok.`
 
