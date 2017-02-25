@@ -121,7 +121,6 @@ Sniff | Property name | Property type | Available since: | Groups:
 `WordPress.PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
 `WordPress.PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `create_function`, `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
 `WordPress.PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
-// @todo REMOVE // `WordPress.PHP.RestrictedFunctions` | `exclude` | string | 0.11.0 | `eval`
 `WordPress.VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
 `WordPress.VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
 `WordPress.VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
