@@ -1,0 +1,634 @@
+# Customizable sniff properties.
+
+The behaviour of some sniffs can be changed by setting certain sniff properties in your ruleset.
+On this page you will find the properties used in the WPCS sniff library which are available for customization.
+
+For more information about changing sniff behaviour by customizing your ruleset and how on how to pass different types of values via the ruleset, please read the [PHPCS Annotated ruleset wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml).
+
+WPCS also uses a number of upstream PHPCS native sniffs. For a list of customizable sniff properties for these upstream sniffs, please see the [PHPCS Customisable Sniff Properties wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Customisable-Sniff-Properties).
+
+
+## Table of contents
+
+  * [Properties strongly recommended to be set](#properties-strongly-recommended-to-be-set)
+    + [Internationalization: setting your text domain](#internationalization-setting-your-text-domain)
+    + [Minimum WP version to check for usage of deprecated functions and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-and-function-parameters)
+    + [Themes: allow filename exceptions](#themes-allow-filename-exceptions)
+  * [Optional properties](#optional-properties)
+    + [Excluding a group of checks](#excluding-a-group-of-checks)
+      - [Existing exclusions](#existing-exclusions)
+    + [Disregard class file name rules](#disregard-class-file-name-rules)
+    + [Custom word delimiters in hook names](#custom-word-delimiters-in-hook-names)
+    + [Mixed case property name exceptions](#mixed-case-property-name-exceptions)
+    + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
+    + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
+    + [Control structures: blank lines after control structures](#control-structures-blank-lines-after-control-structures)
+    + [Control structures: space before colon in alternative syntax](#control-structures-space-before-colon-in-alternative-syntax)
+    + [Custom database query caching functions](#custom-database-query-caching-functions)
+    + [Custom input sanitization functions](#custom-input-sanitization-functions)
+    + [Input validation scope](#input-validation-scope)
+    + [XSS: Custom output escaping functions](#xss-custom-output-escaping-functions)
+    + [XSS: Custom printing functions](#xss-custom-printing-functions)
+    + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
+    + [Global variable overloads in unit tests](#global-variable-overloads-in-unit-tests)
+    + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
+  * [Optional, but discouraged properties](#optional-but-discouraged-properties)
+    + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
+    + [Error type for file system writes](#error-type-for-file-system-writes)
+
+
+
+## Properties strongly recommended to be set
+
+### Internationalization: setting your text domain
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.WP.I18n` | `text_domain` | array | 0.10.0
+
+The `WordPress.WP.I18n` sniff can optionally verify if all I18n function calls contain a `$text_domain` argument and whether the value of the `$text_domain` argument is valid. To execute this check one or more text-domains which should be considered valid **_must_** be provided in the `$text_domain` property in your custom ruleset.
+
+If this property is not set, these checks will be skipped.
+
+```xml
+<rule ref="WordPress.WP.I18n">
+	<properties>
+		<property name="text_domain" type="array" value="my-text-domain,tgmpa" />
+	</properties>
+</rule>
+```
+
+### Minimum WP version to check for usage of deprecated functions and function parameters
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
+`WordPress.WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.11.0
+
+The `WordPress.WP.DeprecatedFunctions` and `WordPress.WP.DeprecatedParameters` sniffs check for usage of deprecated WordPress functions and function parameters.
+
+For deprecations before the `minimum_supported_version` it will throw an error.
+For deprecations between the `minimum_supported_version` and the current release (inclusive), it will throw a warning.
+
+For example: the function `add_object_page()` was deprecated in WP 4.5. If usage of this function is detected, the sniff will throw an error if the `minimum_supported_version` is `4.6` or higher. It will throw a warning if the `minimum_supported_version` is `4.5` or lower.
+
+By default, the value of the `minimum_supported_version` property is set to three versions before the currently released WP version (disregarding patch releases).
+
+For example: at the time of writing, the latest released WP version is `4.7.2`, so the default value of the `minimum_supported_version` property is currently `4.4`.
+
+```xml
+<rule ref="WordPress.WP.DeprecatedFunctions">
+	<properties>
+		<property name="minimum_supported_version" value="4.0" />
+	</properties>
+</rule>
+```
+
+
+### Themes: allow filename exceptions
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.Files.FileName` | `is_theme` | bool | `false` | 0.11.0
+
+The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
+> Files should be named descriptively using lowercase letters. Hyphens should separate words.
+
+While this is true for most files, there are some typical exceptions to this rule in the [theme hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/), such as `taxonomy-{custom_taxonomy}.php` or `archive-{post_type}.php`.
+
+By default, those exceptions will *not* be taken into account and *will* trigger an error.
+
+If the project you're working on is a theme, you can set the `is_theme` property to `true` to allow theme hierarchy specific file name exceptions.
+
+```xml
+<rule ref="WordPress.Files.FileName">
+	<properties>
+		<property name="is_theme" value="true" />
+	</properties>
+</rule>
+```
+
+
+## Optional properties
+
+### Excluding a group of checks
+
+Sniff | Property name | Property type | Available since: | Groups:
+----- | ------------- | ------------- | ---------------- | -------
+`WordPress.DB.RestrictedClasses` | `exclude` | string | 0.10.0 | `mysql`
+`WordPress.DB.RestrictedFunctions` | `exclude` | string | 0.10.0 | `mysql`
+`WordPress.Functions.DontExtract` | `exclude` | string | 0.10.0 | `extract`
+`WordPress.PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
+`WordPress.PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `create_function`, `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
+`WordPress.PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
+// @todo REMOVE // `WordPress.PHP.RestrictedFunctions` | `exclude` | string | 0.11.0 | `eval`
+`WordPress.VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
+`WordPress.VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
+`WordPress.VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
+`WordPress.VIP.RestrictedFunctions` | `exclude` | string | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_term_link`, `get_page_by_path`, `get_page_by_title`, `get_term_by`, `get_category_by_slug`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `wp_get_post_terms`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_redirect`, `wp_is_mobile`
+`WordPress.VIP.RestrictedVariables` | `exclude` | string | 0.3.0 | `user_meta`, `cache_constraints`
+`WordPress.VIP.SessionFunctionsUsage` | `exclude` | string | 0.11.0 | `session`
+`WordPress.VIP.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
+`WordPress.VIP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
+`WordPress.WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`
+`WordPress.WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
+~~`WordPress.WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+~~`WordPress.WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+
+
+There are a number of sniffs which use groups of functions, classes, variable names or array keys as the basis for their checks. The grouping is normally based on functionality.
+
+For example: the `error_log` group in the `WordPress.PHP.DevelopmentFunctions` sniff, checks for a number of error handling related functions, such as `error_log()`, `var_dump()`, `print_r()`, `debug_backtrace()` and more.
+
+One sniff can handle the checks for an unlimited number of groups. The groups currently handled by each sniff are listed in the table above.
+
+The `exclude` property allows you to disable the checks for one or more groups, without disabling the sniff completely.
+
+To find out which group a particular function belongs to, have a look at the source code of the sniff or run PHPCS with the `-s` option to see the error codes. A code will look like `Standard.Category.Sniff.ErrorCode`. The group name will be the first part of the `errorCode`.
+
+The groups to be excluded should be provided as a comma-delimited string.
+
+```xml
+<!-- Exclude one group. -->
+<rule ref="WordPress.VIP.OrderByRand">
+	<properties>
+		<property name="exclude" value="orderby" />
+	</properties>
+</rule>
+
+<!-- Exclude several groups. -->
+<rule ref="WordPress.VIP.RestrictedFunctions">
+	<properties>
+		<property name="exclude" value="switch_to_blog,wp_remote_get,cookies" />
+	</properties>
+</rule>
+```
+
+If you don't want to disable a complete group, but only want to disable the message for _one particular check from a group_, you can use the `<exclude name="Standard.Category.Sniff.ErrorCode">` syntax in your ruleset.
+
+Note: If a sniff using this property only supplies one group, excluding that group will effectively disable the sniff. Using the `exclude` property rather than disabling the complete sniff, however, future proofs your ruleset for when more groups would be added to the sniff in the future.
+
+#### Existing exclusions
+
+The WordPress rulesets contain a limited set of existing exclusions:
+
+Ruleset | Sniff | Excluded groups
+------- | ----- | ---------------
+`WordPress-Extra` | `WordPress.PHP.DiscouragedPHPFunctions` | `create_function`
+`WordPress-VIP` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
+`WordPress` | `WordPress.PHP.DiscouragedPHPFunctions` | `create_function,obfuscation`
+
+If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use either the `WordPress-Extra`, `WordPress-VIP` or `WordPress` ruleset, it will overrule the existing exclusions.
+
+To maintain the WPCS native exclusions, you will need to add these to the value you set in your ruleset.
+
+```xml
+<rule ref="WordPress-Extra" />
+<rule ref="WordPress.PHP.DiscouragedFunctions">
+	<properties>
+		<property name="exclude" value="create_function,runtime_configuration" />
+	</properties>
+</rule>
+```
+
+
+### Disregard class file name rules
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.Files.FileName` | `strict_class_file_names` | bool | `true` | 0.11.0
+
+The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
+> Class file names should be based on the class name with class- prepended and the underscores in the class name replaced with hyphens.
+
+This rule applies to WP core, but you may want to deviate from it for personal projects.
+
+This check is turned on by default. To turn it off, set the `strict_class_file_names` property to `false`.
+
+```xml
+<rule ref="WordPress.Files.FileName">
+	<properties>
+		<property name="strict_class_file_names" value="false" />
+	</properties>
+</rule>
+```
+
+
+### Custom word delimiters in hook names
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.NamingConventions.ValidHookName` | `additionalWordDelimiters` | string | 0.10.0
+
+The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
+> Use lowercase letters in action and filter names. Separate words via underscores.
+
+Words in hook names should only be separated by underscores `_`. However, historically, in WordPress Core dashes `-` were used as well. Similarly there are well-known WordPress plugins and themes which use a different word separator in hook names.
+
+The `WordPress.NamingConventions.ValidHookName` sniff will - by default - only allow an underscore as a word separator. However, the `additionalWordDelimiters` property allows you to add one or more extra allowed word delimiters.
+
+Each character passed to the property will be treated as an extra allowed word delimiter.
+
+```xml
+<!-- Add one extra word delimiter. -->
+<rule ref="WordPress.NamingConventions.ValidHookName">
+	<properties>
+		<property name="additionalWordDelimiters" value="-"/>
+	</properties>
+</rule>
+
+<!-- Add several extra word delimiters. -->
+<rule ref="WordPress.NamingConventions.ValidHookName">
+	<properties>
+		<property name="additionalWordDelimiters" value="-/."/>
+	</properties>
+</rule>
+```
+
+
+### Mixed case property name exceptions
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.NamingConventions.ValidVariableName` | `customPropertiesWhitelist` (previously called `customVariablesWhitelist`) | array | 0.11.0 (0.10.0)
+
+The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
+> Use lowercase letters in variable names.
+
+Variable and class property names should be lowercase. The `WordPress.NamingConventions.ValidVariableName` sniff will take known exceptions, such as PHP reserved variables and WordPress core variables and properties which were inconsistently named, into account.
+
+Still, if an application, for instance, uses external code modules and extends a PHP class from one of these modules which doesn't use snakecase property names, it may be unavoidable to use a certain mixed case class property.
+
+This sniff property allows you to declare a whitelist of mixed case class property names used in your application. The mixed case property names on the whitelist will subsequently be disregarded by this sniff.
+
+
+```xml
+<rule ref="WordPress.NamingConventions.ValidVariableName">
+	<properties>
+		<property name="customPropertiesWhitelist" type="array" value="myMixedCasePropery,AnotherMixedCaseProperty" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: whitespace checking for closures
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.WhiteSpace.ControlStructureSpacing` | `spaces_before_closure_open_paren` | int | `-1` | 0.7.0
+
+The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check whether there is a space between the `function` keyword and the open parenthesis for [closures](http://php.net/manual/en/functions.anonymous.php).
+
+This check is turned off by default.
+
+To turn it on, set the `spaces_before_closure_open_paren` property to either `0` (space forbidden: `function() {}` ) or `1` (space required: `function () {}`).
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="spaces_before_closure_open_paren" value="0" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: blank lines at the start and end of control structures
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.WhiteSpace.ControlStructureSpacing` | `blank_line_check` | bool | `false` | 0.2.0
+
+The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines at the start and end of control structures and to remove these with the fixer.
+
+This check is turned off by default. To turn it on, set the `blank_line_check` property to `true`.
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="blank_line_check" value="true" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: blank lines after control structures
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.WhiteSpace.ControlStructureSpacing` | `blank_line_after_check` | bool | `true` | 0.3.0
+
+The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines after control structures and to removed these with the fixer.
+
+This check is turned on by default. To turn it off, set the `blank_line_after_check` property to `false`.
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="blank_line_after_check" value="false" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: space before colon in alternative syntax
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.WhiteSpace.ControlStructureSpacing` | `space_before_colon` | string | `required` | 0.4.0
+
+For [control structures using alternative syntax](http://php.net/manual/en/control-structures.alternative-syntax.php) - as often used in themes - the `WordPress.WhiteSpace.ControlStructureSpacing` sniff checks for a space between the condition and the colon.
+
+```php
+// Good:
+<php if ( isset( $foo ) ) : ?>
+Foo!
+<?php endif; ?>
+```
+```php
+// Bad:
+<php if ( isset( $foo ) ): ?>
+Foo!
+<?php endif; ?>
+```
+
+This space is required by default.
+
+You can change this requirement by setting the `space_before_colon` property. Allowed values: `required`, `forbidden` (space not allowed), `optional` (check is skipped).
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="space_before_colon" value="forbidden" />
+	</properties>
+</rule>
+```
+
+
+### Custom database query caching functions
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.VIP.DirectDatabaseQuery` | `customCacheGetFunctions` | array | 0.6.0
+`WordPress.VIP.DirectDatabaseQuery` | `customCacheSetFunctions` | array | 0.6.0
+`WordPress.VIP.DirectDatabaseQuery` | `customCacheDeleteFunctions` | array | 0.6.0
+
+The `WordPress.VIP.DirectDatabaseQuery` sniff checks any queries made to the database use cachable WP functions to prevent unnecessarily querying the database multiple times for the same query.
+
+Your application might have wrapper functions in place which handle the caching of database queries either via the WP native functions or via your own caching mechanism.
+
+The above properties allow you to add the names of these functions to the list of functions which get/set/delete & cache database queries.
+
+```xml
+<rule ref="WordPress.VIP.DirectDatabaseQuery">
+	<properties>
+		<property name="customCacheGetFunctions" type="array" value="prefix_get_from_db_and_cache,prefix_also_get_from_db_and_cache" />
+		<property name="customCacheSetFunctions" type="array" value="prefix_get_from_db_and_cache" />
+		<property name="customCacheDeleteFunctions" type="array" value="prefix_remove_from_db_cache" />
+	</properties>
+</rule>
+```
+
+
+### Custom input sanitization functions
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.VIP.ValidatedSanitizedInput` | `customSanitizingFunctions` | array | 0.5.0
+`WordPress.VIP.ValidatedSanitizedInput` | `customUnslashingSanitizingFunctions` | array | 0.5.0
+`WordPress.CSRF.NonceVerification` | `customSanitizingFunctions` | array | 0.11.0
+`WordPress.CSRF.NonceVerification` | `customUnslashingSanitizingFunctions` | array | 0.11.0
+
+The `WordPress.VIP.ValidatedSanitizedInput` sniff checks that input variables ($_GET / $_POST) are unslashed and sanitized before use.
+The same checks are executed specifically for the nonce input variable in the `WordPress.CSRF.NonceVerification` sniff.
+
+To do so, all safe PHP and WP core unslashing and sanitization functions are whitelisted.
+
+Your application might have wrapper functions in place which handle the unslashing and sanitization of user input either via the WP native functions or via other means.
+
+The above properties allow you to add the names of these functions to the whitelist of functions which unslash/sanitize user input.
+
+It is recommended that you use the same function lists for both properties for all sniffs which support these properties.
+
+```xml
+<rule ref="WordPress.VIP.ValidatedSanitizedInput">
+	<properties>
+		<property name="customSanitizingFunctions" type="array" value="prefix_sanitize_url,prefix_sanitize_postal_code" />
+		<property name="customUnslashingSanitizingFunctions" type="array" value="prefix_sanitize_unslash_url" />
+	</properties>
+</rule>
+
+<rule ref="WordPress.CSRF.NonceVerification">
+	<properties>
+		<property name="customSanitizingFunctions" type="array" value="prefix_sanitize_url,prefix_sanitize_postal_code" />
+		<property name="customUnslashingSanitizingFunctions" type="array" value="prefix_sanitize_unslash_url" />
+	</properties>
+</rule>
+```
+
+
+### Input validation scope
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.VIP.ValidatedSanitizedInput` | `check_validation_in_scope_only` | bool | `false` | 0.3.0
+
+The `WordPress.VIP.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are validated before use.
+_"Validated"_ in this context means that it should be verified that the input variable exists via `isset()` or `empty()` before using it.
+
+The `check_validation_in_scope_only` variable allows for tweaking of where the sniff looks for this validation.
+
+```php
+// When `check_validation_in_scope_only` is `false`, this is considered valid:
+if ( ! isset( $_GET['post_id'] ) ) {
+	// Do stuff, like maybe return or exit (but could be anything)
+}
+
+foo( $_GET['post_id'] );
+
+// When `check_validation_in_scope_only` is `true`, the above would be invalid.
+// In that case, the variable will only be considered validated if used within
+// the scope of the validating condition, like this:
+if ( isset( $var ) ) {
+	foo( $var );
+}
+```
+
+By default, the property is set to `false`. You can change this in your ruleset to `true` if you want to limit the use of input variables to be within scoped validation conditions only.
+
+```xml
+<rule ref="WordPress.VIP.ValidatedSanitizedInput">
+	<properties>
+		<property name="check_validation_in_scope_only" value="true" />
+	</properties>
+</rule>
+```
+
+
+### XSS: Custom output escaping functions
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.XSS.EscapeOutput` | `customEscapingFunctions` (previously called `customSanitizingFunctions`) | array | 0.5.0 (0.3.0)
+`WordPress.XSS.EscapeOutput` | `customAutoEscapedFunctions` | array | 0.3.0
+
+The `WordPress.XSS.EscapeOutput` sniff checks that all output is escaped.
+To do so, all safe PHP and WP core functions which safely escape data are whitelisted.
+
+Your application might have wrapper functions in place which handle the output escaping of data either via the WP native functions or via other means.
+
+The above properties allow you to add the names of these functions to the whitelist of functions which either escape output (`customEscapingFunctions`) or the whitelist of functions which return pre-escaped data (`customAutoEscapedFunctions`).
+
+```xml
+<rule ref="WordPress.XSS.EscapeOutput">
+	<properties>
+		<property name="customEscapingFunctions" type="array" value="prefix_escape_form_value,prefix_escape_form_id" />
+		<property name="customAutoEscapedFunctions" type="array" value="prefix_get_escaped_value" />
+	</properties>
+</rule>
+```
+
+
+### XSS: Custom printing functions
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.XSS.EscapeOutput` | `customPrintingFunctions` | array | 0.4.0
+
+The `WordPress.XSS.EscapeOutput` sniff checks that all output is escaped.
+To do so, the usage of all PHP and WP core functions and PHP language constructs which generate output - such as `echo`, `print()`, `_e()`, `wp_die()` - is checked.
+
+Your application might have dedicated functions in place which generate output. If you want to enforce the `WordPress.XSS.EscapeOutput` sniff for data passed to these functions, you will need to add them to the list of functions which will be checked.
+
+To do so, pass the names of your custom printing functions to the sniff via your ruleset.
+
+```xml
+<rule ref="WordPress.XSS.EscapeOutput">
+	<properties>
+		<property name="customPrintingFunctions" type="array" value="prefix_print_form_select_box,print_form_text_field" />
+	</properties>
+</rule>
+```
+
+
+### CSRF: Custom nonce verification functions
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.CSRF.NonceVerification` | `customNonceVerificationFunctions` | array | 0.5.0
+
+The `WordPress.CSRF.NonceVerification` sniff checks that a nonce verification call is made before any - non-nonce - input variables (`$_POST` / `$_FILE` / `$_GET` / `$_REQUEST`) are  used.
+
+To do so, WP core functions which verify a nonce are whitelisted.
+
+If you are unclear about why you should use nonces, please refer to the [Codex](https://codex.wordpress.org/WordPress_Nonces).
+
+Your application might have wrapper functions in place which handle the nonce verification either via the WP native functions or via other means.
+
+The above property allows you to add the names of these functions to the whitelist of nonce verification functions.
+
+```xml
+<rule ref="WordPress.CSRF.NonceVerification">
+	<properties>
+		<property name="customNonceVerificationFunctions" type="array" value="prefix_verify_nonce" />
+	</properties>
+</rule>
+```
+
+
+### Global variable overloads in unit tests
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
+
+Sometimes WordPress global variables will need to be overloaded in unit test situations.
+
+To that end, global variable overloads will be allowed in any classes which extend either `PHPUnit_Framework_TestCase` or `WP_UnitTestCase`.
+
+In your WordPress application you may use a custom unit test base class.
+
+The `custom_test_class_whitelist` property allows you to whitelist the names of additional test classes.
+
+```xml
+<rule ref="WordPress.Variables.GlobalVariables">
+	<properties>
+		<property name="custom_test_class_whitelist" type="array" value="My_Plugin_TestCase,My_Other_Plugin_TestCase" />
+	</properties>
+</rule>
+```
+
+
+### Admin Bar visibility manipulations
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.VIP.AdminBarRemoval` | `remove_only` | bool | `true` | 0.11.0
+
+The `WordPress.VIP.AdminBarRemoval` sniff was crafted specifically for the WP VIP platform and strongly discourages the removal and hiding of the admin bar.
+
+In some cases, like when reviewing a theme to be published on wordpress.org, you may want to be even stricter and not allow the visibility of the admin bar to be manipulated at all.
+
+In that case, you can set the `remove_only` property to `false` for a stricter check.
+
+```xml
+<rule ref="WordPress.VIP.AdminBarRemoval">
+	<properties>
+		<property name="remove_only" value="false" />
+	</properties>
+</rule>
+```
+
+
+## Optional, but discouraged properties
+
+
+### Internationalization: check for translators comments
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.WP.I18n` | `check_translator_comments` | bool | `true` | 0.11.0
+
+Allows to turn off checking for translators comments for text string containing placeholders.
+
+```xml
+<rule ref="WordPress.WP.I18n">
+	<properties>
+		<property name="check_translator_comments" value="false" />
+	</properties>
+</rule>
+```
+
+Note: Alternatively, you can achieve the same effect by using the following syntax in your custom ruleset:
+```xml
+<rule ref="WordPress">
+	<exclude name="WordPress.WP.I18n.TranslatorsCommentWrongStyle" />
+	<exclude name="WordPress.WP.I18n.MissingTranslatorsComment" />
+</rule>
+```
+
+
+### Error type for file system writes
+
+Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.VIP.FileSystemWritesDisallow` | `error` | bool | `true` | 0.3.0
+
+The sniff which checks for the use of functions writing to the file system will by default throw an _error_ if use of one of the functions is detected.
+
+The behaviour can be changed to throw a _warning_ instead using the `error` property.
+
+```xml
+<rule ref="WordPress.VIP.FileSystemWritesDisallow">
+	<properties>
+		<property name="error" value="false" />
+	</properties>
+</rule>
+```
+
+Note: This property should be considered deprecated. You can achieve the same effect by using the following syntax in your custom ruleset:
+```xml
+<rule ref="WordPress.VIP.FileSystemWritesDisallow.IndividualFunctionErrorCode">
+	<type>warning</type>
+</rule>
+```
+
