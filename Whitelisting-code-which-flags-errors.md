@@ -72,6 +72,8 @@ _WPCS 0.8.0+_
 
 `// WPCS: unprepared SQL ok.`
 
+Tip: before whitelisting a query, if you are passing user-supplied data through `$wpdb->prepare()` as part of the `$query` parameter, even if that data is properly escaped, you also need to check that it is does not make the query vulnerable to [`sprintf()`-related SQLi attacks](https://blog.sucuri.net/2017/02/sql-injection-vulnerability-nextgen-gallery-wordpress.html).
+
 ### Use of superglobal
 _WPCS 0.3.0+_
 
