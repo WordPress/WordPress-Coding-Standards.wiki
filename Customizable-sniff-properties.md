@@ -12,6 +12,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
 
   * [Properties strongly recommended to be set](#properties-strongly-recommended-to-be-set)
     + [Internationalization: setting your text domain](#internationalization-setting-your-text-domain)
+      - [Setting text_domain from the command line](#setting-text_domain-from-the-command-line)
     + [Minimum WP version to check for usage of deprecated functions and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-and-function-parameters)
     + [Themes: allow filename exceptions](#themes-allow-filename-exceptions)
   * [Optional properties](#optional-properties)
@@ -56,6 +57,15 @@ If this property is not set, these checks will be skipped.
 		<property name="text_domain" type="array" value="my-text-domain,tgmpa" />
 	</properties>
 </rule>
+```
+
+#### Setting text_domain from the command line
+
+This property is the only property within WPCS which can also be set from the command line.
+
+To set the property from the command line, use `--runtime-set text_domain` and pass a comma delimited list without spaces.
+```bash
+phpcs -p . --standard=WordPress --runtime-set text_domain my-slug,default
 ```
 
 ### Minimum WP version to check for usage of deprecated functions and function parameters
