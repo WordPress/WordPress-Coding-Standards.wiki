@@ -15,6 +15,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
       - [Setting text_domain from the command line](#setting-text_domain-from-the-command-line)
     + [Minimum WP version to check for usage of deprecated functions and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-and-function-parameters)
     + [Themes: allow filename exceptions](#themes-allow-filename-exceptions)
+    + [Custom unit test classes](#custom-unit-test-classes)
   * [Optional properties](#optional-properties)
     + [Excluding a group of checks](#excluding-a-group-of-checks)
       - [Existing exclusions](#existing-exclusions)
@@ -31,7 +32,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom output escaping functions](#xss-custom-output-escaping-functions)
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
-    + [Global variable overloads in unit tests](#global-variable-overloads-in-unit-tests)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
@@ -114,6 +114,36 @@ If the project you're working on is a theme, you can set the `is_theme` property
 <rule ref="WordPress.Files.FileName">
 	<properties>
 		<property name="is_theme" value="true" />
+	</properties>
+</rule>
+```
+
+
+### Custom Unit test classes
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.Files.Filename` | `custom_test_class_whitelist` | array | 0.12.0
+`WordPress.Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
+
+Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
+
+To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase` or `WP_UnitTestCase` are whitelisted for the purpose of those specific checks.
+
+To be specific, at this moment exceptions are made for:
+* Global Variable overrides in test classes: Sometimes WordPress global variables will need to be overloaded in unit test situations. The sniff allows for this.
+* The class-based file name rule may conflict with your PHPUnit configuration, therefore test classes are exempt from this rule.
+
+In your WordPress application you may use a custom unit test base class.
+
+The `custom_test_class_whitelist` property allows you to whitelist the names of additional test classes.
+
+It is recommended that you use the same lists for all sniffs which support this property.
+
+```xml
+<rule ref="WordPress.Variables.GlobalVariables">
+	<properties>
+		<property name="custom_test_class_whitelist" type="array" value="My_Plugin_TestCase,My_Other_Plugin_TestCase" />
 	</properties>
 </rule>
 ```
@@ -539,29 +569,6 @@ The above property allows you to add the names of these functions to the whiteli
 <rule ref="WordPress.CSRF.NonceVerification">
 	<properties>
 		<property name="customNonceVerificationFunctions" type="array" value="prefix_verify_nonce" />
-	</properties>
-</rule>
-```
-
-
-### Global variable overloads in unit tests
-
-Sniff | Property name | Property type | Available since:
------ | ------------- | ------------- | ----------------
-`WordPress.Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
-
-Sometimes WordPress global variables will need to be overloaded in unit test situations.
-
-To that end, global variable overloads will be allowed in any classes which extend either `PHPUnit_Framework_TestCase` or `WP_UnitTestCase`.
-
-In your WordPress application you may use a custom unit test base class.
-
-The `custom_test_class_whitelist` property allows you to whitelist the names of additional test classes.
-
-```xml
-<rule ref="WordPress.Variables.GlobalVariables">
-	<properties>
-		<property name="custom_test_class_whitelist" type="array" value="My_Plugin_TestCase,My_Other_Plugin_TestCase" />
 	</properties>
 </rule>
 ```
