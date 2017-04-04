@@ -13,6 +13,8 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
   * [Properties strongly recommended to be set](#properties-strongly-recommended-to-be-set)
     + [Internationalization: setting your text domain](#internationalization-setting-your-text-domain)
       - [Setting text_domain from the command line](#setting-text_domain-from-the-command-line)
+    + [Naming Conventions: prefix everything in the global namespace](#naming-conventions-prefix-everything-in-the-global-namespace)
+      - [Setting prefixes from the command line](#setting-prefixes-from-the-command-line)
     + [Minimum WP version to check for usage of deprecated functions and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-and-function-parameters)
     + [Themes: allow filename exceptions](#themes-allow-filename-exceptions)
     + [Custom unit test classes](#custom-unit-test-classes)
@@ -47,7 +49,7 @@ Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
 `WordPress.WP.I18n` | `text_domain` | array | 0.10.0
 
-The `WordPress.WP.I18n` sniff can optionally verify if all I18n function calls contain a `$text_domain` argument and whether the value of the `$text_domain` argument is valid. To execute this check one or more text-domains which should be considered valid **_must_** be provided in the `$text_domain` property in your custom ruleset.
+The `WordPress.WP.I18n` sniff can optionally verify if all I18n function calls contain a `$text_domain` argument and whether the value of the `$text_domain` argument is valid. To execute this check one or more text-domains which should be considered valid **_must_** be provided in the `$text_domain` property in your custom ruleset or via the command-line.
 
 If this property is not set, these checks will be skipped.
 
@@ -61,11 +63,42 @@ If this property is not set, these checks will be skipped.
 
 #### Setting text_domain from the command line
 
-This property is the only property within WPCS which can also be set from the command line.
+This property can also be set from the command line.
 
 To set the property from the command line, use `--runtime-set text_domain` and pass a comma delimited list without spaces.
 ```bash
 phpcs -p . --standard=WordPress --runtime-set text_domain my-slug,default
+```
+
+### Naming Conventions: prefix everything in the global namespace
+
+Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WordPress.NamingConventions.PrefixAllGlobals` | `prefixes` | array | 0.12.0
+
+Prefixing all functions, classes, interfaces, traits, variables, constants and hook names which are declared/defined in the global namespace is considered best practice to prevent naming collisions what with there being so many plugins and themes out there in the wider WordPress arena.
+
+The `WordPress.NamingConventions.PrefixAllGlobals` sniff can verify that prefixes are used in all the appropriate places.
+
+To execute this check one or more prefixes which should be considered valid **_must_** be provided via the `$prefixes` property in your custom ruleset or via the command-line.
+
+If this property is not set, this sniff will not run.
+
+```xml
+<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+	<properties>
+		<property name="prefixes" type="array" value="my_prefix,tgmpa" />
+	</properties>
+</rule>
+```
+
+#### Setting prefixes from the command line
+
+This property can also be set from the command line.
+
+To set the property from the command line, use `--runtime-set prefixes` and pass a comma delimited list without spaces.
+```bash
+phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 ```
 
 ### Minimum WP version to check for usage of deprecated functions and function parameters
@@ -124,6 +157,7 @@ If the project you're working on is a theme, you can set the `is_theme` property
 Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
 `WordPress.Files.Filename` | `custom_test_class_whitelist` | array | 0.12.0
+`WordPress.NamingConventions.PrefixAllGlobals` | `custom_test_class_whitelist` | array | 0.12.0
 `WordPress.Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
 
 Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
@@ -133,6 +167,7 @@ To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPU
 To be specific, at this moment exceptions are made for:
 * Global Variable overrides in test classes: Sometimes WordPress global variables will need to be overloaded in unit test situations. The sniff allows for this.
 * The class-based file name rule may conflict with your PHPUnit configuration, therefore test classes are exempt from this rule.
+* No need to prefix your test classes/functions etc defined in the global namespace. As these are not executed by WordPress, there is no risk of naming collisions.
 
 In your WordPress application you may use a custom unit test base class.
 
