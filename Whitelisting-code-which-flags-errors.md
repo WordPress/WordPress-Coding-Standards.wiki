@@ -94,6 +94,12 @@ _WPCS 0.10.0+_
 
 `// WPCS: tax_query ok.`
 
+### Non-prefixed function/class/variable/constant in the global namespace
+_WPCS 0.12.0+_
+
+`// WPCS: prefix ok.`
+
+
 ## When to Use
 
 These flags are provided for convenience, but using them should generally be avoided. Most of the time you can fix the error by either refactoring your code, or by updating the configuration of WPCS.
