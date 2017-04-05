@@ -106,7 +106,7 @@ phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
 `WordPress.WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
-`WordPress.WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.11.0
+`WordPress.WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
 
 The `WordPress.WP.DeprecatedFunctions` and `WordPress.WP.DeprecatedParameters` sniffs check for usage of deprecated WordPress functions and function parameters.
 
