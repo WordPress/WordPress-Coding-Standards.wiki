@@ -99,6 +99,10 @@ _WPCS 0.12.0+_
 
 `// WPCS: prefix ok.`
 
+### WordPress spelling
+_WPCS 0.12.0+_
+
+`// WPCS: spelling ok.`
 
 ## When to Use
 
