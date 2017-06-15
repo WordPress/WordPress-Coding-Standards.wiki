@@ -89,10 +89,13 @@ _WPCS 0.3.0+_
 
 `// WPCS: cache ok.`
 
-### Slow taxonomy queries
-_WPCS 0.10.0+_
+### Slow (taxonomy) queries
+_WPCS 0.12.0+_
 
-`// WPCS: tax_query ok.`
+`// WPCS: slow query ok.`
+
+This flag was originally called `tax_query` and introduced in WPCS 0.10.0.
+The `tax_query` whitelist flag has been deprecated as of WPCS 0.12.0 and is superseded by the `slow query` flag.
 
 ### Non-prefixed function/class/variable/constant in the global namespace
 _WPCS 0.12.0+_
