@@ -15,7 +15,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
       - [Setting text_domain from the command line](#setting-text_domain-from-the-command-line)
     + [Naming Conventions: prefix everything in the global namespace](#naming-conventions-prefix-everything-in-the-global-namespace)
       - [Setting prefixes from the command line](#setting-prefixes-from-the-command-line)
-    + [Minimum WP version to check for usage of deprecated functions and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-and-function-parameters)
+    + [Minimum WP version to check for usage of deprecated functions, classes and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters)
     + [Themes: allow filename exceptions](#themes-allow-filename-exceptions)
     + [Custom unit test classes](#custom-unit-test-classes)
   * [Optional properties](#optional-properties)
@@ -101,14 +101,15 @@ To set the property from the command line, use `--runtime-set prefixes` and pass
 phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 ```
 
-### Minimum WP version to check for usage of deprecated functions and function parameters
+### Minimum WP version to check for usage of deprecated functions, classes and function parameters
 
 Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
 `WordPress.WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
+`WordPress.WP.DeprecatedClasses` | `minimum_supported_version` | string | 0.12.0
 `WordPress.WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
 
-The `WordPress.WP.DeprecatedFunctions` and `WordPress.WP.DeprecatedParameters` sniffs check for usage of deprecated WordPress functions and function parameters.
+The `WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses` and `WordPress.WP.DeprecatedParameters` sniffs check for usage of deprecated WordPress functions and function parameters.
 
 For deprecations before the `minimum_supported_version` it will throw an error.
 For deprecations between the `minimum_supported_version` and the current release (inclusive), it will throw a warning.
