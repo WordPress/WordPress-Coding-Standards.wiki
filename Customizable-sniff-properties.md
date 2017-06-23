@@ -45,9 +45,9 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
 
 ### Internationalization: setting your text domain
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.WP.I18n` | `text_domain` | array | 0.10.0
+`WP.I18n` | `text_domain` | array | 0.10.0
 
 The `WordPress.WP.I18n` sniff can optionally verify if all I18n function calls contain a `$text_domain` argument and whether the value of the `$text_domain` argument is valid. To execute this check one or more text-domains which should be considered valid **_must_** be provided in the `$text_domain` property in your custom ruleset or via the command-line.
 
@@ -72,9 +72,9 @@ phpcs -p . --standard=WordPress --runtime-set text_domain my-slug,default
 
 ### Naming Conventions: prefix everything in the global namespace
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.NamingConventions.PrefixAllGlobals` | `prefixes` | array | 0.12.0
+`NamingConventions.PrefixAllGlobals` | `prefixes` | array | 0.12.0
 
 Prefixing all functions, classes, interfaces, traits, variables, constants and hook names which are declared/defined in the global namespace is considered best practice to prevent naming collisions what with there being so many plugins and themes out there in the wider WordPress arena.
 
@@ -103,11 +103,11 @@ phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 
 ### Minimum WP version to check for usage of deprecated functions, classes and function parameters
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
-`WordPress.WP.DeprecatedClasses` | `minimum_supported_version` | string | 0.12.0
-`WordPress.WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
+`WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
+`WP.DeprecatedClasses` | `minimum_supported_version` | string | 0.12.0
+`WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
 
 The `WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses` and `WordPress.WP.DeprecatedParameters` sniffs check for usage of deprecated WordPress functions and function parameters.
 
@@ -131,9 +131,9 @@ For example: at the time of writing, the latest released WP version is `4.7.2`, 
 
 ### Themes: allow filename exceptions
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.Files.FileName` | `is_theme` | bool | `false` | 0.11.0
+`Files.FileName` | `is_theme` | bool | `false` | 0.11.0
 
 The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
 > Files should be named descriptively using lowercase letters. Hyphens should separate words.
@@ -155,11 +155,11 @@ If the project you're working on is a theme, you can set the `is_theme` property
 
 ### Custom Unit test classes
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.Files.Filename` | `custom_test_class_whitelist` | array | 0.12.0
-`WordPress.NamingConventions.PrefixAllGlobals` | `custom_test_class_whitelist` | array | 0.12.0
-`WordPress.Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
+`Files.Filename` | `custom_test_class_whitelist` | array | 0.12.0
+`NamingConventions.PrefixAllGlobals` | `custom_test_class_whitelist` | array | 0.12.0
+`Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
 
 Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
 
@@ -189,27 +189,27 @@ It is recommended that you use the same lists for all sniffs which support this 
 
 ### Excluding a group of checks
 
-Sniff | Property name | Property type | Available since: | Groups:
+WordPress Sniff | Property name | Property type | Available since: | Groups:
 ----- | ------------- | ------------- | ---------------- | -------
-`WordPress.DB.RestrictedClasses` | `exclude` | string | 0.10.0 | `mysql`
-`WordPress.DB.RestrictedFunctions` | `exclude` | string | 0.10.0 | `mysql`
-`WordPress.Functions.DontExtract` | `exclude` | string | 0.10.0 | `extract`
-`WordPress.PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
-`WordPress.PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `create_function`, `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
-`WordPress.PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
-`WordPress.VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
-`WordPress.VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
-`WordPress.VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
-`WordPress.VIP.RestrictedFunctions` | `exclude` | string | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_term_link`, `get_page_by_path`, `get_page_by_title`, `get_term_by`, `get_category_by_slug`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `wp_get_post_terms`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_redirect`, `wp_is_mobile`
-`WordPress.VIP.RestrictedVariables` | `exclude` | string | 0.3.0 | `user_meta`, `cache_constraints`
-`WordPress.VIP.SessionFunctionsUsage` | `exclude` | string | 0.11.0 | `session`
-`WordPress.VIP.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
-`WordPress.VIP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
-`WordPress.WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`
-`WordPress.WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
-~~`WordPress.WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
-~~`WordPress.WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
-~~`WordPress.WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+`DB.RestrictedClasses` | `exclude` | string | 0.10.0 | `mysql`
+`DB.RestrictedFunctions` | `exclude` | string | 0.10.0 | `mysql`
+`Functions.DontExtract` | `exclude` | string | 0.10.0 | `extract`
+`PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
+`PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `create_function`, `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
+`PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
+`VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
+`VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
+`VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
+`VIP.RestrictedFunctions` | `exclude` | string | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_term_link`, `get_page_by_path`, `get_page_by_title`, `get_term_by`, `get_category_by_slug`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `wp_get_post_terms`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_redirect`, `wp_is_mobile`
+`VIP.RestrictedVariables` | `exclude` | string | 0.3.0 | `user_meta`, `cache_constraints`
+`VIP.SessionFunctionsUsage` | `exclude` | string | 0.11.0 | `session`
+`VIP.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
+`VIP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
+`WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`
+`WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
+~~`WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+~~`WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
+~~`WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
 
 
 There are a number of sniffs which use groups of functions, classes, variable names or array keys as the basis for their checks. The grouping is normally based on functionality.
@@ -270,9 +270,9 @@ To maintain the WPCS native exclusions, you will need to add these to the value 
 
 ### Disregard class file name rules
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.Files.FileName` | `strict_class_file_names` | bool | `true` | 0.11.0
+`Files.FileName` | `strict_class_file_names` | bool | `true` | 0.11.0
 
 The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
 > Class file names should be based on the class name with class- prepended and the underscores in the class name replaced with hyphens.
@@ -292,9 +292,9 @@ This check is turned on by default. To turn it off, set the `strict_class_file_n
 
 ### Custom word delimiters in hook names
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.NamingConventions.ValidHookName` | `additionalWordDelimiters` | string | 0.10.0
+`NamingConventions.ValidHookName` | `additionalWordDelimiters` | string | 0.10.0
 
 The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
 > Use lowercase letters in action and filter names. Separate words via underscores.
@@ -324,9 +324,9 @@ Each character passed to the property will be treated as an extra allowed word d
 
 ### Mixed case property name exceptions
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.NamingConventions.ValidVariableName` | `customPropertiesWhitelist` (previously called `customVariablesWhitelist`) | array | 0.11.0 (0.10.0)
+`NamingConventions.ValidVariableName` | `customPropertiesWhitelist` (previously called `customVariablesWhitelist`) | array | 0.11.0 (0.10.0)
 
 The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
 > Use lowercase letters in variable names.
@@ -349,9 +349,9 @@ This sniff property allows you to declare a whitelist of mixed case class proper
 
 ### Control structures: whitespace checking for closures
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.WhiteSpace.ControlStructureSpacing` | `spaces_before_closure_open_paren` | int | `-1` | 0.7.0
+`WhiteSpace.ControlStructureSpacing` | `spaces_before_closure_open_paren` | int | `-1` | 0.7.0
 
 The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check whether there is a space between the `function` keyword and the open parenthesis for [closures](http://php.net/manual/en/functions.anonymous.php).
 
@@ -370,9 +370,9 @@ To turn it on, set the `spaces_before_closure_open_paren` property to either `0`
 
 ### Control structures: blank lines at the start and end of control structures
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.WhiteSpace.ControlStructureSpacing` | `blank_line_check` | bool | `false` | 0.2.0
+`WhiteSpace.ControlStructureSpacing` | `blank_line_check` | bool | `false` | 0.2.0
 
 The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines at the start and end of control structures and to remove these with the fixer.
 
@@ -389,9 +389,9 @@ This check is turned off by default. To turn it on, set the `blank_line_check` p
 
 ### Control structures: blank lines after control structures
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.WhiteSpace.ControlStructureSpacing` | `blank_line_after_check` | bool | `true` | 0.3.0
+`WhiteSpace.ControlStructureSpacing` | `blank_line_after_check` | bool | `true` | 0.3.0
 
 The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines after control structures and to removed these with the fixer.
 
@@ -408,9 +408,9 @@ This check is turned on by default. To turn it off, set the `blank_line_after_ch
 
 ### Control structures: space before colon in alternative syntax
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.WhiteSpace.ControlStructureSpacing` | `space_before_colon` | string | `required` | 0.4.0
+`WhiteSpace.ControlStructureSpacing` | `space_before_colon` | string | `required` | 0.4.0
 
 For [control structures using alternative syntax](http://php.net/manual/en/control-structures.alternative-syntax.php) - as often used in themes - the `WordPress.WhiteSpace.ControlStructureSpacing` sniff checks for a space between the condition and the colon.
 
@@ -442,11 +442,11 @@ You can change this requirement by setting the `space_before_colon` property. Al
 
 ### Custom database query caching functions
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.VIP.DirectDatabaseQuery` | `customCacheGetFunctions` | array | 0.6.0
-`WordPress.VIP.DirectDatabaseQuery` | `customCacheSetFunctions` | array | 0.6.0
-`WordPress.VIP.DirectDatabaseQuery` | `customCacheDeleteFunctions` | array | 0.6.0
+`VIP.DirectDatabaseQuery` | `customCacheGetFunctions` | array | 0.6.0
+`VIP.DirectDatabaseQuery` | `customCacheSetFunctions` | array | 0.6.0
+`VIP.DirectDatabaseQuery` | `customCacheDeleteFunctions` | array | 0.6.0
 
 The `WordPress.VIP.DirectDatabaseQuery` sniff checks any queries made to the database use cachable WP functions to prevent unnecessarily querying the database multiple times for the same query.
 
@@ -467,12 +467,12 @@ The above properties allow you to add the names of these functions to the list o
 
 ### Custom input sanitization functions
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.VIP.ValidatedSanitizedInput` | `customSanitizingFunctions` | array | 0.5.0
-`WordPress.VIP.ValidatedSanitizedInput` | `customUnslashingSanitizingFunctions` | array | 0.5.0
-`WordPress.CSRF.NonceVerification` | `customSanitizingFunctions` | array | 0.11.0
-`WordPress.CSRF.NonceVerification` | `customUnslashingSanitizingFunctions` | array | 0.11.0
+`VIP.ValidatedSanitizedInput` | `customSanitizingFunctions` | array | 0.5.0
+`VIP.ValidatedSanitizedInput` | `customUnslashingSanitizingFunctions` | array | 0.5.0
+`CSRF.NonceVerification` | `customSanitizingFunctions` | array | 0.11.0
+`CSRF.NonceVerification` | `customUnslashingSanitizingFunctions` | array | 0.11.0
 
 The `WordPress.VIP.ValidatedSanitizedInput` sniff checks that input variables ($_GET / $_POST) are unslashed and sanitized before use.
 The same checks are executed specifically for the nonce input variable in the `WordPress.CSRF.NonceVerification` sniff.
@@ -504,9 +504,9 @@ It is recommended that you use the same function lists for both properties for a
 
 ### Input validation scope
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.VIP.ValidatedSanitizedInput` | `check_validation_in_scope_only` | bool | `false` | 0.3.0
+`VIP.ValidatedSanitizedInput` | `check_validation_in_scope_only` | bool | `false` | 0.3.0
 
 The `WordPress.VIP.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are validated before use.
 _"Validated"_ in this context means that it should be verified that the input variable exists via `isset()` or `empty()` before using it.
@@ -542,10 +542,10 @@ By default, the property is set to `false`. You can change this in your ruleset 
 
 ### XSS: Custom output escaping functions
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.XSS.EscapeOutput` | `customEscapingFunctions` (previously called `customSanitizingFunctions`) | array | 0.5.0 (0.3.0)
-`WordPress.XSS.EscapeOutput` | `customAutoEscapedFunctions` | array | 0.3.0
+`XSS.EscapeOutput` | `customEscapingFunctions` (previously called `customSanitizingFunctions`) | array | 0.5.0 (0.3.0)
+`XSS.EscapeOutput` | `customAutoEscapedFunctions` | array | 0.3.0
 
 The `WordPress.XSS.EscapeOutput` sniff checks that all output is escaped.
 To do so, all safe PHP and WP core functions which safely escape data are whitelisted.
@@ -566,9 +566,9 @@ The above properties allow you to add the names of these functions to the whitel
 
 ### XSS: Custom printing functions
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.XSS.EscapeOutput` | `customPrintingFunctions` | array | 0.4.0
+`XSS.EscapeOutput` | `customPrintingFunctions` | array | 0.4.0
 
 The `WordPress.XSS.EscapeOutput` sniff checks that all output is escaped.
 To do so, the usage of all PHP and WP core functions and PHP language constructs which generate output - such as `echo`, `print()`, `_e()`, `wp_die()` - is checked.
@@ -588,9 +588,9 @@ To do so, pass the names of your custom printing functions to the sniff via your
 
 ### CSRF: Custom nonce verification functions
 
-Sniff | Property name | Property type | Available since:
+WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`WordPress.CSRF.NonceVerification` | `customNonceVerificationFunctions` | array | 0.5.0
+`CSRF.NonceVerification` | `customNonceVerificationFunctions` | array | 0.5.0
 
 The `WordPress.CSRF.NonceVerification` sniff checks that a nonce verification call is made before any - non-nonce - input variables (`$_POST` / `$_FILE` / `$_GET` / `$_REQUEST`) are  used.
 
@@ -613,9 +613,9 @@ The above property allows you to add the names of these functions to the whiteli
 
 ### Admin Bar visibility manipulations
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.VIP.AdminBarRemoval` | `remove_only` | bool | `true` | 0.11.0
+`VIP.AdminBarRemoval` | `remove_only` | bool | `true` | 0.11.0
 
 The `WordPress.VIP.AdminBarRemoval` sniff was crafted specifically for the WP VIP platform and strongly discourages the removal and hiding of the admin bar.
 
@@ -637,9 +637,9 @@ In that case, you can set the `remove_only` property to `false` for a stricter c
 
 ### Internationalization: check for translators comments
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.WP.I18n` | `check_translator_comments` | bool | `true` | 0.11.0
+`WP.I18n` | `check_translator_comments` | bool | `true` | 0.11.0
 
 Allows to turn off checking for translators comments for text string containing placeholders.
 
@@ -662,9 +662,9 @@ Note: Alternatively, you can achieve the same effect by using the following synt
 
 ### Error type for file system writes
 
-Sniff | Property name | Property type | Default: | Available since:
+WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.VIP.FileSystemWritesDisallow` | `error` | bool | `true` | 0.3.0
+`VIP.FileSystemWritesDisallow` | `error` | bool | `true` | 0.3.0
 
 The sniff which checks for the use of functions writing to the file system will by default throw an _error_ if use of one of the functions is detected.
 
