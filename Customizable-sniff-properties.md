@@ -208,7 +208,8 @@ Sniff | Property name | Property type | Available since: | Groups:
 `WordPress.WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`
 `WordPress.WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
 ~~`WordPress.WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
-~~`WordPress.WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+~~`WordPress.WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
+~~`WordPress.WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
 
 
 There are a number of sniffs which use groups of functions, classes, variable names or array keys as the basis for their checks. The grouping is normally based on functionality.
