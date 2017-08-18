@@ -118,7 +118,7 @@ For example: the function `add_object_page()` was deprecated in WP 4.5. If usage
 
 By default, the value of the `minimum_supported_version` property is set to three versions before the currently released WP version (disregarding patch releases).
 
-For example: at the time of writing, the latest released WP version is `4.7.2`, so the default value of the `minimum_supported_version` property is currently `4.4`.
+For example: at the time of writing, the latest released WP version is `4.8.1`, so the default value of the `minimum_supported_version` property is currently `4.5`.
 
 ```xml
 <rule ref="WordPress.WP.DeprecatedFunctions">
@@ -126,6 +126,25 @@ For example: at the time of writing, the latest released WP version is `4.7.2`, 
 		<property name="minimum_supported_version" value="4.0" />
 	</properties>
 </rule>
+```
+
+#### Setting minimum supported WP version for all sniffs in one go (WPCS 0.14.0+)
+
+As this property becomes available to more and more sniffs and - in nearly all cases -, the same minimum supported WP version should be used for all sniffs using this property, the ability to set the minimum version via a configuration variable has been added to the sniff.
+
+**Important:** The value passed to this configuration variable will take priority over the property value set for individual sniffs.
+
+```xml
+<config name="minimum_supported_wp_version" value="4.5"/>
+``` 
+
+#### Setting minimum supported WP version from the command line (WPCS 0.14.0+)
+
+Setting the property in one go for all sniffs via a configuration variable can also be done from the command line.
+
+To set the property from the command line, use `--runtime-set minimum_supported_wp_version` and pass the version number.
+```bash
+phpcs . --standard=WordPress --runtime-set minimum_supported_wp_version 4.5
 ```
 
 
