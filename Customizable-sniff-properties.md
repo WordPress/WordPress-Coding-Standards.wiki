@@ -61,7 +61,7 @@ If this property is not set, these checks will be skipped.
 </rule>
 ```
 
-#### Setting text_domain from the command line
+#### Setting text_domain from the command line (WPCS 0.11.0+)
 
 This property can also be set from the command line.
 
