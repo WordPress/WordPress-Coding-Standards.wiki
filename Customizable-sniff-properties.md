@@ -10,14 +10,18 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
 
 ## Table of contents
 
+## Table of contents
+
   * [Properties strongly recommended to be set](#properties-strongly-recommended-to-be-set)
     + [Internationalization: setting your text domain](#internationalization-setting-your-text-domain)
-      - [Setting text_domain from the command line](#setting-text_domain-from-the-command-line)
+      - [Setting text_domain from the command line (WPCS 0.11.0+)](#setting-text_domain-from-the-command-line-wpcs-0110)
     + [Naming Conventions: prefix everything in the global namespace](#naming-conventions-prefix-everything-in-the-global-namespace)
       - [Setting prefixes from the command line](#setting-prefixes-from-the-command-line)
     + [Minimum WP version to check for usage of deprecated functions, classes and function parameters](#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters)
+      - [Setting minimum supported WP version for all sniffs in one go (WPCS 0.14.0+)](#setting-minimum-supported-wp-version-for-all-sniffs-in-one-go-wpcs-0140)
+      - [Setting minimum supported WP version from the command line (WPCS 0.14.0+)](#setting-minimum-supported-wp-version-from-the-command-line-wpcs-0140)
     + [Themes: allow filename exceptions](#themes-allow-filename-exceptions)
-    + [Custom unit test classes](#custom-unit-test-classes)
+    + [Custom Unit test classes](#custom-unit-test-classes)
   * [Optional properties](#optional-properties)
     + [Excluding a group of checks](#excluding-a-group-of-checks)
       - [Existing exclusions](#existing-exclusions)
@@ -35,6 +39,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
+    + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
     + [Error type for file system writes](#error-type-for-file-system-writes)
