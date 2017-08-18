@@ -631,6 +631,24 @@ In that case, you can set the `remove_only` property to `false` for a stricter c
 </rule>
 ```
 
+### Admin Bar visibility manipulations
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`Arrays.ArrayDeclarationSpacing` | `allow_single_item_single_line_associative_arrays` | bool | `true` | 0.14.0
+
+Since WPCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any associative array was multi-line.
+In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item associative arrays and the sniff has been adjusted accordingly. This change is included in WPCS since version 0.14.0.
+
+By setting the `allow_single_item_single_line_associative_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all associative arrays, independently of the number of array items.
+
+```xml
+<rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
+	<properties>
+		<property name="allow_single_item_single_line_associative_arrays" value="false" />
+	</properties>
+</rule>
+```
 
 ## Optional, but discouraged properties
 
