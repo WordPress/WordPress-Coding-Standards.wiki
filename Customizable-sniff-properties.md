@@ -650,7 +650,7 @@ In that case, you can set the `remove_only` property to `false` for a stricter c
 </rule>
 ```
 
-### Admin Bar visibility manipulations
+### Arrays: Forcing single item associative arrays to be multi-line
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
