@@ -144,4 +144,4 @@ echo some_html();
 There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut up WPCS, you also improve your code in the process!
 
 ---
-\* For historical reasons, the `cache` and `db call` flags cannot currently be used together, although each of them can be used along with any other flags. They also behave slightly different than other flags when used in multi-line statements: other flags need to come at the end of the first line of the statement, while these two are required to come after the `;` on the last line instead.
+\* For historical reasons, the `cache` and `db call` flags cannot currently be used together like this as the other flags can: `cache, db call ok.` Instead, they have to be used together like this: `cache ok, db call ok.` (each must be immediately followed by `ok`). They also behave slightly different than other flags when used in multi-line statements: other flags need to come at the end of the first line of the statement, while these two are required to come after the `;` on the last line instead.
