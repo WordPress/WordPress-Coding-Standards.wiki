@@ -10,8 +10,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
 
 ## Table of contents
 
-## Table of contents
-
   * [Properties strongly recommended to be set](#properties-strongly-recommended-to-be-set)
     + [Internationalization: setting your text domain](#internationalization-setting-your-text-domain)
       - [Setting text_domain from the command line (WPCS 0.11.0+)](#setting-text_domain-from-the-command-line-wpcs-0110)
