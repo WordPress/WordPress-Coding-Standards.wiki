@@ -26,6 +26,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [Disregard class file name rules](#disregard-class-file-name-rules)
     + [Custom word delimiters in hook names](#custom-word-delimiters-in-hook-names)
     + [Mixed case property name exceptions](#mixed-case-property-name-exceptions)
+    + [VIP PostsPerPage: post limit](#vip-postsperpage-post-limit)
     + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
     + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
     + [Control structures: blank lines after control structures](#control-structures-blank-lines-after-control-structures)
@@ -365,6 +366,25 @@ This sniff property allows you to declare a whitelist of mixed case class proper
 <rule ref="WordPress.NamingConventions.ValidVariableName">
 	<properties>
 		<property name="customPropertiesWhitelist" type="array" value="myMixedCasePropery,AnotherMixedCaseProperty" />
+	</properties>
+</rule>
+```
+
+
+### VIP PostsPerPage: post limit
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.VIP.PostsPerPage` | `posts_per_page` | int | `100` | 0.14.0
+
+The `WordPress.VIP.PostsPerPage` sniff warns about queries using a high pagination limit. By default _"high"_ is interpreted as _"more than 100 posts"_.
+
+The `posts_per_page` property allows for setting an arbitrary limit.
+
+```xml
+<rule ref="WordPress.VIP.PostsPerPage">
+	<properties>
+		<property name="posts_per_page" value="200"/>
 	</properties>
 </rule>
 ```
