@@ -36,6 +36,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom output escaping functions](#xss-custom-output-escaping-functions)
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
+    + [Precision alignment: exempt certain tokens](#precision-alignment-exempt-certain-tokens)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
     + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
@@ -632,6 +633,25 @@ The above property allows you to add the names of these functions to the whiteli
 </rule>
 ```
 
+### Precision alignment: exempt certain tokens
+
+WordPress Sniff | Property name | Property type | Available since:
+----- | ------------- | ------------- | ----------------
+`WhiteSpace.PrecisionAlignment` | `ignoreAlignmentTokens` | array | 0.14.0
+
+The `WordPress.WhiteSpace.PrecisionAlignment` sniff detects precision alignment, i.e. indentation to a position not equal to a tab-stop.
+
+Precision alignment is rarely needed and discouraged for WordPress Core.
+
+The `ignoreAlignmentTokens` property allows for providing a list of tokens for which (preceding) precision alignment should be ignored.
+
+```xml
+<rule ref="WordPress.WhiteSpace.PrecisionAlignment">
+	<properties>
+		<property name="ignoreAlignmentTokens" type="array" value="T_COMMENT,T_INLINE_HTML"/>
+	</properties>
+</rule>
+```
 
 ### Admin Bar visibility manipulations
 
