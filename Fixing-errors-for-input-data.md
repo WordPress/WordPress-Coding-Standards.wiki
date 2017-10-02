@@ -108,4 +108,4 @@ There are a few things that you should take note of:
 
 - We need to validate `$_POST['foo_nonce']` just like any other input data.
 - It also needs to be sanitized, since `wp_verify_nonce()` is a pluggable function, and so it isn't considered a sanitizing function itself.
-- Since an nonce will only include alpha-numeric characters, we use `sanitize_key()` to sanitize it. Because `sanitize_key()` will automatically strip out any quotes or slashes, WPCS will know that `wp_unslash()` isn't needed in this case, and won't report a slashing error.
+- Since a nonce will only include alpha-numeric characters, we use `sanitize_key()` to sanitize it. Because `sanitize_key()` will automatically strip out any quotes or slashes, WPCS will know that `wp_unslash()` isn't needed in this case, and won't report a slashing error.
