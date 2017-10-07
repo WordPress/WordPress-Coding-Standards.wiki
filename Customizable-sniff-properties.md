@@ -277,7 +277,7 @@ Ruleset | Sniff | Excluded groups
 `WordPress-VIP` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
 `WordPress` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
 
-If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use either the `WordPress-Extra`, `WordPress-VIP` or `WordPress` ruleset, it will overrule the existing exclusions.
+If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use either the `WordPress-VIP` or `WordPress` ruleset, it will overrule the existing exclusions.
 
 To maintain the WPCS native exclusions, you will need to add these to the value you set in your ruleset.
 
@@ -285,7 +285,7 @@ To maintain the WPCS native exclusions, you will need to add these to the value 
 <rule ref="WordPress-Extra" />
 <rule ref="WordPress.PHP.DiscouragedFunctions">
 	<properties>
-		<property name="exclude" value="create_function,runtime_configuration" />
+		<property name="exclude" value="obfuscation" />
 	</properties>
 </rule>
 ```
