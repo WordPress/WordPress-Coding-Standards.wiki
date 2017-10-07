@@ -274,9 +274,8 @@ The WordPress rulesets contain a limited set of existing exclusions:
 
 Ruleset | Sniff | Excluded groups
 ------- | ----- | ---------------
-`WordPress-Extra` | `WordPress.PHP.DiscouragedPHPFunctions` | `create_function`
 `WordPress-VIP` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
-`WordPress` | `WordPress.PHP.DiscouragedPHPFunctions` | `create_function,obfuscation`
+`WordPress` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
 
 If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use either the `WordPress-Extra`, `WordPress-VIP` or `WordPress` ruleset, it will overrule the existing exclusions.
 
