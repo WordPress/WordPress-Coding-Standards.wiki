@@ -39,10 +39,10 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
     + [Precision alignment: exempt certain tokens](#precision-alignment-exempt-certain-tokens)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
-    + [Array operator alignment: Allow for new lines](#array-operator-alignment-allow-for-new-lines)
-    + [Array operator alignment: Allow non-exact alignment](#array-operator-alignment-allow-non-exact-alignment)
-    + [Array operator alignment: Maximum column](#array-operator-alignment-maximum-column)
-    + [Array operator alignment: Dealing with multi-line items](#array-operator-alignment-dealing-with-multi-line-items)
+    + [Array alignment: Allow for new lines](#array-alignment-allow-for-new-lines)
+    + [Array alignment: Allow non-exact alignment](#array-alignment-allow-non-exact-alignment)
+    + [Array alignment: Maximum column](#array-alignment-maximum-column)
+    + [Array alignment: Dealing with multi-line items](#array-alignment-dealing-with-multi-line-items)
     + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
@@ -696,13 +696,13 @@ In that case, you can set the `remove_only` property to `false` for a stricter c
 </rule>
 ```
 
-### Array operator alignment: Allow for new lines
+### Array alignment: Allow for new lines
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
 `Arrays.MultipleStatementAlignment` | `ignoreNewline` | bool | `true` | 0.14.0
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators `=>` in a multi-line, multi-statement array are aligned.
+The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
 To avoid excessively long lines, sometimes the array assignment operator will be on a new line:
 ```php
@@ -724,13 +724,13 @@ By setting the `ignoreNewline` property to `false`, you can force the sniff to t
 </rule>
 ```
 
-### Array operator alignment: Allow non-exact alignment
+### Array alignment: Allow non-exact alignment
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
 `Arrays.MultipleStatementAlignment` | `exact` | bool | `true` | 0.14.0
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators `=>` in a multi-line, multi-statement array are aligned.
+The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
 If the `exact` property is `true` (default), the alignment has to be exactly 1 space from the end of the widest index.
 
@@ -743,12 +743,14 @@ This allows for cleaner diffs as the array operators do not have to be realigned
 Example:
 ```php
 /*
- * With `exact` set to `true`, this array would be fixed to align at the end of `even_longer_key` + 1 space.
- * With `exact` set to `false`, this would be accepted as a valid alignment.
+ * With `exact` set to `true`, this array would be fixed to align at the end
+ * of `even_longer_key` + 1 space.
+ * With `exact` set to `false`, the below would be accepted as a valid alignment.
  *
- * And with `exact` set to `false`, taking the `even_longer_key` array item out of the array would
- * not impact the alignment, while with `exact` set to `true`, the assignment operators for the
- * whole array would need to be re-aligned.
+ * And with `exact` set to `false`, taking the `even_longer_key` array item
+ * out of the array would not impact the alignment, while with `exact` set
+ * to `true`, the assignment operators for the whole array would need
+ * to be re-aligned.
  */
 $array = array(
     'short_key'         => 'value',
@@ -766,16 +768,17 @@ $array = array(
 </rule>
 ```
 
-### Array operator alignment: Maximum column
+### Array alignment: Maximum column
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
 `Arrays.MultipleStatementAlignment` | `maxColumn` | int | `1000` | 0.14.0
 
 > **Note**: while the sniff default is `1000`, the `WordPress-Core` setting for this property is `60`!
+>
 > As the `WordPress-Core` ruleset is included in the `WordPress`, `WordPress-Extra` and `WordPress-VIP` rulesets, this value of `60` will be inherited by these three rulesets.
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators - `=>` - in a multi-line, multi-statement array are aligned.
+The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
 When an array contains very long keys or has a lot or indentation/nesting, this alignment could make the lines even longer.
 
@@ -796,49 +799,42 @@ N.B.: The `maxColumn` value is regarded as a hard value, i.e. includes indentati
 </rule>
 ```
 
-### Array operator alignment: Dealing with multi-line items
+### Array alignment: Dealing with multi-line items
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
 `Arrays.MultipleStatementAlignment` | `alignMultilineItems` | string | `always` | 0.14.0
 
-The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators - `=>` - in a multi-line, multi-statement array are aligned.
+The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
 Sometimes, however, there may be complex nested arrays which makes alignment of the top-level array assignment operators awkward.
 
-With this property, you can toggle whether or not to align the arrow operator for multi-line array items.
+With this property, you can toggle whether or not to align the arrow operator for multi-line array items, such as array items with another array as the value.
 
-**Note**: Whether or not an item is regarded as multi-line is based on the **value** of the item, not the key.
+**Note**:
+Whether or not an item is regarded as multi-line is based on the **value** of the item, not the key.
 
-Valid values are:
-- 'always':   Default. Align all arrays items regardless of single/multi-line.
-- 'never':    Never align array items which span multiple lines.
-              This will enforce one space between the array index and the
-              double arrow operator for multi-line array items, independently
-              of the alignment of the rest of the array items.
-              Multi-line items where the arrow is already aligned with the
-              "expected" alignment, however, will be left alone.
-- operator :  Only align the operator for multi-line arrays items if the
-  + number    percentage of multi-line items passes the comparison.
-              - As it is a percentage, the number has to be between 0 and 100.
-              - Supported operators: <, <=, >, >=, ==, =, !=, <>
-              - The percentage is calculated against all array items
-                (with and without assignment operator).
-              - The (new) expected alignment will be calculated based only
-                on the items being aligned.
-              - Multi-line items where the arrow is already aligned with the
-                (new) "expected" alignment, however, will be left alone.
-              Examples:
-              * Setting this to `!=100` or `<100` means that alignment will
-                be enforced, unless *all* array items are multi-line.
-                This is probably the most commonly desired situation.
-              * Setting this to `=100` means that alignment will only
-                be enforced, if *all* array items are multi-line.
-              * Setting this to `<50` means that the majority of array items
-                need to be single line before alignment is enforced for
-                multi-line items in the array.
-              * Setting this to `=0` is useless as in that case there are
-                no multi-line items in the array anyway.
+#### Valid values for the property are:
+- `always`:   Default. Align all arrays items regardless of single/multi-line.
+- `never`:    Never align array items which span multiple lines.
+
+    This will enforce one space between the array index and the double arrow operator for multi-line array items, independently of the alignment of the rest of the array items.
+
+    Multi-line items where the arrow is already aligned with the "expected" alignment, however, will be left alone.
+- operator + number :  Only align the operator for multi-line arrays items if the percentage of multi-line items passes the comparison.
+    - As it is a percentage, the number has to be between 0 and 100.
+    - Supported operators: `<`, `<=`, `>`, `>=`, `==`, `=`, `!=`, `<>`
+    - The percentage is calculated against all array items (with and without assignment operator).
+    - The (new) expected alignment will be calculated based only on the items being aligned.
+    - Multi-line items where the arrow is already aligned with the (new) "expected" alignment, however, will be left alone.
+
+    Examples:
+    * Setting this to `!=100` or `<100` means that alignment will be enforced, unless *all* array items are multi-line.
+
+       This is probably the most commonly desired situation.
+    * Setting this to `=100` means that alignment will only be enforced, if *all* array items are multi-line.
+    * Setting this to `<50` means that the majority of array items need to be single line before alignment is enforced for multi-line items in the array.
+    * Setting this to `=0` is useless as in that case there are no multi-line items in the array anyway.
 
 This setting will respect the `ignoreNewline` and `maxColumnn` settings.
 
