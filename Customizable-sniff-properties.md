@@ -26,6 +26,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [Disregard class file name rules](#disregard-class-file-name-rules)
     + [Custom word delimiters in hook names](#custom-word-delimiters-in-hook-names)
     + [Mixed case property name exceptions](#mixed-case-property-name-exceptions)
+    + [VIP CronInterval: minimum interval](#vip-croninterval-minimum-interval)
     + [VIP PostsPerPage: post limit](#vip-postsperpage-post-limit)
     + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
     + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
@@ -373,6 +374,23 @@ This sniff property allows you to declare a whitelist of mixed case class proper
 </rule>
 ```
 
+### VIP CronInterval: minimum interval
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WordPress.VIP.CronInterval` | `min_interval` | int | `900` | 0.14.0
+
+The `WordPress.VIP.CronInterval` sniff warns about cron schedules being added with a repeat frequency of less than 15 minutes (900 seconds).
+
+The `min_interval` property allows for setting an arbitrary minimum interval value. The value has to be passed in seconds.
+
+```xml
+<rule ref="WordPress.VIP.CronInterval">
+	<properties>
+		<property name="min_interval" value="1800"/>
+	</properties>
+</rule>
+```
 
 ### VIP PostsPerPage: post limit
 
