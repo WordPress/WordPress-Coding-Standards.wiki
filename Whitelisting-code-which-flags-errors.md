@@ -32,13 +32,21 @@ $foo = some_html();
 echo $foo; // WPCS: XSS ok, sanitization ok.
 ```
 
-For multi-line statements, the inline comment should be placed at the end of the first line*:
+For multi-line statements, the inline comment should be placed at the end of the first line *:
 
 ```php
 printf( '%s', // WPCS: XSS ok.
     $foo
 );
+
+/*
+ * However, as of WPCS 0.14.0, the comment can also be placed at the end of the statement:
+ */
+printf( '%s',
+    $foo
+); // WPCS: XSS ok.
 ```
+
 
 ## Available flags for whitelists
 
