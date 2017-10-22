@@ -35,16 +35,18 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
+    + [Arbitrary parentheses: amount of whitespace required](#arbitrary-parentheses-amount-of-whitespace-required)
+    + [Arbitrary parentheses: allow for new lines](#arbitrary-parentheses-allow-for-new-lines)
     + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
     + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
     + [Control structures: blank lines after control structures](#control-structures-blank-lines-after-control-structures)
     + [Control structures: space before colon in alternative syntax](#control-structures-space-before-colon-in-alternative-syntax)
     + [Precision alignment: exempt certain tokens](#precision-alignment-exempt-certain-tokens)
     + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
-    + [Array alignment: Allow for new lines](#array-alignment-allow-for-new-lines)
-    + [Array alignment: Allow non-exact alignment](#array-alignment-allow-non-exact-alignment)
-    + [Array alignment: Maximum column](#array-alignment-maximum-column)
-    + [Array alignment: Dealing with multi-line items](#array-alignment-dealing-with-multi-line-items)
+    + [Array alignment: allow for new lines](#array-alignment-allow-for-new-lines)
+    + [Array alignment: allow non-exact alignment](#array-alignment-allow-non-exact-alignment)
+    + [Array alignment: maximum column](#array-alignment-maximum-column)
+    + [Array alignment: dealing with multi-line items](#array-alignment-dealing-with-multi-line-items)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
     + [Error type for file system writes](#error-type-for-file-system-writes)
@@ -601,6 +603,46 @@ In that case, you can set the `remove_only` property to `false` for a stricter c
 </rule>
 ```
 
+### Arbitrary parentheses: amount of whitespace required
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WhiteSpace.ArbitraryParenthesesSpacing` | `spacingInside` | int | `1` | 0.14.0
+
+The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which **_don't_** belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
+
+By default, `1` space is expected on the inside of the parentheses.
+
+This can be customized by passing a different value for the `spacingInside` property.
+
+```xml
+<rule ref="WordPress.WhiteSpace.ArbitraryParenthesesSpacing">
+	<properties>
+		<property name="spacingInside" value="0" />
+	</properties>
+</rule>
+```
+
+### Arbitrary parentheses: allow for new lines
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WhiteSpace.ArbitraryParenthesesSpacing` | `ignoreNewlines` | bool | `true` | 0.14.0
+
+The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which **_don't_** belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
+
+By default, a new line when found - instead of the correct spacing - will be allowed.
+
+By setting the `ignoreNewlines` property to `false`, you can force the sniff to throw errors for this, as well as allow `phpcbf` to auto-fix it.
+
+```xml
+<rule ref="WordPress.WhiteSpace.ArbitraryParenthesesSpacing">
+	<properties>
+		<property name="ignoreNewlines" value="false" />
+	</properties>
+</rule>
+```
+
 ### Control structures: whitespace checking for closures
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
@@ -733,7 +775,7 @@ By setting the `allow_single_item_single_line_associative_arrays` property to `f
 </rule>
 ```
 
-### Array alignment: Allow for new lines
+### Array alignment: allow for new lines
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
@@ -761,7 +803,7 @@ By setting the `ignoreNewline` property to `false`, you can force the sniff to t
 </rule>
 ```
 
-### Array alignment: Allow non-exact alignment
+### Array alignment: allow non-exact alignment
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
@@ -805,7 +847,7 @@ $array = array(
 </rule>
 ```
 
-### Array alignment: Maximum column
+### Array alignment: maximum column
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
@@ -836,7 +878,7 @@ N.B.: The `maxColumn` value is regarded as a hard value, i.e. includes indentati
 </rule>
 ```
 
-### Array alignment: Dealing with multi-line items
+### Array alignment: dealing with multi-line items
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
