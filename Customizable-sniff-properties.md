@@ -609,7 +609,7 @@ WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
 `WhiteSpace.ArbitraryParenthesesSpacing` | `spacingInside` | int | `1` | 0.14.0
 
-The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which **_don't_** belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
+The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which _don't_ belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
 
 By default, `1` space is expected on the inside of the parentheses.
 
@@ -629,7 +629,7 @@ WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
 `WhiteSpace.ArbitraryParenthesesSpacing` | `ignoreNewlines` | bool | `true` | 0.14.0
 
-The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which **_don't_** belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
+The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which _don't_ belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
 
 By default, a new line when found - instead of the correct spacing - will be allowed.
 
