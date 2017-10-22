@@ -28,10 +28,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [Mixed case property name exceptions](#mixed-case-property-name-exceptions)
     + [VIP CronInterval: minimum interval](#vip-croninterval-minimum-interval)
     + [VIP PostsPerPage: post limit](#vip-postsperpage-post-limit)
-    + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
-    + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
-    + [Control structures: blank lines after control structures](#control-structures-blank-lines-after-control-structures)
-    + [Control structures: space before colon in alternative syntax](#control-structures-space-before-colon-in-alternative-syntax)
     + [Custom database query caching functions](#custom-database-query-caching-functions)
     + [Custom input sanitization functions](#custom-input-sanitization-functions)
     + [Input validation scope](#input-validation-scope)
@@ -39,6 +35,10 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
+    + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
+    + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
+    + [Control structures: blank lines after control structures](#control-structures-blank-lines-after-control-structures)
+    + [Control structures: space before colon in alternative syntax](#control-structures-space-before-colon-in-alternative-syntax)
     + [Precision alignment: exempt certain tokens](#precision-alignment-exempt-certain-tokens)
     + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
     + [Array alignment: Allow for new lines](#array-alignment-allow-for-new-lines)
@@ -411,99 +411,6 @@ The `posts_per_page` property allows for setting an arbitrary limit.
 ```
 
 
-### Control structures: whitespace checking for closures
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`WhiteSpace.ControlStructureSpacing` | `spaces_before_closure_open_paren` | int | `-1` | 0.7.0
-
-The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check whether there is a space between the `function` keyword and the open parenthesis for [closures](http://php.net/manual/en/functions.anonymous.php).
-
-This check is turned off by default.
-
-To turn it on, set the `spaces_before_closure_open_paren` property to either `0` (space forbidden: `function() {}` ) or `1` (space required: `function () {}`).
-
-```xml
-<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
-	<properties>
-		<property name="spaces_before_closure_open_paren" value="0" />
-	</properties>
-</rule>
-```
-
-
-### Control structures: blank lines at the start and end of control structures
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`WhiteSpace.ControlStructureSpacing` | `blank_line_check` | bool | `false` | 0.2.0
-
-The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines at the start and end of control structures and to remove these with the fixer.
-
-This check is turned off by default. To turn it on, set the `blank_line_check` property to `true`.
-
-```xml
-<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
-	<properties>
-		<property name="blank_line_check" value="true" />
-	</properties>
-</rule>
-```
-
-
-### Control structures: blank lines after control structures
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`WhiteSpace.ControlStructureSpacing` | `blank_line_after_check` | bool | `true` | 0.3.0
-
-The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines after control structures and to removed these with the fixer.
-
-This check is turned on by default. To turn it off, set the `blank_line_after_check` property to `false`.
-
-```xml
-<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
-	<properties>
-		<property name="blank_line_after_check" value="false" />
-	</properties>
-</rule>
-```
-
-
-### Control structures: space before colon in alternative syntax
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`WhiteSpace.ControlStructureSpacing` | `space_before_colon` | string | `required` | 0.4.0
-
-For [control structures using alternative syntax](http://php.net/manual/en/control-structures.alternative-syntax.php) - as often used in themes - the `WordPress.WhiteSpace.ControlStructureSpacing` sniff checks for a space between the condition and the colon.
-
-```php
-// Good:
-<php if ( isset( $foo ) ) : ?>
-Foo!
-<?php endif; ?>
-```
-```php
-// Bad:
-<php if ( isset( $foo ) ): ?>
-Foo!
-<?php endif; ?>
-```
-
-This space is required by default.
-
-You can change this requirement by setting the `space_before_colon` property. Allowed values: `required`, `forbidden` (space not allowed), `optional` (check is skipped).
-
-```xml
-<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
-	<properties>
-		<property name="space_before_colon" value="forbidden" />
-	</properties>
-</rule>
-```
-
-
 ### Custom database query caching functions
 
 WordPress Sniff | Property name | Property type | Available since:
@@ -693,6 +600,99 @@ In that case, you can set the `remove_only` property to `false` for a stricter c
 	</properties>
 </rule>
 ```
+
+### Control structures: whitespace checking for closures
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WhiteSpace.ControlStructureSpacing` | `spaces_before_closure_open_paren` | int | `-1` | 0.7.0
+
+The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check whether there is a space between the `function` keyword and the open parenthesis for [closures](http://php.net/manual/en/functions.anonymous.php).
+
+This check is turned off by default.
+
+To turn it on, set the `spaces_before_closure_open_paren` property to either `0` (space forbidden: `function() {}` ) or `1` (space required: `function () {}`).
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="spaces_before_closure_open_paren" value="0" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: blank lines at the start and end of control structures
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WhiteSpace.ControlStructureSpacing` | `blank_line_check` | bool | `false` | 0.2.0
+
+The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines at the start and end of control structures and to remove these with the fixer.
+
+This check is turned off by default. To turn it on, set the `blank_line_check` property to `true`.
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="blank_line_check" value="true" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: blank lines after control structures
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WhiteSpace.ControlStructureSpacing` | `blank_line_after_check` | bool | `true` | 0.3.0
+
+The `WordPress.WhiteSpace.ControlStructureSpacing` sniff has the ability to check for stray blank lines after control structures and to removed these with the fixer.
+
+This check is turned on by default. To turn it off, set the `blank_line_after_check` property to `false`.
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="blank_line_after_check" value="false" />
+	</properties>
+</rule>
+```
+
+
+### Control structures: space before colon in alternative syntax
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WhiteSpace.ControlStructureSpacing` | `space_before_colon` | string | `required` | 0.4.0
+
+For [control structures using alternative syntax](http://php.net/manual/en/control-structures.alternative-syntax.php) - as often used in themes - the `WordPress.WhiteSpace.ControlStructureSpacing` sniff checks for a space between the condition and the colon.
+
+```php
+// Good:
+<php if ( isset( $foo ) ) : ?>
+Foo!
+<?php endif; ?>
+```
+```php
+// Bad:
+<php if ( isset( $foo ) ): ?>
+Foo!
+<?php endif; ?>
+```
+
+This space is required by default.
+
+You can change this requirement by setting the `space_before_colon` property. Allowed values: `required`, `forbidden` (space not allowed), `optional` (check is skipped).
+
+```xml
+<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+	<properties>
+		<property name="space_before_colon" value="forbidden" />
+	</properties>
+</rule>
+```
+
 
 ### Precision alignment: exempt certain tokens
 
