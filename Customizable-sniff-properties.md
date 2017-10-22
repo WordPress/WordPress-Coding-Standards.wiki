@@ -38,13 +38,13 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom output escaping functions](#xss-custom-output-escaping-functions)
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
-    + [Precision alignment: exempt certain tokens](#precision-alignment-exempt-certain-tokens)
     + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
+    + [Precision alignment: exempt certain tokens](#precision-alignment-exempt-certain-tokens)
+    + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
     + [Array alignment: Allow for new lines](#array-alignment-allow-for-new-lines)
     + [Array alignment: Allow non-exact alignment](#array-alignment-allow-non-exact-alignment)
     + [Array alignment: Maximum column](#array-alignment-maximum-column)
     + [Array alignment: Dealing with multi-line items](#array-alignment-dealing-with-multi-line-items)
-    + [Arrays: Forcing single item associative arrays to be multi-line](#arrays-forcing-single-item-associative-arrays-to-be-multi-line)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
     + [Error type for file system writes](#error-type-for-file-system-writes)
@@ -674,6 +674,26 @@ The above property allows you to add the names of these functions to the whiteli
 </rule>
 ```
 
+### Admin Bar visibility manipulations
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`VIP.AdminBarRemoval` | `remove_only` | bool | `true` | 0.11.0
+
+The `WordPress.VIP.AdminBarRemoval` sniff was crafted specifically for the WP VIP platform and strongly discourages the removal and hiding of the admin bar.
+
+In some cases, like when reviewing a theme to be published on wordpress.org, you may want to be even stricter and not allow the visibility of the admin bar to be manipulated at all.
+
+In that case, you can set the `remove_only` property to `false` for a stricter check.
+
+```xml
+<rule ref="WordPress.VIP.AdminBarRemoval">
+	<properties>
+		<property name="remove_only" value="false" />
+	</properties>
+</rule>
+```
+
 ### Precision alignment: exempt certain tokens
 
 WordPress Sniff | Property name | Property type | Available since:
@@ -694,22 +714,21 @@ The `ignoreAlignmentTokens` property allows for providing a list of tokens for w
 </rule>
 ```
 
-### Admin Bar visibility manipulations
+### Arrays: Forcing single item associative arrays to be multi-line
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`VIP.AdminBarRemoval` | `remove_only` | bool | `true` | 0.11.0
+`Arrays.ArrayDeclarationSpacing` | `allow_single_item_single_line_associative_arrays` | bool | `true` | 0.14.0
 
-The `WordPress.VIP.AdminBarRemoval` sniff was crafted specifically for the WP VIP platform and strongly discourages the removal and hiding of the admin bar.
+Since WPCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any associative array was multi-line.
+In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item associative arrays and the sniff has been adjusted accordingly. This change is included in WPCS since version 0.14.0.
 
-In some cases, like when reviewing a theme to be published on wordpress.org, you may want to be even stricter and not allow the visibility of the admin bar to be manipulated at all.
-
-In that case, you can set the `remove_only` property to `false` for a stricter check.
+By setting the `allow_single_item_single_line_associative_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all associative arrays, independently of the number of array items.
 
 ```xml
-<rule ref="WordPress.VIP.AdminBarRemoval">
+<rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
 	<properties>
-		<property name="remove_only" value="false" />
+		<property name="allow_single_item_single_line_associative_arrays" value="false" />
 	</properties>
 </rule>
 ```
@@ -860,25 +879,6 @@ This setting will respect the `ignoreNewline` and `maxColumnn` settings.
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
 		<property name="alignMultilineItems" value="!=100" />
-	</properties>
-</rule>
-```
-
-### Arrays: Forcing single item associative arrays to be multi-line
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`Arrays.ArrayDeclarationSpacing` | `allow_single_item_single_line_associative_arrays` | bool | `true` | 0.14.0
-
-Since WPCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any associative array was multi-line.
-In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item associative arrays and the sniff has been adjusted accordingly. This change is included in WPCS since version 0.14.0.
-
-By setting the `allow_single_item_single_line_associative_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all associative arrays, independently of the number of array items.
-
-```xml
-<rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
-	<properties>
-		<property name="allow_single_item_single_line_associative_arrays" value="false" />
 	</properties>
 </rule>
 ```
