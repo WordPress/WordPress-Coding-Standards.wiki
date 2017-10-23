@@ -779,7 +779,7 @@ By setting the `allow_single_item_single_line_associative_arrays` property to `f
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`Arrays.MultipleStatementAlignment` | `ignoreNewline` | bool | `true` | 0.14.0
+`Arrays.MultipleStatementAlignment` | `ignoreNewlines` | bool | `true` | 0.14.0
 
 The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
@@ -793,12 +793,12 @@ $array = array(
 
 By default this style of array definition is allowed.
 
-By setting the `ignoreNewline` property to `false`, you can force the sniff to throw errors for this and to auto-fix this when running `phpcbf`.
+By setting the `ignoreNewlines` property to `false`, you can force the sniff to throw errors for this and to auto-fix this when running `phpcbf`.
 
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
-		<property name="ignoreNewline" value="false" />
+		<property name="ignoreNewlines" value="false" />
 	</properties>
 </rule>
 ```
@@ -915,7 +915,7 @@ Whether or not an item is regarded as multi-line is based on the **value** of th
     * Setting this to `<50` means that the majority of array items need to be single line before alignment is enforced for multi-line items in the array.
     * Setting this to `=0` is useless as in that case there are no multi-line items in the array anyway.
 
-This setting will respect the `ignoreNewline` and `maxColumnn` settings.
+This setting will respect the `ignoreNewlines` and `maxColumnn` settings.
 
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
