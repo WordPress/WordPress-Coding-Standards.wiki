@@ -18,7 +18,7 @@ echo $foo; // WPCS: XSS ok.
 
 A specially formatted inline comment has been appended to the line, stating that the line is "ok" and is not vulnerable to XSS. When this comment is in place, the error to which it refers will be ignored by WPCS.
 
-The inline comment is in the format `// WPCS: {flag} ok.` The available flags are listed below.
+The inline comment is typically in the format `// WPCS: {flag} ok.`, though any prefix and suffix can be added to the `{flag}`. It must use the `//` comment format. The available flags are listed below.
 
 Multiple flags can be combined in one comment like this:
 
@@ -85,7 +85,7 @@ Tip: before whitelisting a query, if you are passing user-supplied data through 
 ### Use of superglobal
 _WPCS 0.3.0+_
 
-`// WPCS: input var okay.`
+`// WPCS: input var ok.`
 
 ### Direct database query*
 _WPCS 0.3.0+_
@@ -127,9 +127,9 @@ _WPCS 0.14.0+_
 
 ## When to Use
 
-These flags are provided for convenience, but using them should generally be avoided. Most of the time you can fix the error by either refactoring your code, or by updating the configuration of WPCS.
+These flags are provided for convenience, but using them should generally be avoided. Most of the time you can fix the error by either refactoring your code or by updating the configuration of WPCS.
 
-Using our example above, ideally we might refactor the code to be something like this:
+Using our example above, ideally, we might refactor the code to be something like this:
 
 ```php
 function some_html() {
@@ -159,7 +159,7 @@ function some_html() {
 echo some_html();
 ```
 
-There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut up WPCS, you also improve your code in the process!
+There are cases where refactoring is impractical or impossible, but usually, you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut up WPCS, you also improve your code in the process!
 
 ---
 \* For historical reasons, the `cache` and `db call` flags cannot currently be used together like this as the other flags can: `cache, db call ok.` Instead, they have to be used together like this: `cache ok, db call ok.` (each must be immediately followed by `ok`). They also behave slightly different than other flags when used in multi-line statements: other flags need to come at the end of the first line of the statement, while these two are required to come after the `;` on the last line instead.
