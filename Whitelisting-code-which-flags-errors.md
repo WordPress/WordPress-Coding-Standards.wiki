@@ -2,6 +2,10 @@ Sometimes, a block of code will be flagged by WPCS with an error which you wish 
 
 WPCS lets you whitelist given errors for a line or block of code.
 
+> **Note:** In PHPCS 3.2 a [new whitelisting comment format](https://github.com/squizlabs/PHP_CodeSniffer/issues/604#issuecomment-340614644) is being introduced, that can be used for all sniffs. 
+>
+>Example: `// phpcs:ignore WordPress.XSS.EscapeOutput`.
+
 ## Example
 
 The last line in the following block of code is safe, but will normally be flagged by WPCS for not being escaped on output.
