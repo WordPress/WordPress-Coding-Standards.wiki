@@ -8,9 +8,9 @@ Custom ruleset tweaks
 * [PHPCS 3 and including individual sniffs](PHPCS-3-and-including-individual-sniffs)
 
 Fixing errors
+* [Fixing errors for input data](Fixing-errors-for-input-data)
 * [Sanitizing array input data](Sanitizing-array-input-data)
 * [Escaping a WP_Error object](Escaping-a-WP_Error-object)
-* [Fixing errors for input data](Fixing-errors-for-input-data)
 * [Flagged superglobal usage in WordPress VIP](Flagged-superglobal-usage-in-WordPress-VIP)
 
 Ignoring errors
