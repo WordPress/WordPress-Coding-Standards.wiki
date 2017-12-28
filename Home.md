@@ -14,3 +14,5 @@ Here you can learn things like how to:
    - [Setting up WPCS to work in Atom](Setting-up-WPCS-to-work-in-Atom)
    - [Setting up WPCS when using Eclipse with XAMPP](Setting-up-WPCS-when-using-Eclipse-with-XAMPP)
    - [Setting up WPCS to work in Sublime Text](Setting-up-WPCS-to-work-in-Sublime-Text)
+   - [Setting up WPCS to work in PHPStorm](https://confluence.jetbrains.com/display/PhpStorm/WordPress+Development+using+PhpStorm#WordPressDevelopmentusingPhpStorm-PHPCodeSnifferwithWordPressCodingStandardsIntegrationinPhpStorm) (external link)
+   - [Setting up WPCS to work in Visual Studio](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
