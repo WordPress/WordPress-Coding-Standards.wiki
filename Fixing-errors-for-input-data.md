@@ -90,9 +90,9 @@ In all of the above examples, you'll probably also encounter another error:
  ERROR   | Processing form data without nonce verification 
 ```
 
-WPCS is telling you that you are processing input data without [using an nonce to guard against CSRF](https://developer.wordpress.org/plugins/security/nonces/).
+WPCS is telling you that you are processing input data without [using a nonce to guard against CSRF](https://developer.wordpress.org/plugins/security/nonces/).
 
-Let's take our previous example, and assume that you've added an nonce to the request, that will end up in `$_POST['foo_nonce']`. We'd verify that nonce like this:
+Let's take our previous example, and assume that you've added a nonce to the request, that will end up in `$_POST['foo_nonce']`. We'd verify that nonce like this:
 
 ```php
 if (
