@@ -80,7 +80,7 @@ if ( isset( $_POST['foo'] ) ) {
 
 It is also possible that the input data could be a complex array structure. For more information on how to deal with that, see our wiki page on [sanitizing array input data](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Sanitizing-array-input-data).
 
-For a complete list of sanitizing functions which WPCS recognizes, check [`WordPress_Sniff::$sanitizingFunctions`](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/develop/WordPress/Sniff.php#L232-L280). You can also check the [WordPress plugin handbook](https://developer.wordpress.org/plugins/security/securing-input/#sanitizing) for more information.
+For a complete list of sanitizing functions which WPCS recognizes, check [`WordPress_Sniff::$sanitizingFunctions`](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/develop/WordPress/Sniff.php#L336-L375). You can also check the [WordPress plugin handbook](https://developer.wordpress.org/plugins/security/securing-input/#sanitizing) for more information.
 
 ## Nonces
 
