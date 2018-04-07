@@ -1,6 +1,6 @@
 IDE configuration
 * [Atom](Setting-up-WPCS-to-work-in-Atom)
-* [Eclipse with XAMPP](Setting-up-WPCS-when-using-Eclipse-with-XAMPP)
+* [Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
 * [Sublime Text](Setting-up-WPCS-to-work-in-Sublime-Text)
 
 Custom ruleset tweaks
