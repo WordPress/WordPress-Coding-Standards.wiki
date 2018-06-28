@@ -117,6 +117,7 @@ phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
+`WP.AlternativeFunctions` | `minimum_supported_version` | string | 1.0.0
 `WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
 `WP.DeprecatedClasses` | `minimum_supported_version` | string | 0.12.0
 `WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
@@ -127,6 +128,8 @@ For deprecations before the `minimum_supported_version` it will throw an error.
 For deprecations between the `minimum_supported_version` and the current release (inclusive), it will throw a warning.
 
 For example: the function `add_object_page()` was deprecated in WP 4.5. If usage of this function is detected, the sniff will throw an error if the `minimum_supported_version` is `4.6` or higher. It will throw a warning if the `minimum_supported_version` is `4.5` or lower.
+
+Along the same lines, the `WordPress.WP.AlternativeFunctions` sniff will recommend WP alternatives for native PHP functions and will take the `minimum_supported_version` into account to make sure that the WP alternative is available in that version.
 
 By default, the value of the `minimum_supported_version` property is set to three versions before the currently released WP version (disregarding patch releases).
 
