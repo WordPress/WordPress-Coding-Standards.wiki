@@ -244,7 +244,7 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 `VIP.RestrictedFunctions` | `exclude` | string | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_page_by_path`, `get_page_by_title`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_is_mobile`, `wpcom_vip_get_term_link` (since 0.14.0), `wpcom_vip_get_term_by` (since 0.14.0), `wpcom_vip_get_category_by_slug` (since 0.14.0), ~~`wp_get_post_terms`~~ (since 0.12.0), ~~`get_term_link`, `get_term_by`, `get_category_by_slug`~~ (removed 0.14.0), ~~`wp_redirect`~~ (removed 1.0.0)
 `VIP.RestrictedVariables` | `exclude` | string | 0.3.0 | `user_meta`, `cache_constraints`
 `VIP.SessionFunctionsUsage` | `exclude` | string | 0.11.0 | `session`
-`WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`
+`WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`, `strip_tags` (since 1.0.0), `rand_seeding` (since 1.0.0), `rand` (since 1.0.0)
 `WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
 `WP.PostsPerPage` | `exclude` | string | 1.0.0 | `posts_per_page`
 `WP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
