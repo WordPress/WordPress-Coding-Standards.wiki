@@ -229,28 +229,27 @@ It is recommended that you use the same lists for all sniffs which support this 
 
 WordPress Sniff | Property name | Property type | Available since: | Groups:
 ----- | ------------- | ------------- | ---------------- | -------
-`DB.RestrictedClasses` | `exclude` | string | 0.10.0 | `mysql`
-`DB.RestrictedFunctions` | `exclude` | string | 0.10.0 | `mysql`
-`DB.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
-`PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
-`PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
-`PHP.DontExtract` | `exclude` | string | 0.10.0 | `extract`
-`PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
-`PHP.RestrictedPHPFunctions` | `exclude` | string | 0.14.0 | `create_function`
-`Security.SafeRedirect` | `exclude` | string | 1.0.0 | `wp_redirect`
-`VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
-`VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
-`VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
-`VIP.RestrictedFunctions` | `exclude` | string | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_page_by_path`, `get_page_by_title`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_is_mobile`, `wpcom_vip_get_term_link` (since 0.14.0), `wpcom_vip_get_term_by` (since 0.14.0), `wpcom_vip_get_category_by_slug` (since 0.14.0), ~~`wp_get_post_terms`~~ (since 0.12.0), ~~`get_term_link`, `get_term_by`, `get_category_by_slug`~~ (removed 0.14.0), ~~`wp_redirect`~~ (removed 1.0.0)
-`VIP.RestrictedVariables` | `exclude` | string | 0.3.0 | `user_meta`, `cache_constraints`
-`VIP.SessionFunctionsUsage` | `exclude` | string | 0.11.0 | `session`
-`WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`, `strip_tags` (since 1.0.0), `rand_seeding` (since 1.0.0), `rand` (since 1.0.0)
-`WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
-`WP.PostsPerPage` | `exclude` | string | 1.0.0 | `posts_per_page`
-`WP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
-~~`WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
-~~`WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
-~~`WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+`DB.RestrictedClasses` | `exclude` | array | 0.10.0 | `mysql`
+`DB.RestrictedFunctions` | `exclude` | array | 0.10.0 | `mysql`
+`DB.SlowDBQuery` | `exclude` | array | 0.3.0 | `slow_db_query`
+`PHP.DevelopmentFunctions` | `exclude` | array | 0.11.0 | `error_log`, `prevent_path_disclosure`
+`PHP.DiscouragedPHPFunctions` | `exclude` | array | 0.11.0 | `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
+`PHP.DontExtract` | `exclude` | array | 0.10.0 | `extract`
+`PHP.POSIXFunctions` | `exclude` | array | 0.10.0 | `ereg`, `ereg_replace`, `split`
+`PHP.RestrictedPHPFunctions` | `exclude` | array | 0.14.0 | `create_function`
+`Security.SafeRedirect` | `exclude` | array | 1.0.0 | `wp_redirect`
+`VIP.FileSystemWritesDisallow` | `exclude` | array | 0.11.0 | `file_ops`, `directory`, `chmod`
+`VIP.OrderByRand` | `exclude` | array | 0.9.0 | `orderby`
+`VIP.PostsPerPage` | `exclude` | array | 0.3.0 | `posts_per_page`
+`VIP.RestrictedFunctions` | `exclude` | array | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_page_by_path`, `get_page_by_title`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_is_mobile`, `wpcom_vip_get_term_link` (since 0.14.0), `wpcom_vip_get_term_by` (since 0.14.0), `wpcom_vip_get_category_by_slug` (since 0.14.0), ~~`wp_get_post_terms`~~ (since 0.12.0), ~~`get_term_link`, `get_term_by`, `get_category_by_slug`~~ (removed 0.14.0), ~~`wp_redirect`~~ (removed 1.0.0)
+`VIP.RestrictedVariables` | `exclude` | array | 0.3.0 | `user_meta`, `cache_constraints`
+`VIP.SessionFunctionsUsage` | `exclude` | array | 0.11.0 | `session`
+`WP.AlternativeFunctions` | `exclude` | array | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`, `strip_tags` (since 1.0.0), `rand_seeding` (since 1.0.0), `rand` (since 1.0.0)
+`WP.DiscouragedFunctions` | `exclude` | array | 0.11.0 | `query_posts`, `wp_reset_query`
+`WP.PostsPerPage` | `exclude` | array | 1.0.0 | `posts_per_page`
+`WP.TimezoneChange` | `exclude` | array | 0.11.0 | `timezone_change`
+~~`WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~array~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
+~~`WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~array~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
 
 
 There are a number of sniffs which use groups of functions, classes, variable names or array keys as the basis for their checks. The grouping is normally based on functionality.
@@ -263,20 +262,32 @@ The `exclude` property allows you to disable the checks for one or more groups, 
 
 To find out which group a particular function belongs to, have a look at the source code of the sniff or run PHPCS with the `-s` option to see the error codes. A code will look like `Standard.Category.Sniff.ErrorCode`. The group name will be the first part of the `errorCode`.
 
-The groups to be excluded should be provided as a comma-delimited string.
+The groups to be excluded should be provided as an array.
+_Note: prior to version 1.0.0, the exclusion property expected a comma-delimited string._
 
 ```xml
 <!-- Exclude one group. -->
 <rule ref="WordPress.VIP.OrderByRand">
 	<properties>
-		<property name="exclude" value="orderby" />
+		<property name="exclude" type="array" value="orderby" />
 	</properties>
 </rule>
 
 <!-- Exclude several groups. -->
 <rule ref="WordPress.VIP.RestrictedFunctions">
 	<properties>
-		<property name="exclude" value="switch_to_blog,wp_remote_get,cookies" />
+		<property name="exclude" type="array" value="switch_to_blog,wp_remote_get,cookies" />
+	</properties>
+</rule>
+
+<!-- If using PHPCS >= 3.3.0, the new format can be used to provide the values of this array property: -->
+<rule ref="WordPress.VIP.RestrictedFunctions">
+	<properties>
+		<property name="exclude" type="array">
+			<element value="switch_to_blog"/>
+			<element value="wp_remote_get"/>
+			<element value="cookies"/>
+		</property>
 	</properties>
 </rule>
 ```
