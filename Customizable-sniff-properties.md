@@ -197,7 +197,7 @@ WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
 `Files.Filename` | `custom_test_class_whitelist` | array | 0.12.0
 `NamingConventions.PrefixAllGlobals` | `custom_test_class_whitelist` | array | 0.12.0
-`Variables.GlobalVariables` | `custom_test_class_whitelist` | array | 0.11.0
+`WP.GlobalVariablesOverride` | `custom_test_class_whitelist` | array | 0.11.0
 
 Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
 
@@ -215,7 +215,7 @@ The `custom_test_class_whitelist` property allows you to whitelist the names of 
 It is recommended that you use the same lists for all sniffs which support this property.
 
 ```xml
-<rule ref="WordPress.Variables.GlobalVariables">
+<rule ref="WordPress.WP.GlobalVariablesOverride">
 	<properties>
 		<property name="custom_test_class_whitelist" type="array" value="My_Plugin_TestCase,My_Other_Plugin_TestCase" />
 	</properties>
@@ -231,9 +231,10 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 ----- | ------------- | ------------- | ---------------- | -------
 `DB.RestrictedClasses` | `exclude` | string | 0.10.0 | `mysql`
 `DB.RestrictedFunctions` | `exclude` | string | 0.10.0 | `mysql`
-`Functions.DontExtract` | `exclude` | string | 0.10.0 | `extract`
+`DB.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
 `PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
 `PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `create_function`, `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
+`PHP.DontExtract` | `exclude` | string | 0.10.0 | `extract`
 `PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
 `VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
 `VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
@@ -241,10 +242,10 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 `VIP.RestrictedFunctions` | `exclude` | string | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_page_by_path`, `get_page_by_title`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `wp_get_post_terms`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_redirect`, `wp_is_mobile`, `wpcom_vip_get_term_link` (since 0.14.0), `wpcom_vip_get_term_by` (since 0.14.0), `wpcom_vip_get_category_by_slug` (since 0.14.0) ~~`get_term_link`, `get_term_by`, `get_category_by_slug`~~ (removed 0.14.0)
 `VIP.RestrictedVariables` | `exclude` | string | 0.3.0 | `user_meta`, `cache_constraints`
 `VIP.SessionFunctionsUsage` | `exclude` | string | 0.11.0 | `session`
-`VIP.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
-`VIP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
 `WP.AlternativeFunctions` | `exclude` | string | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`
 `WP.DiscouragedFunctions` | `exclude` | string | 0.11.0 | `query_posts`, `wp_reset_query`
+`WP.PostsPerPage` | `exclude` | string | 1.0.0 | `posts_per_page`
+`WP.TimezoneChange` | `exclude` | string | 0.11.0 | `timezone_change`
 ~~`WP.DeprecatedFunctions`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.11.0~~ | ~~`deprecated_functions`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
 ~~`WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
 ~~`WP.DeprecatedParameters`~~ | ~~`exclude`~~ | ~~string~~ | ~~0.12.0~~ | ~~`wp_deprecated_parameters`~~ The deprecated function checks can be disabled for each function individually by their sniff error code.
@@ -296,7 +297,7 @@ If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFun
 To maintain the WPCS native exclusions, you will need to add these to the value you set in your ruleset.
 
 ```xml
-<rule ref="WordPress-Extra" />
+<rule ref="WordPress" />
 <rule ref="WordPress.PHP.DiscouragedFunctions">
 	<properties>
 		<property name="exclude" value="obfuscation" />
@@ -383,36 +384,36 @@ This sniff property allows you to declare a whitelist of mixed case class proper
 </rule>
 ```
 
-### VIP CronInterval: minimum interval
+### CronInterval: minimum interval
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.VIP.CronInterval` | `min_interval` | int | `900` | 0.14.0
+`WP.CronInterval` | `min_interval` | int | `900` | 0.14.0
 
-The `WordPress.VIP.CronInterval` sniff warns about cron schedules being added with a repeat frequency of less than 15 minutes (900 seconds).
+The `WordPress.WP.CronInterval` sniff warns about cron schedules being added with a repeat frequency of less than 15 minutes (900 seconds).
 
 The `min_interval` property allows for setting an arbitrary minimum interval value. The value has to be passed in seconds.
 
 ```xml
-<rule ref="WordPress.VIP.CronInterval">
+<rule ref="WordPress.WP.CronInterval">
 	<properties>
 		<property name="min_interval" value="1800"/>
 	</properties>
 </rule>
 ```
 
-### VIP PostsPerPage: post limit
+### WP PostsPerPage: post limit
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`WordPress.VIP.PostsPerPage` | `posts_per_page` | int | `100` | 0.14.0
+`WP.PostsPerPage` | `posts_per_page` | int | `100` | 0.14.0
 
-The `WordPress.VIP.PostsPerPage` sniff warns about queries using a high pagination limit. By default _"high"_ is interpreted as _"more than 100 posts"_.
+The `WordPress.WP.PostsPerPage` sniff warns about queries using a high pagination limit. By default _"high"_ is interpreted as _"more than 100 posts"_.
 
 The `posts_per_page` property allows for setting an arbitrary limit.
 
 ```xml
-<rule ref="WordPress.VIP.PostsPerPage">
+<rule ref="WordPress.WP.PostsPerPage">
 	<properties>
 		<property name="posts_per_page" value="200"/>
 	</properties>
@@ -424,18 +425,18 @@ The `posts_per_page` property allows for setting an arbitrary limit.
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`VIP.DirectDatabaseQuery` | `customCacheGetFunctions` | array | 0.6.0
-`VIP.DirectDatabaseQuery` | `customCacheSetFunctions` | array | 0.6.0
-`VIP.DirectDatabaseQuery` | `customCacheDeleteFunctions` | array | 0.6.0
+`DB.DirectDatabaseQuery` | `customCacheGetFunctions` | array | 0.6.0
+`DB.DirectDatabaseQuery` | `customCacheSetFunctions` | array | 0.6.0
+`DB.DirectDatabaseQuery` | `customCacheDeleteFunctions` | array | 0.6.0
 
-The `WordPress.VIP.DirectDatabaseQuery` sniff checks any queries made to the database use cachable WP functions to prevent unnecessarily querying the database multiple times for the same query.
+The `WordPress.DB.DirectDatabaseQuery` sniff checks any queries made to the database use cachable WP functions to prevent unnecessarily querying the database multiple times for the same query.
 
 Your application might have wrapper functions in place which handle the caching of database queries either via the WP native functions or via your own caching mechanism.
 
 The above properties allow you to add the names of these functions to the list of functions which get/set/delete & cache database queries.
 
 ```xml
-<rule ref="WordPress.VIP.DirectDatabaseQuery">
+<rule ref="WordPress.DB.DirectDatabaseQuery">
 	<properties>
 		<property name="customCacheGetFunctions" type="array" value="prefix_get_from_db_and_cache,prefix_also_get_from_db_and_cache" />
 		<property name="customCacheSetFunctions" type="array" value="prefix_get_from_db_and_cache" />
@@ -449,13 +450,13 @@ The above properties allow you to add the names of these functions to the list o
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`VIP.ValidatedSanitizedInput` | `customSanitizingFunctions` | array | 0.5.0
-`VIP.ValidatedSanitizedInput` | `customUnslashingSanitizingFunctions` | array | 0.5.0
-`CSRF.NonceVerification` | `customSanitizingFunctions` | array | 0.11.0
-`CSRF.NonceVerification` | `customUnslashingSanitizingFunctions` | array | 0.11.0
+`Security.ValidatedSanitizedInput` | `customSanitizingFunctions` | array | 0.5.0
+`Security.ValidatedSanitizedInput` | `customUnslashingSanitizingFunctions` | array | 0.5.0
+`Security.NonceVerification` | `customSanitizingFunctions` | array | 0.11.0
+`Security.NonceVerification` | `customUnslashingSanitizingFunctions` | array | 0.11.0
 
-The `WordPress.VIP.ValidatedSanitizedInput` sniff checks that input variables ($_GET / $_POST) are unslashed and sanitized before use.
-The same checks are executed specifically for the nonce input variable in the `WordPress.CSRF.NonceVerification` sniff.
+The `WordPress.Security.ValidatedSanitizedInput` sniff checks that input variables ($_GET / $_POST) are unslashed and sanitized before use.
+The same checks are executed specifically for the nonce input variable in the `WordPress.Security.NonceVerification` sniff.
 
 To do so, all safe PHP and WP core unslashing and sanitization functions are whitelisted.
 
@@ -466,14 +467,14 @@ The above properties allow you to add the names of these functions to the whitel
 It is recommended that you use the same function lists for both properties for all sniffs which support these properties.
 
 ```xml
-<rule ref="WordPress.VIP.ValidatedSanitizedInput">
+<rule ref="WordPress.Security.ValidatedSanitizedInput">
 	<properties>
 		<property name="customSanitizingFunctions" type="array" value="prefix_sanitize_url,prefix_sanitize_postal_code" />
 		<property name="customUnslashingSanitizingFunctions" type="array" value="prefix_sanitize_unslash_url" />
 	</properties>
 </rule>
 
-<rule ref="WordPress.CSRF.NonceVerification">
+<rule ref="WordPress.Security.NonceVerification">
 	<properties>
 		<property name="customSanitizingFunctions" type="array" value="prefix_sanitize_url,prefix_sanitize_postal_code" />
 		<property name="customUnslashingSanitizingFunctions" type="array" value="prefix_sanitize_unslash_url" />
@@ -486,9 +487,9 @@ It is recommended that you use the same function lists for both properties for a
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
 ----- | ------------- | ------------- | -------- | ----------------
-`VIP.ValidatedSanitizedInput` | `check_validation_in_scope_only` | bool | `false` | 0.3.0
+`Security.ValidatedSanitizedInput` | `check_validation_in_scope_only` | bool | `false` | 0.3.0
 
-The `WordPress.VIP.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are validated before use.
+The `WordPress.Security.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are validated before use.
 _"Validated"_ in this context means that it should be verified that the input variable exists via `isset()` or `empty()` before using it.
 
 The `check_validation_in_scope_only` variable allows for tweaking of where the sniff looks for this validation.
@@ -512,7 +513,7 @@ if ( isset( $var ) ) {
 By default, the property is set to `false`. You can change this in your ruleset to `true` if you want to limit the use of input variables to be within scoped validation conditions only.
 
 ```xml
-<rule ref="WordPress.VIP.ValidatedSanitizedInput">
+<rule ref="WordPress.Security.ValidatedSanitizedInput">
 	<properties>
 		<property name="check_validation_in_scope_only" value="true" />
 	</properties>
@@ -524,10 +525,10 @@ By default, the property is set to `false`. You can change this in your ruleset 
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`XSS.EscapeOutput` | `customEscapingFunctions` (previously called `customSanitizingFunctions`) | array | 0.5.0 (0.3.0)
-`XSS.EscapeOutput` | `customAutoEscapedFunctions` | array | 0.3.0
+`Security.EscapeOutput` | `customEscapingFunctions` (previously called `customSanitizingFunctions`) | array | 0.5.0 (0.3.0)
+`Security.EscapeOutput` | `customAutoEscapedFunctions` | array | 0.3.0
 
-The `WordPress.XSS.EscapeOutput` sniff checks that all output is escaped.
+The `WordPress.Security.EscapeOutput` sniff checks that all output is escaped.
 To do so, all safe PHP and WP core functions which safely escape data are whitelisted.
 
 Your application might have wrapper functions in place which handle the output escaping of data either via the WP native functions or via other means.
@@ -535,7 +536,7 @@ Your application might have wrapper functions in place which handle the output e
 The above properties allow you to add the names of these functions to the whitelist of functions which either escape output (`customEscapingFunctions`) or the whitelist of functions which return pre-escaped data (`customAutoEscapedFunctions`).
 
 ```xml
-<rule ref="WordPress.XSS.EscapeOutput">
+<rule ref="WordPress.Security.EscapeOutput">
 	<properties>
 		<property name="customEscapingFunctions" type="array" value="prefix_escape_form_value,prefix_escape_form_id" />
 		<property name="customAutoEscapedFunctions" type="array" value="prefix_get_escaped_value" />
@@ -548,17 +549,17 @@ The above properties allow you to add the names of these functions to the whitel
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`XSS.EscapeOutput` | `customPrintingFunctions` | array | 0.4.0
+`Security.EscapeOutput` | `customPrintingFunctions` | array | 0.4.0
 
-The `WordPress.XSS.EscapeOutput` sniff checks that all output is escaped.
+The `WordPress.Security.EscapeOutput` sniff checks that all output is escaped.
 To do so, the usage of all PHP and WP core functions and PHP language constructs which generate output - such as `echo`, `print()`, `_e()`, `wp_die()` - is checked.
 
-Your application might have dedicated functions in place which generate output. If you want to enforce the `WordPress.XSS.EscapeOutput` sniff for data passed to these functions, you will need to add them to the list of functions which will be checked.
+Your application might have dedicated functions in place which generate output. If you want to enforce the `WordPress.Security.EscapeOutput` sniff for data passed to these functions, you will need to add them to the list of functions which will be checked.
 
 To do so, pass the names of your custom printing functions to the sniff via your ruleset.
 
 ```xml
-<rule ref="WordPress.XSS.EscapeOutput">
+<rule ref="WordPress.Security.EscapeOutput">
 	<properties>
 		<property name="customPrintingFunctions" type="array" value="prefix_print_form_select_box,print_form_text_field" />
 	</properties>
@@ -570,9 +571,9 @@ To do so, pass the names of your custom printing functions to the sniff via your
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`CSRF.NonceVerification` | `customNonceVerificationFunctions` | array | 0.5.0
+`Security.NonceVerification` | `customNonceVerificationFunctions` | array | 0.5.0
 
-The `WordPress.CSRF.NonceVerification` sniff checks that a nonce verification call is made before any - non-nonce - input variables (`$_POST` / `$_FILE` / `$_GET` / `$_REQUEST`) are  used.
+The `WordPress.Security.NonceVerification` sniff checks that a nonce verification call is made before any - non-nonce - input variables (`$_POST` / `$_FILE` / `$_GET` / `$_REQUEST`) are  used.
 
 To do so, WP core functions which verify a nonce are whitelisted.
 
@@ -583,7 +584,7 @@ Your application might have wrapper functions in place which handle the nonce ve
 The above property allows you to add the names of these functions to the whitelist of nonce verification functions.
 
 ```xml
-<rule ref="WordPress.CSRF.NonceVerification">
+<rule ref="WordPress.Security.NonceVerification">
 	<properties>
 		<property name="customNonceVerificationFunctions" type="array" value="prefix_verify_nonce" />
 	</properties>
