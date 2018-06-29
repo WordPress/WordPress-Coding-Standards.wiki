@@ -237,6 +237,7 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 `PHP.DontExtract` | `exclude` | string | 0.10.0 | `extract`
 `PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
 `PHP.RestrictedPHPFunctions` | `exclude` | string | 0.14.0 | `create_function`
+`Security.SafeRedirect` | `exclude` | string | 1.0.0 | `wp_redirect`
 `VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
 `VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
 `VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
