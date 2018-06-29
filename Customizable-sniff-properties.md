@@ -233,9 +233,10 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 `DB.RestrictedFunctions` | `exclude` | string | 0.10.0 | `mysql`
 `DB.SlowDBQuery` | `exclude` | string | 0.3.0 | `slow_db_query`
 `PHP.DevelopmentFunctions` | `exclude` | string | 0.11.0 | `error_log`, `prevent_path_disclosure`
-`PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `create_function`, `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
+`PHP.DiscouragedPHPFunctions` | `exclude` | string | 0.11.0 | `serialize`, `urlencode`, `runtime_configuration`, `system_calls`, `obfuscation`
 `PHP.DontExtract` | `exclude` | string | 0.10.0 | `extract`
 `PHP.POSIXFunctions` | `exclude` | string | 0.10.0 | `ereg`, `ereg_replace`, `split`
+`PHP.RestrictedPHPFunctions` | `exclude` | string | 0.14.0 | `create_function`
 `VIP.FileSystemWritesDisallow` | `exclude` | string | 0.11.0 | `file_ops`, `directory`, `chmod`
 `VIP.OrderByRand` | `exclude` | string | 0.9.0 | `orderby`
 `VIP.PostsPerPage` | `exclude` | string | 0.3.0 | `posts_per_page`
