@@ -4,7 +4,7 @@ WPCS lets you whitelist given errors for a line or block of code.
 
 > **Note:** In PHPCS 3.2 a [new whitelisting comment format](https://github.com/squizlabs/PHP_CodeSniffer/issues/604#issuecomment-340614644) is being introduced, that can be used for all sniffs. 
 >
->Example: `// phpcs:ignore WordPress.XSS.EscapeOutput`.
+>Example: `// phpcs:ignore WordPress.Security.EscapeOutput`.
 
 ## Example
 
@@ -146,7 +146,7 @@ This not only pleases WPCS, but it also makes it easier for you to see that the 
 Another possibility would be a less drastic refactoring of the code, in combination with an improved configuration for WPCS. If the `some_html()` function's return value is always escaped, we could add it to the list of auto-escaped functions by adding this in our XML config file:
 
 ```xml
-<rule ref="WordPress.XSS.EscapeOutput">
+<rule ref="WordPress.Security.EscapeOutput">
 	<properties>
 		<property name="customAutoEscapedFunctions" value="some_html" type="array" />
 	</properties>
