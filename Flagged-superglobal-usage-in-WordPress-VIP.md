@@ -17,7 +17,7 @@ FOUND 1 ERROR(S) AND 2 WARNING(S) AFFECTING 1 LINE(S)
  2 | WARNING | Detected access of super global var $_GET, probably need
    |         | manual inspection. (WordPress.VIP.SuperGlobalInputUsage.)
  2 | ERROR   | Detected usage of a non-sanitized input variable: $_GET
-   |         | (WordPress.VIP.ValidatedSanitizedInput.)
+   |         | (WordPress.Security.ValidatedSanitizedInput.)
 --------------------------------------------------------------------------------
 ~~~
 
