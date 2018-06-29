@@ -46,7 +46,7 @@ $taxonomies = isset( $_POST['announcement']['display'] ) ?
 Then, add that function to the list of custom sanitizing functions:
 
 ```xml
-    <rule ref="WordPress.VIP.ValidatedSanitizedInput">
+    <rule ref="WordPress.Security.ValidatedSanitizedInput">
         <properties>
             <property name="customSanitizingFunctions" value="my_sanitize_announcement_data" type="array" />
         </properties>
