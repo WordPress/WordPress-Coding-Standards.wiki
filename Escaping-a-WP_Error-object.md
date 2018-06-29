@@ -74,7 +74,7 @@ Then you could escape the `WP_Error` object like this:
 Of course, WPCS won't recognize this as an escaping function unless you modify your custom PHPCS ruleset like so:
 
 ```xml
-	<rule ref="WordPress.XSS.EscapeOutput">
+	<rule ref="WordPress.Security.EscapeOutput">
 		<properties>
 			<property name="customEscapingFunctions" value="my_prefix_escape_wp_error" type="array" />
 		</properties>
