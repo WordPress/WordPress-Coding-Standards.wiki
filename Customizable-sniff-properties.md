@@ -30,8 +30,8 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [Disregard class file name rules](#disregard-class-file-name-rules)
     + [Custom word delimiters in hook names](#custom-word-delimiters-in-hook-names)
     + [Mixed case property name exceptions](#mixed-case-property-name-exceptions)
-    + [VIP CronInterval: minimum interval](#vip-croninterval-minimum-interval)
-    + [VIP PostsPerPage: post limit](#vip-postsperpage-post-limit)
+    + [CronInterval: minimum interval](#croninterval-minimum-interval)
+    + [WP PostsPerPage: post limit](#wp-postsperpage-post-limit)
     + [Custom database query caching functions](#custom-database-query-caching-functions)
     + [Custom input sanitization functions](#custom-input-sanitization-functions)
     + [Input validation scope](#input-validation-scope)
@@ -54,7 +54,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
     + [Error type for file system writes](#error-type-for-file-system-writes)
-
 
 
 ## Properties strongly recommended to be set
