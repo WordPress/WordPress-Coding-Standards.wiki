@@ -124,6 +124,7 @@ WordPress Sniff | Property name | Property type | Available since:
 `WP.DeprecatedFunctions` | `minimum_supported_version` | string | 0.11.0
 `WP.DeprecatedClasses` | `minimum_supported_version` | string | 0.12.0
 `WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
+`WP.DeprecatedParameterValues` | `minimum_supported_version` | string | 1.0.0
 
 The `WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses` and `WordPress.WP.DeprecatedParameters` sniffs check for usage of deprecated WordPress functions and function parameters.
 
