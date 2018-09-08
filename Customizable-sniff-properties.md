@@ -55,6 +55,7 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [Error silencing: use build-in function whitelist](#error-silencing-use-build-in-function-whitelist)
     + [Error silencing: custom function whitelist](#error-silencing-custom-function-whitelist)
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
+    + [Global WP Variable Override: check in the global namespace](#global-wp-variable-override-check-in-the-global-namespace)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
     + [Error type for file system writes](#error-type-for-file-system-writes)
 
@@ -1030,6 +1031,32 @@ The `custom_whitelist` property allows for providing a list of function names, f
 
 ## Optional, but discouraged properties
 
+### Global WP Variable Override: check in the global namespace
+
+WordPress Sniff | Property name | Property type | Default: | Available since:
+----- | ------------- | ------------- | -------- | ----------------
+`WP.GlobalVariablesOverride` | `treat_files_as_scoped` | bool | `false` | 1.1.0
+
+The `WordPress.WP.GlobalVariablesOverride` sniff checks if WordPress variables declared in the global namespace are being overridden by plugins or themes - which is bad practice as it makes them unreliable for other plugins/themes as well as for WP itself.
+
+Sometimes files - most notably _views_ - are included from within a function in another file, making all variable declarations within the _view_ file local to that function.
+In that case, this sniff is likely to throw false positives - since WPCS 1.1.0 -.
+
+Prior to WPCS 1.1.0, the sniff would only check variables within the global namespace of a file when a `global` statement referencing the variable would be encountered.
+
+> While including the _view_ from within a function may be the common usecase for such a file, there is no _guarantee_ that the _view_ file will always be included from within a function, so using variable names which intersect with the WP global variables should still be considered bad practice.
+
+To revert to the pre-WPCS 1.1.0 sniff behaviour, the `treat_files_as_scoped` property can be set to `true`.
+
+Unfortunately, at this time, it is not possible to set this property for only a select group of files. With that in mind, setting this property is discouraged.
+
+```xml
+<rule ref="WordPress.WP.GlobalVariablesOverride">
+	<properties>
+		<property name="treat_files_as_scoped" value="true" />
+	</properties>
+</rule>
+```
 
 ### Internationalization: check for translators comments
 
