@@ -130,7 +130,7 @@ WordPress Sniff | Property name | Property type | Available since:
 `WP.DeprecatedParameters` | `minimum_supported_version` | string | 0.12.0
 `WP.DeprecatedParameterValues` | `minimum_supported_version` | string | 1.0.0
 
-The `WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses`, `WordPress.WP.DeprecatedParameters` and ` | `WordPress.WP.DeprecatedParameterValues` sniffs check for usage of deprecated WordPress functions and function parameters.
+The `WordPress.WP.DeprecatedFunctions`, `WordPress.WP.DeprecatedClasses`, `WordPress.WP.DeprecatedParameters` and `WordPress.WP.DeprecatedParameterValues` sniffs check for usage of deprecated WordPress functions and function parameters.
 
 For deprecations before the `minimum_supported_version` it will throw an error.
 For deprecations between the `minimum_supported_version` and the current release (inclusive), it will throw a warning.
