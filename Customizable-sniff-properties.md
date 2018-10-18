@@ -1,5 +1,3 @@
-# Customizable sniff properties.
-
 The behaviour of some sniffs can be changed by setting certain sniff properties in your ruleset.
 On this page you will find the properties used in the WPCS sniff library which are available for customization.
 
