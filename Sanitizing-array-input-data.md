@@ -48,7 +48,9 @@ Then, add that function to the list of custom sanitizing functions:
 ```xml
     <rule ref="WordPress.Security.ValidatedSanitizedInput">
         <properties>
-            <property name="customSanitizingFunctions" value="my_sanitize_announcement_data" type="array" />
+            <property name="customSanitizingFunctions" type="array">
+				<element value="my_sanitize_announcement_data"/>
+			</property>
         </properties>
     </rule>
 ```
