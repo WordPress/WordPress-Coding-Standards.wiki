@@ -12,7 +12,7 @@ or
 // WPCS: Input var okay.
 ```
 
-But these have been deprecated in WPCS 2.0.0 and will be removed in WPCS 3.0.0. The PHPCS format (`// phpcs:ignore`) is the preferred format.
+These have been deprecated in WPCS 2.0.0 and will be removed in WPCS 3.0.0. The PHPCS format (`// phpcs:ignore`) is the preferred format.
 
 ## Example
 
@@ -39,7 +39,7 @@ function some_html() {
 
 $foo = some_html();
 
-echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, Generic.Files.EndFileNewline.NotFound
+echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,Generic.Files.EndFileNewline.NotFound
 ```
 
 
