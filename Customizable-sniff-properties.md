@@ -866,7 +866,7 @@ WordPress Sniff | Property name | Property type | Default: | Available since:
 
 > **Note**: while the sniff default is `1000`, the `WordPress-Core` setting for this property is `60`!
 >
-> As the `WordPress-Core` ruleset is included in the `WordPress` and `WordPress-Extra` rulesets, this value of `60` will be inherited by these three rulesets.
+> As the `WordPress-Core` ruleset is included in the `WordPress` and `WordPress-Extra` rulesets, this value of `60` will be inherited by these two rulesets.
 
 The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
