@@ -148,7 +148,9 @@ Another possibility would be a less drastic refactoring of the code, in combinat
 ```xml
 <rule ref="WordPress.Security.EscapeOutput">
 	<properties>
-		<property name="customAutoEscapedFunctions" value="some_html" type="array" />
+		<property name="customAutoEscapedFunctions" type="array">
+			<element value="some_html"/>
+		</property>
 	</properties>
 </rule>
 ```
