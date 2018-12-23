@@ -3,7 +3,6 @@ Welcome to the WordPress-Coding-Standards wiki!
 Here you can learn things like how to:
 
 - [Customize the behaviour of WPCS using custom properties in your ruleset](Customizable-sniff-properties)
-- [PHPCS 3 and including individual sniffs](PHPCS-3-and-including-individual-sniffs)
 - [Fix errors relating to sanitizing input data](Fixing-errors-for-input-data), including:
    - [Sanitizing array input data](Sanitizing-array-input-data).
    - [Errors flagged by the `WordPress-VIP` ruleset](Flagged-superglobal-usage-in-WordPress-VIP).
