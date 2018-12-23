@@ -7,6 +7,8 @@ As of PHPCS 3.3.0, a new format is supported for passing array properties to PHP
 This new format is fully supported by WPCS.
 For details, please see the [PHPCS 3.3.0 release notes](https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.3.0).
 
+Array properties passed in from a custom ruleset need to have a `type="array"` attribute. WPCS was lenient when this attribute was missing and would convert an array passed as a comma delimited string to an array. However, as of WPCS 2.0, support for incorrectly passed array properties has been removed. The only exception are the two array properties which can also be set via the command-line, i.e. the `prefixes` property for the `WordPress.NamingConventions.PrefixAllGlobals` sniff and the `text_domain` property for the `WordPress.WP.I18n` sniff. If - and only if - these properties are set from the command-line, the sniffs will still convert the received string to an array.
+
 WPCS also uses a number of upstream PHPCS native sniffs. For a list of customizable sniff properties for these upstream sniffs, please see the [PHPCS Customisable Sniff Properties wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Customisable-Sniff-Properties).
 
 
