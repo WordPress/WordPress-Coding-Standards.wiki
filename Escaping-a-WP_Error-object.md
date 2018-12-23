@@ -76,7 +76,9 @@ Of course, WPCS won't recognize this as an escaping function unless you modify y
 ```xml
 	<rule ref="WordPress.Security.EscapeOutput">
 		<properties>
-			<property name="customEscapingFunctions" value="my_prefix_escape_wp_error" type="array" />
+			<property name="customEscapingFunctions" type="array">
+				<element value="my_prefix_escape_wp_error"/>
+			</property>
 		</properties>
 	</rule>
 ```
