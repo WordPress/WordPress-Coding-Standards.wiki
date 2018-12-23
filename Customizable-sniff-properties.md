@@ -295,26 +295,6 @@ If you don't want to disable a complete group, but only want to disable the mess
 
 Note: If a sniff using this property only supplies one group, excluding that group will effectively disable the sniff. Using the `exclude` property rather than disabling the complete sniff, however, future proofs your ruleset for when more groups would be added to the sniff in the future.
 
-#### Existing exclusions
-
-The WordPress rulesets contain a limited set of existing exclusions:
-
-Ruleset | Sniff | Excluded groups
-------- | ----- | ---------------
-`WordPress` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
-
-If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use the `WordPress` ruleset, it will overrule the existing exclusions.
-
-To maintain the WPCS native exclusions, you will need to add these to the value you set in your ruleset.
-
-```xml
-<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
-	<properties>
-		<property name="exclude" value="obfuscation"/>
-	</properties>
-</rule>
-```
-
 
 ### Disregard class file name rules
 
