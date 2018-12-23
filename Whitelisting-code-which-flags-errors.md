@@ -1,10 +1,18 @@
 Sometimes, a block of code will be flagged by WPCS with an error which you wish to ignore. An example of this could be a variable which is sanitised or escaped elsewhere before being used or output.
 
-WPCS lets you whitelist given errors for a line or block of code.
+PHPCS lets you whitelist given errors for a line or block of code.
 
-> **Note:** In PHPCS 3.2 a [new whitelisting comment format](https://github.com/squizlabs/PHP_CodeSniffer/issues/604#issuecomment-340614644) is being introduced, that can be used for all sniffs. 
->
 >Example: `// phpcs:ignore WordPress.Security.EscapeOutput`.
+
+Note that WPCS had native whitelist comments like below:
+
+```
+// Input var okay.
+or
+// WPCS: Input var okay.
+```
+
+But these have been deprecated in WPCS 2.0.0 and will be removed in WPCS 3.0.0. The PHPCS format (`// phpcs:ignore`) is the preferred format.
 
 ## Example
 
@@ -17,12 +25,10 @@ function some_html() {
 
 $foo = some_html();
 
-echo $foo; // WPCS: XSS ok.
+echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 ```
 
-A specially formatted inline comment has been appended to the line, stating that the line is "ok" and is not vulnerable to XSS. When this comment is in place, the error to which it refers will be ignored by WPCS.
-
-The inline comment is typically in the format `// WPCS: {flag} ok.`, though any prefix and suffix can be added to the `{flag}`. It must use the `//` comment format. The available flags are listed below.
+A specially formatted inline comment has been appended to the line, stating that the line should be ignored by PHPCS. When this comment is in place, the error to which it refers will be ignored by WPCS.
 
 Multiple flags can be combined in one comment like this:
 
@@ -33,26 +39,13 @@ function some_html() {
 
 $foo = some_html();
 
-echo $foo; // WPCS: XSS ok, sanitization ok.
-```
-
-For multi-line statements, the inline comment should be placed at the end of the first line *:
-
-```php
-printf( '%s', // WPCS: XSS ok.
-    $foo
-);
-
-/*
- * However, as of WPCS 0.14.0, the comment can also be placed at the end of the statement:
- */
-printf( '%s',
-    $foo
-); // WPCS: XSS ok.
+echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, Generic.Files.EndFileNewline.NotFound
 ```
 
 
 ## Available flags for whitelists
+
+These comment flags should be considered deprecated, in favour of the PHPCS comment format.
 
 ### Escaping / XSS
 _WPCS 2013-06-11 +_
