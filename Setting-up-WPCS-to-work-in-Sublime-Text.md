@@ -6,7 +6,7 @@ sublime-phpcs is insanely powerful, but if you'd prefer automatic linting, [Subl
 
 - Install PHP Sniffer and WordPress Coding Standards per the [installation instructions in the readme](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/develop/README.md#installation).
 - Use [Package Control](https://packagecontrol.io/) to search for and install [SublimeLinter](http://www.sublimelinter.com) then [SublimeLinter-phpcs](https://github.com/SublimeLinter/SublimeLinter-phpcs/).
-- From the command palette, select `Preferences: SublimeLinter Settings - User` and change `user.linters.phpcs.standard` to the phpcs standard of your choice (e.g. `WordPress`, `WordPress-VIP`, etc.).
+- From the command palette, select `Preferences: SublimeLinter Settings - User` and change `user.linters.phpcs.standard` to the phpcs standard of your choice (e.g. `WordPress`, etc.).
 - If setting `standard` doesn't work, try setting `user.linters.phpcs.args` to `"--standard=WordPress-Core"`
 - You can also specify the standard to: `"standard": "$folder/phpcs.xml.dist"`. That way the linter will check the root folder of your project for a `phpcs.xml.dist` file and read the location and usage of a standard from the file. This is useful if you are using custom ruleset.
 
