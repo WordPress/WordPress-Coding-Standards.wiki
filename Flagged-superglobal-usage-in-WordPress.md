@@ -1,4 +1,4 @@
-If you use the `WordPress` or `WordPress-VIP` standards, then the following code:
+If you use the `WordPress` standards, then the following code:
 
 ~~~php
 if ( isset( $_GET['post'] ) && $_GET['post'] == get_option( 'page_on_front' ) ) {
@@ -45,7 +45,7 @@ If you really don't want to use this sniff, you can disable it entirely by exclu
 	<description>My custom ruleset</description>
 
 	<rule ref="WordPress">
-		<exclude name="WordPress.VIP.SuperGlobalInputUsage" />
+		<exclude name="WordPress.VIP.SuperGlobalInputUsage"/>
 	</rule>
 </ruleset>
 ```
