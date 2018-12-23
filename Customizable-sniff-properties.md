@@ -36,7 +36,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom output escaping functions](#xss-custom-output-escaping-functions)
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
-    + [Admin Bar visibility manipulations](#admin-bar-visibility-manipulations)
     + [Arbitrary parentheses: amount of whitespace required](#arbitrary-parentheses-amount-of-whitespace-required)
     + [Arbitrary parentheses: allow for new lines](#arbitrary-parentheses-allow-for-new-lines)
     + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
@@ -55,7 +54,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
   * [Optional, but discouraged properties](#optional-but-discouraged-properties)
     + [Global WP Variable Override: check in the global namespace](#global-wp-variable-override-check-in-the-global-namespace)
     + [Internationalization: check for translators comments](#internationalization-check-for-translators-comments)
-    + [Error type for file system writes](#error-type-for-file-system-writes)
 
 
 ## Properties strongly recommended to be set
@@ -73,7 +71,10 @@ If this property is not set, these checks will be skipped.
 ```xml
 <rule ref="WordPress.WP.I18n">
 	<properties>
-		<property name="text_domain" type="array" value="my-text-domain,tgmpa" />
+		<property name="text_domain" type="array">
+			<element value="my-text-domain"/>
+			<element value="tgmpa"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -104,7 +105,11 @@ If this property is not set, this sniff will not run.
 ```xml
 <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 	<properties>
-		<property name="prefixes" type="array" value="my_prefix,tgmpa" />
+		<property name="prefixes" type="array">
+			<element value="my_prefix"/>
+			<element value="tgmpa"/>
+		</property>
+
 	</properties>
 </rule>
 ```
@@ -144,7 +149,7 @@ For example: at the time of writing, the latest released WP version is `4.8.1`, 
 ```xml
 <rule ref="WordPress.WP.DeprecatedFunctions">
 	<properties>
-		<property name="minimum_supported_version" value="4.0" />
+		<property name="minimum_supported_version" value="4.0"/>
 	</properties>
 </rule>
 ```
@@ -187,7 +192,7 @@ If the project you're working on is a theme, you can set the `is_theme` property
 ```xml
 <rule ref="WordPress.Files.FileName">
 	<properties>
-		<property name="is_theme" value="true" />
+		<property name="is_theme" value="true"/>
 	</properties>
 </rule>
 ```
@@ -219,7 +224,10 @@ It is recommended that you use the same lists for all sniffs which support this 
 ```xml
 <rule ref="WordPress.WP.GlobalVariablesOverride">
 	<properties>
-		<property name="custom_test_class_whitelist" type="array" value="My_Plugin_TestCase,My_Other_Plugin_TestCase" />
+		<property name="custom_test_class_whitelist" type="array">
+			<element value="My_Plugin_TestCase"/>
+			<element value="My_Other_Plugin_TestCase"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -240,12 +248,6 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 `PHP.POSIXFunctions` | `exclude` | array | 0.10.0 | `ereg`, `ereg_replace`, `split`
 `PHP.RestrictedPHPFunctions` | `exclude` | array | 0.14.0 | `create_function`
 `Security.SafeRedirect` | `exclude` | array | 1.0.0 | `wp_redirect`
-`VIP.FileSystemWritesDisallow` | `exclude` | array | 0.11.0 | `file_ops`, `directory`, `chmod`
-`VIP.OrderByRand` | `exclude` | array | 0.9.0 | `orderby`
-`VIP.PostsPerPage` | `exclude` | array | 0.3.0 | `posts_per_page`
-`VIP.RestrictedFunctions` | `exclude` | array | 0.3.0 | `switch_to_blog`, `file_get_contents`, `get_page_by_path`, `get_page_by_title`, `url_to_postid`, `attachment_url_to_postid`, `wp_remote_get`, `custom_role`, `cookies`, `user_meta`, `get_posts`, `term_exists`, `count_user_posts`, `wp_old_slug_redirect`, `get_adjacent_post`, `get_intermediate_image_sizes`, `wp_is_mobile`, `wpcom_vip_get_term_link` (since 0.14.0), `wpcom_vip_get_term_by` (since 0.14.0), `wpcom_vip_get_category_by_slug` (since 0.14.0), ~~`wp_get_post_terms`~~ (since 0.12.0), ~~`get_term_link`, `get_term_by`, `get_category_by_slug`~~ (removed 0.14.0), ~~`wp_redirect`~~ (removed 1.0.0)
-`VIP.RestrictedVariables` | `exclude` | array | 0.3.0 | `user_meta`, `cache_constraints`
-`VIP.SessionFunctionsUsage` | `exclude` | array | 0.11.0 | `session`
 `WP.AlternativeFunctions` | `exclude` | array | 0.11.0 | `curl`, `parse_url`, `json_encode`, `file_get_contents`, `file_system_read`, `strip_tags` (since 1.0.0), `rand_seeding` (since 1.0.0), `rand` (since 1.0.0)
 `WP.DiscouragedFunctions` | `exclude` | array | 0.11.0 | `query_posts`, `wp_reset_query`
 `WP.PostsPerPage` | `exclude` | array | 1.0.0 | `posts_per_page`
@@ -265,30 +267,23 @@ The `exclude` property allows you to disable the checks for one or more groups, 
 To find out which group a particular function belongs to, have a look at the source code of the sniff or run PHPCS with the `-s` option to see the error codes. A code will look like `Standard.Category.Sniff.ErrorCode`. The group name will be the first part of the `errorCode`.
 
 The groups to be excluded should be provided as an array.
-_Note: prior to version 1.0.0, the exclusion property expected a comma-delimited string._
 
 ```xml
 <!-- Exclude one group. -->
-<rule ref="WordPress.VIP.OrderByRand">
-	<properties>
-		<property name="exclude" type="array" value="orderby" />
-	</properties>
-</rule>
-
-<!-- Exclude several groups. -->
-<rule ref="WordPress.VIP.RestrictedFunctions">
-	<properties>
-		<property name="exclude" type="array" value="switch_to_blog,wp_remote_get,cookies" />
-	</properties>
-</rule>
-
-<!-- If using PHPCS >= 3.3.0, the new format can be used to provide the values of this array property: -->
-<rule ref="WordPress.VIP.RestrictedFunctions">
+<rule ref="WordPress.WP.DiscouragedFunctions">
 	<properties>
 		<property name="exclude" type="array">
-			<element value="switch_to_blog"/>
-			<element value="wp_remote_get"/>
-			<element value="cookies"/>
+			<element value="query_posts"/>
+		</property>
+	</properties>
+</rule>
+
+<!-- Exclude multiple groups. -->
+<rule ref="WordPress.WP.DiscouragedFunctions">
+	<properties>
+		<property name="exclude" type="array">
+			<element value="query_posts"/>
+			<element value="wp_reset_query"/>
 		</property>
 	</properties>
 </rule>
@@ -304,18 +299,16 @@ The WordPress rulesets contain a limited set of existing exclusions:
 
 Ruleset | Sniff | Excluded groups
 ------- | ----- | ---------------
-`WordPress-VIP` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
 `WordPress` | `WordPress.PHP.DiscouragedPHPFunctions` | `obfuscation`
 
-If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use either the `WordPress-VIP` or `WordPress` ruleset, it will overrule the existing exclusions.
+If you would set the `exclude` property for the `WordPress.PHP.DiscouragedPHPFunctions` sniff in your own ruleset and use the `WordPress` ruleset, it will overrule the existing exclusions.
 
 To maintain the WPCS native exclusions, you will need to add these to the value you set in your ruleset.
 
 ```xml
-<rule ref="WordPress" />
-<rule ref="WordPress.PHP.DiscouragedFunctions">
+<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
 	<properties>
-		<property name="exclude" value="obfuscation" />
+		<property name="exclude" value="obfuscation"/>
 	</properties>
 </rule>
 ```
@@ -337,7 +330,7 @@ This check is turned on by default. To turn it off, set the `strict_class_file_n
 ```xml
 <rule ref="WordPress.Files.FileName">
 	<properties>
-		<property name="strict_class_file_names" value="false" />
+		<property name="strict_class_file_names" value="false"/>
 	</properties>
 </rule>
 ```
@@ -394,7 +387,10 @@ This sniff property allows you to declare a whitelist of mixed case class proper
 ```xml
 <rule ref="WordPress.NamingConventions.ValidVariableName">
 	<properties>
-		<property name="customPropertiesWhitelist" type="array" value="myMixedCasePropery,AnotherMixedCaseProperty" />
+		<property name="customPropertiesWhitelist" type="array">
+			<element value="myMixedCasePropery"/>
+			<element value="AnotherMixedCaseProperty"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -453,9 +449,16 @@ The above properties allow you to add the names of these functions to the list o
 ```xml
 <rule ref="WordPress.DB.DirectDatabaseQuery">
 	<properties>
-		<property name="customCacheGetFunctions" type="array" value="prefix_get_from_db_and_cache,prefix_also_get_from_db_and_cache" />
-		<property name="customCacheSetFunctions" type="array" value="prefix_get_from_db_and_cache" />
-		<property name="customCacheDeleteFunctions" type="array" value="prefix_remove_from_db_cache" />
+		<property name="customCacheGetFunctions" type="array">
+			<element value="prefix_get_from_db_and_cache"/>
+			<element value="prefix_also_get_from_db_and_cache"/>
+		</property>
+		<property name="customCacheSetFunctions" type="array">
+			<element value="prefix_get_from_db_and_cache"/>
+		</property>
+		<property name="customCacheDeleteFunctions" type="array">
+			<element value="prefix_remove_from_db_cache"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -484,15 +487,25 @@ It is recommended that you use the same function lists for both properties for a
 ```xml
 <rule ref="WordPress.Security.ValidatedSanitizedInput">
 	<properties>
-		<property name="customSanitizingFunctions" type="array" value="prefix_sanitize_url,prefix_sanitize_postal_code" />
-		<property name="customUnslashingSanitizingFunctions" type="array" value="prefix_sanitize_unslash_url" />
+		<property name="customSanitizingFunctions" type="array">
+			<element value="prefix_sanitize_url"/>
+			<element value="prefix_sanitize_postal_code"/>
+		</property>
+		<property name="customUnslashingSanitizingFunctions" type="array">
+			<element value="prefix_sanitize_unslash_url"/>
+		</property>
 	</properties>
 </rule>
 
 <rule ref="WordPress.Security.NonceVerification">
 	<properties>
-		<property name="customSanitizingFunctions" type="array" value="prefix_sanitize_url,prefix_sanitize_postal_code" />
-		<property name="customUnslashingSanitizingFunctions" type="array" value="prefix_sanitize_unslash_url" />
+		<property name="customSanitizingFunctions" type="array">
+			<element value="prefix_sanitize_url"/>
+			<element value="prefix_sanitize_postal_code"/>
+		</property>
+		<property name="customUnslashingSanitizingFunctions" type="array">
+			<element value="prefix_sanitize_unslash_url"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -530,7 +543,7 @@ By default, the property is set to `false`. You can change this in your ruleset 
 ```xml
 <rule ref="WordPress.Security.ValidatedSanitizedInput">
 	<properties>
-		<property name="check_validation_in_scope_only" value="true" />
+		<property name="check_validation_in_scope_only" value="true"/>
 	</properties>
 </rule>
 ```
@@ -553,8 +566,13 @@ The above properties allow you to add the names of these functions to the whitel
 ```xml
 <rule ref="WordPress.Security.EscapeOutput">
 	<properties>
-		<property name="customEscapingFunctions" type="array" value="prefix_escape_form_value,prefix_escape_form_id" />
-		<property name="customAutoEscapedFunctions" type="array" value="prefix_get_escaped_value" />
+		<property name="customEscapingFunctions" type="array">
+			<element value="prefix_escape_form_value"/>
+			<element value="prefix_escape_form_id"/>
+		</property>
+		<property name="customAutoEscapedFunctions" type="array">
+			<element value="prefix_get_escaped_value"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -576,7 +594,10 @@ To do so, pass the names of your custom printing functions to the sniff via your
 ```xml
 <rule ref="WordPress.Security.EscapeOutput">
 	<properties>
-		<property name="customPrintingFunctions" type="array" value="prefix_print_form_select_box,print_form_text_field" />
+		<property name="customPrintingFunctions" type="array">
+			<element value="prefix_print_form_select_box"/>
+			<element value="print_form_text_field"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -601,27 +622,9 @@ The above property allows you to add the names of these functions to the whiteli
 ```xml
 <rule ref="WordPress.Security.NonceVerification">
 	<properties>
-		<property name="customNonceVerificationFunctions" type="array" value="prefix_verify_nonce" />
-	</properties>
-</rule>
-```
-
-### Admin Bar visibility manipulations
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`VIP.AdminBarRemoval` | `remove_only` | bool | `true` | 0.11.0
-
-The `WordPress.VIP.AdminBarRemoval` sniff was crafted specifically for the WP VIP platform and strongly discourages the removal and hiding of the admin bar.
-
-In some cases, like when reviewing a theme to be published on wordpress.org, you may want to be even stricter and not allow the visibility of the admin bar to be manipulated at all.
-
-In that case, you can set the `remove_only` property to `false` for a stricter check.
-
-```xml
-<rule ref="WordPress.VIP.AdminBarRemoval">
-	<properties>
-		<property name="remove_only" value="false" />
+		<property name="customNonceVerificationFunctions" type="array">
+			<element value="prefix_verify_nonce"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -641,7 +644,7 @@ This can be customized by passing a different value for the `spacingInside` prop
 ```xml
 <rule ref="WordPress.WhiteSpace.ArbitraryParenthesesSpacing">
 	<properties>
-		<property name="spacingInside" value="0" />
+		<property name="spacingInside" value="0"/>
 	</properties>
 </rule>
 ```
@@ -661,7 +664,7 @@ By setting the `ignoreNewlines` property to `false`, you can force the sniff to 
 ```xml
 <rule ref="WordPress.WhiteSpace.ArbitraryParenthesesSpacing">
 	<properties>
-		<property name="ignoreNewlines" value="false" />
+		<property name="ignoreNewlines" value="false"/>
 	</properties>
 </rule>
 ```
@@ -681,7 +684,7 @@ To turn it on, set the `spaces_before_closure_open_paren` property to either `0`
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
 	<properties>
-		<property name="spaces_before_closure_open_paren" value="0" />
+		<property name="spaces_before_closure_open_paren" value="0"/>
 	</properties>
 </rule>
 ```
@@ -700,7 +703,7 @@ This check is turned off by default. To turn it on, set the `blank_line_check` p
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
 	<properties>
-		<property name="blank_line_check" value="true" />
+		<property name="blank_line_check" value="true"/>
 	</properties>
 </rule>
 ```
@@ -719,7 +722,7 @@ This check is turned on by default. To turn it off, set the `blank_line_after_ch
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
 	<properties>
-		<property name="blank_line_after_check" value="false" />
+		<property name="blank_line_after_check" value="false"/>
 	</properties>
 </rule>
 ```
@@ -753,7 +756,7 @@ You can change this requirement by setting the `space_before_colon` property. Al
 ```xml
 <rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
 	<properties>
-		<property name="space_before_colon" value="forbidden" />
+		<property name="space_before_colon" value="forbidden"/>
 	</properties>
 </rule>
 ```
@@ -774,7 +777,10 @@ The `ignoreAlignmentTokens` property allows for providing a list of tokens for w
 ```xml
 <rule ref="WordPress.WhiteSpace.PrecisionAlignment">
 	<properties>
-		<property name="ignoreAlignmentTokens" type="array" value="T_COMMENT,T_INLINE_HTML"/>
+		<property name="ignoreAlignmentTokens" type="array">
+			<element value="T_COMMENT"/>
+			<element value="T_INLINE_HTML"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -793,7 +799,7 @@ By setting the `allow_single_item_single_line_associative_arrays` property to `f
 ```xml
 <rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
 	<properties>
-		<property name="allow_single_item_single_line_associative_arrays" value="false" />
+		<property name="allow_single_item_single_line_associative_arrays" value="false"/>
 	</properties>
 </rule>
 ```
@@ -821,7 +827,7 @@ By setting the `ignoreNewlines` property to `false`, you can force the sniff to 
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
-		<property name="ignoreNewlines" value="false" />
+		<property name="ignoreNewlines" value="false"/>
 	</properties>
 </rule>
 ```
@@ -865,7 +871,7 @@ $array = array(
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
-		<property name="exact" value="false" />
+		<property name="exact" value="false"/>
 	</properties>
 </rule>
 ```
@@ -878,7 +884,7 @@ WordPress Sniff | Property name | Property type | Default: | Available since:
 
 > **Note**: while the sniff default is `1000`, the `WordPress-Core` setting for this property is `60`!
 >
-> As the `WordPress-Core` ruleset is included in the `WordPress`, `WordPress-Extra` and `WordPress-VIP` rulesets, this value of `60` will be inherited by these three rulesets.
+> As the `WordPress-Core` ruleset is included in the `WordPress` and `WordPress-Extra` rulesets, this value of `60` will be inherited by these three rulesets.
 
 The `WordPress.Arrays.MultipleStatementAlignment` sniff verifies that all array assignment operators, i.e. the double arrows - `=>` -, in a multi-line, multi-statement array are aligned.
 
@@ -896,7 +902,7 @@ N.B.: The `maxColumn` value is regarded as a hard value, i.e. includes indentati
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
-		<property name="maxColumn" value="80" />
+		<property name="maxColumn" value="80"/>
 	</properties>
 </rule>
 ```
@@ -943,7 +949,7 @@ This setting will respect the `ignoreNewlines` and `maxColumnn` settings.
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
-		<property name="alignMultilineItems" value="!=100" />
+		<property name="alignMultilineItems" value="!=100"/>
 	</properties>
 </rule>
 ```
@@ -1021,7 +1027,10 @@ The `custom_whitelist` property allows for providing a list of function names, f
 ```xml
 <rule ref="WordPress.PHP.NoSilencedErrors">
 	<properties>
-		<property name="custom_whitelist" type="array" value="unlink,preg_match"/>
+		<property name="custom_whitelist" type="array">
+			<element value="unlink"/>
+			<element value="preg_match"/>
+		</property>
 	</properties>
 </rule>
 ```
@@ -1051,7 +1060,7 @@ Unfortunately, at this time, it is not possible to set this property for only a 
 ```xml
 <rule ref="WordPress.WP.GlobalVariablesOverride">
 	<properties>
-		<property name="treat_files_as_scoped" value="true" />
+		<property name="treat_files_as_scoped" value="true"/>
 	</properties>
 </rule>
 ```
@@ -1067,7 +1076,7 @@ Allows to turn off checking for translators comments for text strings containing
 ```xml
 <rule ref="WordPress.WP.I18n">
 	<properties>
-		<property name="check_translator_comments" value="false" />
+		<property name="check_translator_comments" value="false"/>
 	</properties>
 </rule>
 ```
@@ -1075,34 +1084,7 @@ Allows to turn off checking for translators comments for text strings containing
 Note: Alternatively, you can achieve the same effect by using the following syntax in your custom ruleset:
 ```xml
 <rule ref="WordPress">
-	<exclude name="WordPress.WP.I18n.TranslatorsCommentWrongStyle" />
-	<exclude name="WordPress.WP.I18n.MissingTranslatorsComment" />
+	<exclude name="WordPress.WP.I18n.TranslatorsCommentWrongStyle"/>
+	<exclude name="WordPress.WP.I18n.MissingTranslatorsComment"/>
 </rule>
 ```
-
-
-### Error type for file system writes
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`VIP.FileSystemWritesDisallow` | `error` | bool | `true` | 0.3.0
-
-The sniff which checks for the use of functions writing to the file system will by default throw an _error_ if use of one of the functions is detected.
-
-The behaviour can be changed to throw a _warning_ instead using the `error` property.
-
-```xml
-<rule ref="WordPress.VIP.FileSystemWritesDisallow">
-	<properties>
-		<property name="error" value="false" />
-	</properties>
-</rule>
-```
-
-Note: This property should be considered deprecated. You can achieve the same effect by using the following syntax in your custom ruleset:
-```xml
-<rule ref="WordPress.VIP.FileSystemWritesDisallow.IndividualFunctionErrorCode">
-	<type>warning</type>
-</rule>
-```
-
