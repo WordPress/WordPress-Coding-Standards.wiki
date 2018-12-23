@@ -15,8 +15,6 @@ You'll get an error about a non-validated input variable. You might get the foll
  ERROR   | Detected usage of a non-validated input variable: $_POST 
 ```
 
-For more details about that warning, you can see our wiki page for [Flagged superglobal usage in WordPress VIP](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Flagged-superglobal-usage-in-WordPress-VIP).
-
 Our focus right now is that "non-validated input variable" error. What does that mean?
 
 WPCS is asking you to *validate* that the `auth_step` key even exists in the `$_POST` array. To fix that error, you'd modify your code to look like this:
