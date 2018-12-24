@@ -11,7 +11,7 @@ Fixing errors
 * [Fixing errors for input data](Fixing-errors-for-input-data)
 * [Sanitizing array input data](Sanitizing-array-input-data)
 * [Escaping a WP_Error object](Escaping-a-WP_Error-object)
-* [Flagged superglobal usage in WordPress VIP](Flagged-superglobal-usage-in-WordPress-VIP)
+* [Flagged superglobal usage in WordPress](Flagged-superglobal-usage-in-WordPress)
 
 Ignoring errors
 * [Whitelisting code which flags errors](Whitelisting-code-which-flags-errors)
