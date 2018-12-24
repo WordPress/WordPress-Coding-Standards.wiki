@@ -354,7 +354,7 @@ Each character passed to the property will be treated as an extra allowed word d
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`NamingConventions.ValidVariableName` | `customPropertiesWhitelist` (previously called `customVariablesWhitelist`) | array | 0.11.0 (0.10.0)
+`NamingConventions.ValidVariableName` | `customPropertiesWhitelist` | array | 0.11.0
 
 The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
 > Use lowercase letters in variable names.
@@ -535,7 +535,7 @@ By default, the property is set to `false`. You can change this in your ruleset 
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
-`Security.EscapeOutput` | `customEscapingFunctions` (previously called `customSanitizingFunctions`) | array | 0.5.0 (0.3.0)
+`Security.EscapeOutput` | `customEscapingFunctions` | array | 0.5.0 (0.3.0)
 `Security.EscapeOutput` | `customAutoEscapedFunctions` | array | 0.3.0
 
 The `WordPress.Security.EscapeOutput` sniff checks that all output is escaped.
