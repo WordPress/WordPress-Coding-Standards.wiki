@@ -611,26 +611,6 @@ The above property allows you to add the names of these functions to the whiteli
 </rule>
 ```
 
-### Arbitrary parentheses: amount of whitespace required
-
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`WhiteSpace.ArbitraryParenthesesSpacing` | `spacingInside` | int | `1` | 0.14.0
-
-The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which _don't_ belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
-
-By default, `1` space is expected on the inside of the parentheses.
-
-This can be customized by passing a different value for the `spacingInside` property.
-
-```xml
-<rule ref="WordPress.WhiteSpace.ArbitraryParenthesesSpacing">
-	<properties>
-		<property name="spacingInside" value="0"/>
-	</properties>
-</rule>
-```
-
 ### Arbitrary parentheses: allow for new lines
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
