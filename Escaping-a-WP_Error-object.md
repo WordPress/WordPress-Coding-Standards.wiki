@@ -13,7 +13,7 @@ WPCS will tell give you an error like:
 If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you could just whitelist the call to `wp_die()` so that WPCS will ignore it, like this:
 
 ```php
-wp_die( $foo ); // WPCS: xss ok.
+wp_die( $foo ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $foo is escaped before being passed in.
 ```
 
 However, usually you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` object. So you'd have to create your own custom function, like this:
