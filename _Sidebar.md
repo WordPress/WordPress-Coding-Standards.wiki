@@ -15,3 +15,6 @@ Fixing errors
 
 Ignoring errors
 * [Whitelisting code which flags errors](Whitelisting-code-which-flags-errors)
+
+For developers
+* [Upgrading to WPCS 2.0.0](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
