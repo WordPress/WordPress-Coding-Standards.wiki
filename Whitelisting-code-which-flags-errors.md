@@ -45,7 +45,7 @@ echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,Gene
 
 ## Available flags for whitelists
 
-These comment flags should be considered **deprecated**, in favour of the PHPCS comment format.
+The below WPCS native comment flags should be considered **deprecated**, in favour of the PHPCS whitelist annotation format.
 
 ### Escaping / XSS
 _WPCS 2013-06-11 +_
