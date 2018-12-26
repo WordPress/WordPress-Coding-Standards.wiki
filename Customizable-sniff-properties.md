@@ -1,11 +1,12 @@
 The behaviour of some sniffs can be changed by setting certain sniff properties in your ruleset.
 On this page you will find the properties used in the WPCS sniff library which are available for customization.
 
-For more information about changing sniff behaviour by customizing your ruleset and how on how to pass different types of values via the ruleset, please read the [PHPCS Annotated ruleset wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml).
+For more information about changing sniff behaviour by customizing your ruleset and how to pass different types of values via the ruleset, please read the [PHPCS Annotated ruleset wiki page](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml).
 
-As of PHPCS 3.3.0, a new format is supported for passing array properties to PHPCS from a custom ruleset.
+As of `PHP_CodeSniffer` 3.3.0, a new format is supported for passing array properties to PHPCS from a custom ruleset.
 This new format is fully supported by WPCS.
 For details, please see the [PHPCS 3.3.0 release notes](https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.3.0).
+You are encouraged to upgrade your custom ruleset to the new format. Support for the old format will be removed in `PHP_CodeSniffer` 4.0.
 
 Array properties passed in from a custom ruleset need to have a `type="array"` attribute. WPCS was lenient when this attribute was missing and would convert an array passed as a comma delimited string to an array. However, this behaviour was deprecated in WPCS 1.0.0 and as of WPCS 2.0, support for incorrectly passed array properties has been removed.
 
@@ -26,7 +27,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [Custom Unit test classes](#custom-unit-test-classes)
   * [Optional properties](#optional-properties)
     + [Excluding a group of checks](#excluding-a-group-of-checks)
-      - [Existing exclusions](#existing-exclusions)
     + [Disregard class file name rules](#disregard-class-file-name-rules)
     + [Custom word delimiters in hook names](#custom-word-delimiters-in-hook-names)
     + [Mixed case property name exceptions](#mixed-case-property-name-exceptions)
@@ -38,8 +38,6 @@ WPCS also uses a number of upstream PHPCS native sniffs. For a list of customiza
     + [XSS: Custom output escaping functions](#xss-custom-output-escaping-functions)
     + [XSS: Custom printing functions](#xss-custom-printing-functions)
     + [CSRF: Custom nonce verification functions](#csrf-custom-nonce-verification-functions)
-    + [Arbitrary parentheses: amount of whitespace required](#arbitrary-parentheses-amount-of-whitespace-required)
-    + [Arbitrary parentheses: allow for new lines](#arbitrary-parentheses-allow-for-new-lines)
     + [Control structures: whitespace checking for closures](#control-structures-whitespace-checking-for-closures)
     + [Control structures: blank lines at the start and end of control structures](#control-structures-blank-lines-at-the-start-and-end-of-control-structures)
     + [Control structures: blank lines after control structures](#control-structures-blank-lines-after-control-structures)
@@ -90,13 +88,16 @@ To set the property from the command line, use `--runtime-set text_domain` and p
 phpcs -p . --standard=WordPress --runtime-set text_domain my-slug,default
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### Naming Conventions: prefix everything in the global namespace
 
 WordPress Sniff | Property name | Property type | Available since:
 ----- | ------------- | ------------- | ----------------
 `NamingConventions.PrefixAllGlobals` | `prefixes` | array | 0.12.0
 
-Prefixing all functions, classes, interfaces, traits, variables, constants and hook names which are declared/defined in the global namespace is considered best practice to prevent naming collisions what with there being so many plugins and themes out there in the wider WordPress arena.
+Prefixing all functions, namespaces, classes, interfaces, traits, variables, constants and hook names which are declared/defined in the global namespace is considered best practice to prevent naming collisions what with there being so many plugins and themes out there in the wider WordPress arena.
 
 The `WordPress.NamingConventions.PrefixAllGlobals` sniff can verify that prefixes are used in all the appropriate places.
 
@@ -125,6 +126,9 @@ To set the property from the command line, use `--runtime-set prefixes` and pass
 phpcs -p . --standard=WordPress --runtime-set prefixes my_prefix,tgmpa
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### Minimum WP version to check for usage of deprecated functions, classes and function parameters
 
 WordPress Sniff | Property name | Property type | Available since:
@@ -146,7 +150,7 @@ Along the same lines, the `WordPress.WP.AlternativeFunctions` sniff will recomme
 
 By default, the value of the `minimum_supported_version` property is set to three versions before the currently released WP version (disregarding patch releases).
 
-For example: at the time of writing, the latest released WP version is `4.8.1`, so the default value of the `minimum_supported_version` property is currently `4.5`.
+For example: at the time of writing, the latest released WP version is `5.0.2`, so the default value of the `minimum_supported_version` property is currently `4.7`.
 
 ```xml
 <rule ref="WordPress.WP.DeprecatedFunctions">
@@ -175,6 +179,8 @@ To set the property from the command line, use `--runtime-set minimum_supported_
 phpcs . --standard=WordPress --runtime-set minimum_supported_wp_version 4.5
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Themes: allow filename exceptions
 
@@ -199,6 +205,8 @@ If the project you're working on is a theme, you can set the `is_theme` property
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Custom Unit test classes
 
@@ -210,7 +218,7 @@ WordPress Sniff | Property name | Property type | Available since:
 
 Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
 
-To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase` or `WP_UnitTestCase` are whitelisted for the purpose of those specific checks.
+To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase`, `WP_UnitTestCase` or any of the other WordPress native test cases, are whitelisted for the purpose of those specific checks.
 
 To be specific, at this moment exceptions are made for:
 * Global Variable overrides in test classes: Sometimes WordPress global variables will need to be overloaded in unit test situations. The sniff allows for this.
@@ -233,6 +241,8 @@ It is recommended that you use the same lists for all sniffs which support this 
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ## Optional properties
@@ -258,7 +268,7 @@ WordPress Sniff | Property name | Property type | Available since: | Groups:
 ~~`WP.DeprecatedClasses`~~ | ~~`exclude`~~ | ~~array~~ | ~~0.12.0~~ | ~~`deprecated_classes`~~ The deprecated classes checks can be disabled for each class individually by their sniff error code.
 
 
-There are a number of sniffs which use groups of functions, classes, variable names or array keys as the basis for their checks. The grouping is normally based on functionality.
+There are a number of sniffs which use groups of functions, classes or array keys as the basis for their checks. The grouping is normally based on functionality.
 
 For example: the `error_log` group in the `WordPress.PHP.DevelopmentFunctions` sniff, checks for a number of error handling related functions, such as `error_log()`, `var_dump()`, `print_r()`, `debug_backtrace()` and more.
 
@@ -295,6 +305,8 @@ If you don't want to disable a complete group, but only want to disable the mess
 
 Note: If a sniff using this property only supplies one group, excluding that group will effectively disable the sniff. Using the `exclude` property rather than disabling the complete sniff, however, future proofs your ruleset for when more groups would be added to the sniff in the future.
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Disregard class file name rules
 
@@ -303,7 +315,7 @@ WordPress Sniff | Property name | Property type | Default: | Available since:
 `Files.FileName` | `strict_class_file_names` | bool | `true` | 0.11.0
 
 The WordPress [PHP Coding Standards Handbook](https://make.wordpress.org/core/handbook/best-practices/coding-standards/php/#naming-conventions) states:
-> Class file names should be based on the class name with class- prepended and the underscores in the class name replaced with hyphens.
+> Class file names should be based on the class name with `class-` prepended and the underscores in the class name replaced with hyphens.
 
 This rule applies to WP core, but you may want to deviate from it for personal projects.
 
@@ -316,6 +328,8 @@ This check is turned on by default. To turn it off, set the `strict_class_file_n
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ### Custom word delimiters in hook names
@@ -349,6 +363,8 @@ Each character passed to the property will be treated as an extra allowed word d
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Mixed case property name exceptions
 
@@ -365,7 +381,6 @@ Still, if an application, for instance, uses external code modules and extends a
 
 This sniff property allows you to declare a whitelist of mixed case class property names used in your application. The mixed case property names on the whitelist will subsequently be disregarded by this sniff.
 
-
 ```xml
 <rule ref="WordPress.NamingConventions.ValidVariableName">
 	<properties>
@@ -376,6 +391,9 @@ This sniff property allows you to declare a whitelist of mixed case class proper
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### CronInterval: minimum interval
 
@@ -395,6 +413,9 @@ The `min_interval` property allows for setting an arbitrary minimum interval val
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### WP PostsPerPage: post limit
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
@@ -412,6 +433,8 @@ The `posts_per_page` property allows for setting an arbitrary limit.
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ### Custom database query caching functions
@@ -445,6 +468,8 @@ The above properties allow you to add the names of these functions to the list o
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Custom input sanitization functions
 
@@ -455,7 +480,7 @@ WordPress Sniff | Property name | Property type | Available since:
 `Security.NonceVerification` | `customSanitizingFunctions` | array | 0.11.0
 `Security.NonceVerification` | `customUnslashingSanitizingFunctions` | array | 0.11.0
 
-The `WordPress.Security.ValidatedSanitizedInput` sniff checks that input variables ($_GET / $_POST) are unslashed and sanitized before use.
+The `WordPress.Security.ValidatedSanitizedInput` sniff checks that input variables (`$_GET` / `$_POST`) are unslashed and sanitized before use.
 The same checks are executed specifically for the nonce input variable in the `WordPress.Security.NonceVerification` sniff.
 
 To do so, all safe PHP and WP core unslashing and sanitization functions are whitelisted.
@@ -491,6 +516,8 @@ It is recommended that you use the same function lists for both properties for a
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ### Input validation scope
@@ -530,6 +557,8 @@ By default, the property is set to `false`. You can change this in your ruleset 
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### XSS: Custom output escaping functions
 
@@ -559,6 +588,8 @@ The above properties allow you to add the names of these functions to the whitel
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### XSS: Custom printing functions
 
@@ -583,6 +614,8 @@ To do so, pass the names of your custom printing functions to the sniff via your
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ### CSRF: Custom nonce verification functions
@@ -611,25 +644,8 @@ The above property allows you to add the names of these functions to the whiteli
 </rule>
 ```
 
-### Arbitrary parentheses: allow for new lines
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
-WordPress Sniff | Property name | Property type | Default: | Available since:
------ | ------------- | ------------- | -------- | ----------------
-`WhiteSpace.ArbitraryParenthesesSpacing` | `ignoreNewlines` | bool | `true` | 0.14.0
-
-The `WordPress.WhiteSpace.ArbitraryParenthesesSpacing` sniff verifies that all parentheses which _don't_ belong to function (calls), arrays or languages constructs, have the correct amount of spacing on the inside of the parentheses.
-
-By default, a new line when found - instead of the correct spacing - will be allowed.
-
-By setting the `ignoreNewlines` property to `false`, you can force the sniff to throw errors for this, as well as allow `phpcbf` to auto-fix it.
-
-```xml
-<rule ref="WordPress.WhiteSpace.ArbitraryParenthesesSpacing">
-	<properties>
-		<property name="ignoreNewlines" value="false"/>
-	</properties>
-</rule>
-```
 
 ### Control structures: whitespace checking for closures
 
@@ -651,6 +667,8 @@ To turn it on, set the `spaces_before_closure_open_paren` property to either `0`
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Control structures: blank lines at the start and end of control structures
 
@@ -670,6 +688,8 @@ This check is turned off by default. To turn it on, set the `blank_line_check` p
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Control structures: blank lines after control structures
 
@@ -688,6 +708,8 @@ This check is turned on by default. To turn it off, set the `blank_line_after_ch
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ### Control structures: space before colon in alternative syntax
@@ -723,6 +745,8 @@ You can change this requirement by setting the `space_before_colon` property. Al
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Precision alignment: exempt certain tokens
 
@@ -747,6 +771,9 @@ The `ignoreAlignmentTokens` property allows for providing a list of tokens for w
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### Arrays: Forcing single item associative arrays to be multi-line
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
@@ -765,6 +792,9 @@ By setting the `allow_single_item_single_line_associative_arrays` property to `f
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Array alignment: allow for new lines
 
@@ -793,6 +823,9 @@ By setting the `ignoreNewlines` property to `false`, you can force the sniff to 
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Array alignment: allow non-exact alignment
 
@@ -829,7 +862,6 @@ $array = array(
 );
 ```
 
-
 ```xml
 <rule ref="WordPress.Arrays.MultipleStatementAlignment">
 	<properties>
@@ -837,6 +869,9 @@ $array = array(
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Array alignment: maximum column
 
@@ -868,6 +903,9 @@ N.B.: The `maxColumn` value is regarded as a hard value, i.e. includes indentati
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Array alignment: dealing with multi-line items
 
@@ -916,6 +954,9 @@ This setting will respect the `ignoreNewlines` and `maxColumnn` settings.
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### Error silencing: context code snippet length
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
@@ -935,6 +976,9 @@ The `context_length` property allows customizing the length (in tokens) of the c
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
 
 ### Error silencing: use build-in function whitelist
 
@@ -970,6 +1014,9 @@ For the `WordPress-Extra` ruleset, this property is set to `false`, i.e. the err
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### Error silencing: custom function whitelist
 
 WordPress Sniff | Property name | Property type | Available since:
@@ -996,6 +1043,8 @@ The `custom_whitelist` property allows for providing a list of function names, f
 	</properties>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
 ## Optional, but discouraged properties
@@ -1027,6 +1076,9 @@ Unfortunately, at this time, it is not possible to set this property for only a 
 </rule>
 ```
 
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ### Internationalization: check for translators comments
 
 WordPress Sniff | Property name | Property type | Default: | Available since:
@@ -1050,3 +1102,5 @@ Note: Alternatively, you can achieve the same effect by using the following synt
 	<exclude name="WordPress.WP.I18n.MissingTranslatorsComment"/>
 </rule>
 ```
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
