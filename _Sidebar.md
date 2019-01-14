@@ -5,7 +5,6 @@ IDE configuration
 
 Custom ruleset tweaks
 * [Customizable sniff properties](Customizable-sniff-properties)
-* [PHPCS 3 and including individual sniffs](PHPCS-3-and-including-individual-sniffs)
 
 Fixing errors
 * [Fixing errors for input data](Fixing-errors-for-input-data)
