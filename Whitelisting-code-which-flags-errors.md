@@ -52,15 +52,21 @@ _WPCS 2013-06-11 +_
 
 `// WPCS: XSS ok.`
 
+(Equivalent to `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped`)
+
 ### Sanitization
 _WPCS 0.4.0+_
 
 `// WPCS: sanitization ok.`
 
+(Equivalent to `// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized`)
+
 ### Nonce verification / CSRF
 _WPCS 0.5.0+_
 
 `// WPCS: CSRF ok.`
+
+(Equivalent to `// phpcs:ignore WordPress.Security.NonceVerification`)
 
 ### Loose comparison
 _WPCS 0.4.0+_
@@ -79,6 +85,8 @@ _WPCS 0.8.0+_
 
 Tip: before whitelisting a query, if you are passing user-supplied data through `$wpdb->prepare()` as part of the `$query` parameter, even if that data is properly escaped, you also need to check that it is does not make the query vulnerable to [`sprintf()`-related SQLi attacks](https://blog.sucuri.net/2017/02/sql-injection-vulnerability-nextgen-gallery-wordpress.html).
 
+(Equivalent to `// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared`)
+
 ### Use of superglobal
 _WPCS 0.3.0+_
 
@@ -94,6 +102,8 @@ _WPCS 0.3.0+_
 
 `// WPCS: cache ok.`
 
+(Equivalent to `// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching`)
+
 ### Slow (taxonomy) queries
 _WPCS 0.12.0+_
 
@@ -106,6 +116,8 @@ The `tax_query` whitelist flag has been deprecated as of WPCS 0.12.0 and is supe
 _WPCS 0.12.0+_
 
 `// WPCS: prefix ok.`
+
+(Equivalent to `// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals`)
 
 ### WordPress spelling
 _WPCS 0.12.0+_
@@ -121,6 +133,8 @@ _WPCS 0.14.0+_
 _WPCS 0.14.0+_
 
 `// WPCS: PreparedSQLPlaceholders replacement count ok.`
+
+(Equivalent to `// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare`)
 
 ## When to Use
 
