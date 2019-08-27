@@ -1,8 +1,8 @@
 ## sublime-phpcs package
-Install the [sublime-phpcs package](https://github.com/benmatselby/sublime-phpcs), then use the "Switch coding standard" command in the Command Palette to switch between coding standards.
+Install the [_sublime-phpcs_ package](https://github.com/benmatselby/sublime-phpcs), then use the "Switch coding standard" command in the Command Palette to switch between coding standards.
 
 ## SublimeLinter-phpcs
-sublime-phpcs is insanely powerful, but if you'd prefer automatic linting, [SublimeLinter-phpcs](https://github.com/SublimeLinter/SublimeLinter-phpcs/) can do that.
+_sublime-phpcs_ is insanely powerful, but if you'd prefer automatic linting, [_SublimeLinter-phpcs_](https://github.com/SublimeLinter/SublimeLinter-phpcs/) can do that.
 
 - Install PHP Sniffer and WordPress Coding Standards per the [installation instructions in the readme](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/develop/README.md#installation).
 - Use [Package Control](https://packagecontrol.io/) to search for and install [SublimeLinter](http://www.sublimelinter.com) then [SublimeLinter-phpcs](https://github.com/SublimeLinter/SublimeLinter-phpcs/).
@@ -12,8 +12,26 @@ sublime-phpcs is insanely powerful, but if you'd prefer automatic linting, [Subl
 
 ![SublimeLinter-phpcs user settings](https://cloud.githubusercontent.com/assets/224636/12946250/068776ba-cfc1-11e5-816b-109e4e32d21b.png)
 
+- You can specify multiple standards, show violation codes, include runtime args for something like PHPCompatibility, and choose which directories to ignore:
+
+```json
+// SublimeLinter Settings - User
+{
+    "linters": {
+        "phpcs": {
+            "args": "--standard=WordPress-Extra,WordPress-Docs,WordPress-VIP-Go --runtime-set testVersion 7.2- -s",
+            "excludes": "vendor/"
+        }
+    }
+}
+```
+
 - You may need to restart Sublime for these settings to take effect. Error messages appear in the bottom of the editor.
 
 ![SublimeLinter-phpcs linting](https://cloud.githubusercontent.com/assets/224636/12946326/75986c3a-cfc1-11e5-8537-1243554bbab6.png)
 
 ![SublimeLinter-phpcs error](https://cloud.githubusercontent.com/assets/224636/12946335/8bee5a30-cfc1-11e5-8b5f-b10e8e4a4909.png)
+
+You can also choose to Show All Errors (from the Command Pallette) - when you select a line, the list scrolls to the correct line:
+
+![Screenshot showing all errors in Sublime Text 3](https://user-images.githubusercontent.com/88371/63786688-6aba2f80-c8ea-11e9-84b6-44ba7655f57e.png)
