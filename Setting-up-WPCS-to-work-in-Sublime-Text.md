@@ -19,7 +19,7 @@ _sublime-phpcs_ is insanely powerful, but if you'd prefer automatic linting, [_S
 {
     "linters": {
         "phpcs": {
-            "args": "--standard=WordPress-Extra,WordPress-Docs,WordPress-VIP-Go --runtime-set testVersion 7.2- -s",
+            "args": "--standard=WordPress-Extra,WordPress-Docs,PHPCompatibility --runtime-set testVersion 7.2- -s",
             "excludes": "vendor/"
         }
     }
