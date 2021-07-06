@@ -1,10 +1,10 @@
-Sometimes, a block of code will be flagged by WPCS with an error which you wish to ignore. An example of this could be a variable which is sanitised or escaped elsewhere before being used or output.
+Sometimes, a block of code will be flagged by WPCS with an error that you wish to ignore. An example of this could be a variable that is sanitized or escaped elsewhere before being used or output.
 
-PHPCS lets you whitelist given errors for a line or block of code.
+PHPCS lets you ignore given errors for a line or block of code.
 
 >Example: `// phpcs:ignore WordPress.Security.EscapeOutput`.
 
-Note that WPCS had native whitelist comments like below:
+Note that WPCS had native ignore comments like below:
 
 ```
 // Input var okay.
@@ -43,9 +43,9 @@ echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,Gene
 ```
 
 
-## Available flags for whitelists
+## Available flags for ignoring
 
-The below WPCS native comment flags should be considered **deprecated**, in favour of the PHPCS whitelist annotation format.
+The below WPCS native comment flags should be considered **deprecated**, in favour of the PHPCS ignore annotation format.
 
 ### Escaping / XSS
 _WPCS 2013-06-11 +_
@@ -83,7 +83,7 @@ _WPCS 0.8.0+_
 
 `// WPCS: unprepared SQL ok.`
 
-Tip: before whitelisting a query, if you are passing user-supplied data through `$wpdb->prepare()` as part of the `$query` parameter, even if that data is properly escaped, you also need to check that it is does not make the query vulnerable to [`sprintf()`-related SQLi attacks](https://blog.sucuri.net/2017/02/sql-injection-vulnerability-nextgen-gallery-wordpress.html).
+Tip: before adding ignore comment to a query, if you are passing user-supplied data through `$wpdb->prepare()` as part of the `$query` parameter, even if that data is properly escaped, you also need to check that it is does not make the query vulnerable to [`sprintf()`-related SQLi attacks](https://blog.sucuri.net/2017/02/sql-injection-vulnerability-nextgen-gallery-wordpress.html).
 
 (Equivalent to `// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared`)
 
@@ -110,7 +110,7 @@ _WPCS 0.12.0+_
 `// WPCS: slow query ok.`
 
 This flag was originally called `tax_query` and introduced in WPCS 0.10.0.
-The `tax_query` whitelist flag has been deprecated as of WPCS 0.12.0 and is superseded by the `slow query` flag.
+The `tax_query` ignore flag has been deprecated as of WPCS 0.12.0 and is superseded by the `slow query` flag.
 
 ### Non-prefixed function/class/variable/constant in the global namespace
 _WPCS 0.12.0+_
