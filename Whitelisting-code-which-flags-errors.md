@@ -2,7 +2,7 @@ Sometimes, a block of code will be flagged by WPCS with an error which you wish 
 
 PHPCS lets you whitelist given errors for a line or block of code.
 
-Example: // phpcs:ignore WordPress.Security.EscapeOutput.
+Example: `// phpcs:ignore WordPress.Security.EscapeOutput.`
 
 Note that WPCS had native whitelist comments like below:
 
