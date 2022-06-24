@@ -1,7 +1,7 @@
 You can run PHPCS automatically whenever a new commit is pushed to your repository using GitHub actions, just follow these simple steps:
 
-1. Considering that your plugin is hosted in GitHub
-2. Considering you are already running PHPCS locally using `./vendor/bin/phpcs`
+1. Considering that your plugin is hosted in GitHub.=
+2. Considering you are already running PHPCS locally using `./vendor/bin/phpcs`.
 3. Considering that you have a `.phpcs.xml.dist` file in your root directory:
 ```
 ./plugin-foo
