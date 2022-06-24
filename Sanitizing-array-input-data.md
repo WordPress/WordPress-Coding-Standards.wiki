@@ -17,8 +17,8 @@ Your sanitization code for that might look like this:
 
 ```php
 $taxonomies = isset( $_POST['announcement']['display'] ) ? 
-                          wp_unslash( $_POST['announcement']['display'] ) :
-                          array();
+            wp_unslash( $_POST['announcement']['display'] ) :
+            array();
 
 $announcement['display'] = array();
 
@@ -39,8 +39,8 @@ One option is to put the sanitization code into a function. We'll call it  `my_s
 
 ```php
 $taxonomies = isset( $_POST['announcement']['display'] ) ? 
-                          my_sanitize_announcement_data( wp_unslash( $_POST['announcement']['display'] ) ) :
-                          array();
+            my_sanitize_announcement_data( wp_unslash( $_POST['announcement']['display'] ) ) :
+            array();
 ```
 
 Then, add that function to the list of custom sanitizing functions:
@@ -49,8 +49,8 @@ Then, add that function to the list of custom sanitizing functions:
     <rule ref="WordPress.Security.ValidatedSanitizedInput">
         <properties>
             <property name="customSanitizingFunctions" type="array">
-				<element value="my_sanitize_announcement_data"/>
-			</property>
+                <element value="my_sanitize_announcement_data"/>
+            </property>
         </properties>
     </rule>
 ```
