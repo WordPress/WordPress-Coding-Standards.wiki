@@ -33,11 +33,11 @@ jobs:
         run: composer install
       - name: Run PHPCS checks
         run: docker run --rm \
-	     --user 0:0 \
-	     -v "${PWD}:/app" \
-	     --workdir "${GITHUB_WORKSPACE}" \
-	     php:7-cli \
-	     bash -c "php -d memory_limit=1G ./vendor/bin/phpcs /app/plugin-foo.php /app/src -s --standard=/app/.phpcs.xml.dist --basepath=/app/src"
+             --user 0:0 \
+             -v "${PWD}:/app" \
+             --workdir "${GITHUB_WORKSPACE}" \
+             php:7-cli \
+             bash -c "php -d memory_limit=1G ./vendor/bin/phpcs /app/plugin-foo.php /app/src -s --standard=/app/.phpcs.xml.dist --basepath=/app/src"
 ```
 
 If your folder structure is different, you will need to tweak the last line of the workflow to point to the expected paths.
