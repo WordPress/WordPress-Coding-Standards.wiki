@@ -2,16 +2,13 @@ You can run PHPCS automatically whenever a new commit is pushed to your reposito
 
 1. Considering that your plugin is hosted in GitHub
 2. Considering you are already running PHPCS locally using `./vendor/bin/phpcs`
-3. Considering this **example** folder structure (If your folder structure is different, you just need to tweak the example file a bit):
+3. Considering that you have a `.phpcs.xml.dist` file in your root directory:
 ```
 ./plugin-foo
 ├── .github
 │   └── workflows
 │       └── phpcs.yml
 ├── .phpcs.xml.dist    # PHPCS configuration file
-├── plugin-foo.php     # Plugin entry-point
-└── src                # PSR-4 autoload "src" folder
-    └── FooBar.php
 ```
 4. Create the folder `.github/workflows/phpcs` on the root of your GitHub repository
 5. Create the file `.github/workflows/phpcs.yml`
@@ -36,7 +33,5 @@ jobs:
              -v "${PWD}:/app" \
              --workdir "${GITHUB_WORKSPACE}" \
              php:7-cli \
-             bash -c "php -d memory_limit=1G ./vendor/bin/phpcs /app/plugin-foo.php /app/src -s --standard=/app/.phpcs.xml.dist --basepath=/app/src"
+             bash -c "php -d memory_limit=1G ./vendor/bin/phpcs -s --standard=/app/.phpcs.xml.dist"
 ```
-
-If your folder structure is different, you will need to tweak the last line of the workflow to point to the expected paths.
