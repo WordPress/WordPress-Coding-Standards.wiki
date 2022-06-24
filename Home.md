@@ -17,4 +17,5 @@ Here you can learn things like how to:
    - [Setting up WPCS to work in Visual Studio with Remote-SSH](https://www.missionmike.dev/wordpress/setting-up-wordpress-coding-standards-wpcs-with-php_codesniffer-phpcs-in-vs-code-with-remote-ssh/) (external link)
 - Running in CI
   - [Running in GitHub Actions](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Running-in-GitHub-Actions)
+  - [Running in Travis](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Running-in-Travis)
 - [Upgrade Guide to WordPressCS 2.0.0 for Developers of external standards](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
