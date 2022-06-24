@@ -28,10 +28,10 @@ jobs:
       - name: Composer install
         run: composer install
       - name: Run PHPCS checks
-        run: docker run --rm \
-             --user 0:0 \
-             -v "${PWD}:/app" \
-             --workdir "${GITHUB_WORKSPACE}" \
-             php:7-cli \
-             bash -c "php -d memory_limit=1G ./vendor/bin/phpcs -s --standard=/app/.phpcs.xml.dist"
+        run: |
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/app" \
+            --workdir "/app" \
+            php:7-cli \
+            bash -c "php -d memory_limit=1G /app/vendor/bin/phpcs -s --standard=/app/.phpcs.xml.dist"
 ```
