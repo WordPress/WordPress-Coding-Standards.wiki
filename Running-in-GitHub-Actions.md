@@ -18,7 +18,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
+      - uses: actions/cache@v3
+        id: cache-composer
+        with:
+          path: vendor
+          key: ${{ runner.os }}-${{ hashFiles('composer.lock') }}
       - name: Composer install
+        if: steps.cache-composer.outputs.cache-hit != 'true'
         run: composer install
       - name: Run PHPCS checks
         run: |
