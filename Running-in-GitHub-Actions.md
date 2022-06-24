@@ -1,20 +1,20 @@
 You can run PHPCS automatically whenever a new commit is pushed to your repository using GitHub actions, just follow these simple steps:
 
 1. Considering that your plugin is hosted in GitHub.
-2. Considering you are already running PHPCS locally using `./vendor/bin/phpcs`.
-3. Considering that you have a `.phpcs.xml.dist` file in your root directory. (If not, tweak the last line of the workflow below).
-4. Create the folder `.github/workflows` on the root of your GitHub repository if it does not exist yet.
-5. Create the file `.github/workflows/phpcs.yml`.
-6. Place this content inside of it:
-
+2. ... and you are installing WordPressCS using Composer and can run it locally using `./vendor/bin/phpcs`.
+3. ... and you have a `[.]phpcs.xml[.dist]` file in your project root directory. (If not, add `--standard=path/to/yourrulesetfile.xml` to the PHPCS command below).
+4. Create the folder `.github/workflows` on the root of your GitHub repository (if it does not exist yet).
+5. Create the file `.github/workflows/phpcs.yml` and add the below yaml script to it.
 
 ```yml
-name: PHPCS checks
+name: PHPCS check
 on:
   push
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
 jobs:
   phpcs:
     name: PHPCS
@@ -22,26 +22,33 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
-      - uses: "shivammathur/setup-php@v2"
+      - name: Setup PHP
+        uses: "shivammathur/setup-php@v2"
         with:
           php-version: "7.4"
-      - uses: "ramsey/composer-install@v2"
+          ini-values: "memory_limit=1G"
+          coverage: none
+          tools: cs2pr
+      - name: Install Composer dependencies
+        uses: "ramsey/composer-install@v2"
       - name: Run PHPCS checks
-        run: php -d memory_limit=1G ${GITHUB_WORKSPACE}/vendor/bin/phpcs -s --standard=${GITHUB_WORKSPACE}/.phpcs.xml.dist
+        continue-on-error: true
+        run: vendor/bin/phpcs --report-full --report-checkstyle=./phpcs-report.xml
+      - name: Show PHPCS results in PR
+        run: cs2pr ./phpcs-report.xml
 ```
 
 Expected folder structure for this job to work out-of-the-box:
 
 ```
-./plugin-foo
+./project-root
 ├── .github
 │   └── workflows
 │       └── phpcs.yml
 ├── vendor
 │   └── bin
 │       └── phpcs
-├── .phpcs.xml.dist  # PHPCS configuration file
-└── composer.lock    # Composer.lock file with PHPCS
+└── [.]phpcs.xml[.dist]  # PHPCS configuration file
 ```
 
 If your folder structure is different, you might need to tweak the workflow a little bit.
