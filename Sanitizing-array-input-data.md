@@ -3,14 +3,13 @@
 Sometimes you get an error like this when the data really is being sanitized, but it requires special handling because it is a multi-dimensional array. Like this for example:
 
 ```php
-$_POST['announcement']['display'] =
-array (
-  'verticals' => 
-  array (
-    0 => 'life',
-    1 => 'politics',
-  ),
-)
+$_POST['announcement']['display'] = array (
+    'verticals' => 
+        array (
+            0 => 'life',
+            1 => 'politics',
+    ),
+);
 ```
 
 Your sanitization code for that might look like this:
@@ -70,7 +69,7 @@ $_POST['data'] = array(
          0 => 'one',
          1 => 'two',
      )
-)
+);
 ```
 
 In this case, instead of attempting to sanitize `$_POST['data']` as a whole, `$_POST['data']['bool']` could be sanitized separately from `$_POST['data']['array']`:
