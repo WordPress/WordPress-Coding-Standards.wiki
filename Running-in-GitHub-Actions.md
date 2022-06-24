@@ -7,6 +7,7 @@ You can run PHPCS automatically whenever a new commit is pushed to your reposito
 5. Create the file `.github/workflows/phpcs.yml`.
 6. Place this content inside of it:
 
+
 ```yml
 name: PHPCS checks
 on:
@@ -21,24 +22,15 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
-      - uses: actions/cache@v3
-        id: cache-composer
+      - uses: "shivammathur/setup-php@v2"
         with:
-          path: vendor
-          key: ${{ runner.os }}-${{ hashFiles('composer.lock') }}
-      - name: Composer install
-        if: steps.cache-composer.outputs.cache-hit != 'true'
-        run: composer install
+          php-version: "7.4"
+      - uses: "ramsey/composer-install@v2"
       - name: Run PHPCS checks
-        run: |
-          docker run --rm \
-            -v "${GITHUB_WORKSPACE}:/app" \
-            --workdir "/app" \
-            php:7-cli \
-            bash -c "php -d memory_limit=1G /app/vendor/bin/phpcs -s --standard=/app/.phpcs.xml.dist"
+        run: php -d memory_limit=1G ${GITHUB_WORKSPACE}/vendor/bin/phpcs -s --standard=${GITHUB_WORKSPACE}/.phpcs.xml.dist
 ```
 
-Expected folder structure for this to work:
+Expected folder structure for this job to work out-of-the-box:
 
 ```
 ./plugin-foo
@@ -51,5 +43,7 @@ Expected folder structure for this to work:
 ├── .phpcs.xml.dist  # PHPCS configuration file
 └── composer.lock    # Composer.lock file with PHPCS
 ```
+
+If your folder structure is different, you might need to tweak the workflow a little bit.
 
 Here's an example of a repository using this setup: https://github.com/Luc45/phpcs-ci-example
