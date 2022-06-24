@@ -11,5 +11,8 @@ Fixing errors
 * [Sanitizing array input data](Sanitizing-array-input-data)
 * [Escaping a WP_Error object](Escaping-a-WP_Error-object)
 
+Running in CI
+* [Running in GitHub Actions](Running-in-GitHub-Actions)
+
 For developers
 * [Upgrading to WPCS 2.0.0](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
