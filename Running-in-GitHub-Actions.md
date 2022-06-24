@@ -35,3 +35,5 @@ jobs:
             php:7-cli \
             bash -c "php -d memory_limit=1G /app/vendor/bin/phpcs -s --standard=/app/.phpcs.xml.dist"
 ```
+
+Here's an example of a repository using this setup: https://github.com/Luc45/phpcs-ci-example
