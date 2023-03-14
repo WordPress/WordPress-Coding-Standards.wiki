@@ -36,6 +36,9 @@ $foo = some_html();
 
 echo $foo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,Generic.Files.EndFileNewline.NotFound
 ```
+
+As a side note, you can get to know the code for each error by using the `-s` [CLI argument](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Usage#getting-help-from-the-command-line) (e.g., `phpcs index.php -s`).
+
 ### Available flags for whitelists
 The below WPCS native comment flags should be considered deprecated, in favour of the PHPCS whitelist annotation format.
 
