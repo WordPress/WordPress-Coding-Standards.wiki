@@ -7,7 +7,7 @@ Here you can learn things like how to:
    - [Sanitizing array input data](Sanitizing-array-input-data).
 - Fix errors related to escaping, like how to:
    - [Escape a `WP_Error` object](Escaping-a-WP_Error-object).
-- And if all else fails, [whitelist code that is being flagged with errors](Whitelisting-code-which-flags-errors).
+- And if all else fails, [you can ignore parts of a file](Ignoring-Parts-of-a-File).
 - Set up your IDE to work with PHPCS & WPCS
    - [Setting up WPCS to work in Atom](Setting-up-WPCS-to-work-in-Atom)
    - [Setting up WPCS when using Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
