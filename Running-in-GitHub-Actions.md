@@ -35,10 +35,11 @@ jobs:
         uses: "ramsey/composer-install@v2"
 
       - name: Run PHPCS checks
-        continue-on-error: true
+        id: phpcs
         run: vendor/bin/phpcs --report-full --report-checkstyle=./phpcs-report.xml
         
       - name: Show PHPCS results in PR
+        if: ${{ always() && steps.phpcs.outcome == 'failure' }}
         run: cs2pr ./phpcs-report.xml
 ```
 
