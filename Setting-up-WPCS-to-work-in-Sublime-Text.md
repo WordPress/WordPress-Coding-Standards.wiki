@@ -1,7 +1,9 @@
+## Functioning in 2023
+
+As of writing this, the only working approach is [this](https://github.com/WordPress/WordPress-Coding-Standards/issues/2001), which uses `sublime-phpcs`. The article linked has a full, step by step instruction with possible issue resolutions as well.
+
 ## sublime-phpcs package
 Install the [_sublime-phpcs_ package](https://github.com/benmatselby/sublime-phpcs), then use the "Switch coding standard" command in the Command Palette to switch between coding standards.
-
-**See also https://github.com/WordPress/WordPress-Coding-Standards/issues/2001 which is a more detailed step by step instruction**
 
 ## SublimeLinter-phpcs
 _sublime-phpcs_ is insanely powerful, but if you'd prefer automatic linting, [_SublimeLinter-phpcs_](https://github.com/SublimeLinter/SublimeLinter-phpcs/) can do that.
