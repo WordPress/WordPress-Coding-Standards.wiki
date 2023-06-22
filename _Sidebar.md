@@ -6,10 +6,13 @@ IDE configuration
 Custom ruleset tweaks
 * [Customizable sniff properties](Customizable-sniff-properties)
 
-Fixing errors
+Fixing violations
 * [Fixing errors for input data](Fixing-errors-for-input-data)
 * [Sanitizing array input data](Sanitizing-array-input-data)
 * [Escaping a WP_Error object](Escaping-a-WP_Error-object)
+
+Ignoring violations
+* [Ignoring parts of a file](Ignoring-Parts-of-a-File)
 
 Running in CI
 * [Running in GitHub Actions](Running-in-GitHub-Actions)
