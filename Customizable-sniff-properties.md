@@ -216,18 +216,20 @@ WordPress Sniff | Property name | Property type | Available since:
 `NamingConventions.PrefixAllGlobals` | `custom_test_class_whitelist` | array | 0.12.0
 `WP.GlobalVariablesOverride` | `custom_test_class_whitelist` | array | 0.11.0
 
+Note that in the `develop` branch and WPCS 3.0, this has been renamed to `custom_test_classes`.
+
 Certain rules can be regarded as over-zealous when applied to unit tests as these files are not part of the code which will be executed via WordPress.
 
-To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase`, `WP_UnitTestCase` or any of the other WordPress native test cases, are whitelisted for the purpose of those specific checks.
+To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPUnit\Framework\TestCase`, `WP_UnitTestCase` or any of the other WordPress native test cases are whitelisted for those specific checks.
 
-To be specific, at this moment exceptions are made for:
+To be specific, at this moment, exceptions are made for the following:
 * Global Variable overrides in test classes: Sometimes WordPress global variables will need to be overloaded in unit test situations. The sniff allows for this.
-* The class-based file name rule may conflict with your PHPUnit configuration, therefore test classes are exempt from this rule.
-* No need to prefix your test classes/functions etc defined in the global namespace. As these are not executed by WordPress, there is no risk of naming collisions.
+* The class-based file name rule may conflict with your PHPUnit configuration; therefore, test classes are exempt from this rule.
+* No need to prefix your test classes/functions etc., defined in the global namespace. As WordPress does not execute these, there is no risk of naming collisions.
 
-In your WordPress application you may use a custom unit test base class.
+You may use a custom unit test base class in your WordPress application.
 
-The `custom_test_class_whitelist` property allows you to whitelist the names of additional test classes.
+The `custom_test_class_whitelist` property allows you to declare the names of additional test classes.
 
 It is recommended that you use the same lists for all sniffs which support this property.
 
@@ -235,10 +237,32 @@ It is recommended that you use the same lists for all sniffs which support this 
 <rule ref="WordPress.WP.GlobalVariablesOverride">
 	<properties>
 		<property name="custom_test_class_whitelist" type="array">
-			<element value="My_Plugin_TestCase"/>
-			<element value="My_Other_Plugin_TestCase"/>
+			<element value="My_Unit_TestCase"/>
+			<element value="My\Plugin\Integrations\TestCase"/>
 		</property>
 	</properties>
+</rule>
+```
+
+Note that test case classes imported via a `use` statement are not considered. The following will _not_ work:
+
+```php
+use My\Plugin\Integrations\TestCase;
+
+class MySpecificTest extends TestCase {
+```
+
+Instead, you'll need to do the following:
+
+```php
+class MySpecificTest extends My\Plugin\Integrations\TestCase {
+```
+
+Alternatively, you can use an `<exclude-pattern>` for the tests directory for the sniff in question. For example:
+
+```xml
+<rule ref="WordPress.Files.FileName">
+	<exclude-pattern>tests/</exclude-pattern>
 </rule>
 ```
 
