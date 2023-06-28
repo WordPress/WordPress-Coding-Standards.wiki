@@ -225,7 +225,7 @@ To that end, any classes which extend either `PHPUnit_Framework_TestCase`, `PHPU
 To be specific, at this moment, exceptions are made for the following:
 * Global Variable overrides in test classes: Sometimes WordPress global variables will need to be overloaded in unit test situations. The sniff allows for this.
 * The class-based file name rule may conflict with your PHPUnit configuration; therefore, test classes are exempt from this rule.
-* No need to prefix your test classes/functions etc., defined in the global namespace. As WordPress does not execute these, there is no risk of naming collisions.
+* No need to prefix your test classes/functions etc., defined in the global namespace. As these are not executed in the context of WordPress, there is no risk of naming collisions.
 
 You may use a custom unit test base class in your WordPress application.
 
@@ -244,9 +244,16 @@ It is recommended that you use the same lists for all sniffs which support this 
 </rule>
 ```
 
-Note that test case classes imported via a `use` statement are not considered. The following will _not_ work:
+Note that custom test case classes that aren't named `TestCase` or which are imported via a `use` statement are not considered. The following two examples will _not_ work:
 
 ```php
+use My\Plugin\Integrations\MyTestCase;
+
+class MySpecificTest extends MyTestCase {
+```
+
+```php
+namespace Foo;
 use My\Plugin\Integrations\TestCase;
 
 class MySpecificTest extends TestCase {
