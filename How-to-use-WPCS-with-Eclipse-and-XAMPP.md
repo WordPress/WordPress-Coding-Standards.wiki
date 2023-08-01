@@ -1,7 +1,6 @@
-
 ***
 
-### _If you are a WordPress theme/plugin developer who uses XAMPP, PHP, MySQL and Eclipse for development, these are the steps to use the WordPress Coding Standards along with PHP CodeSniffer in Eclipse._
+> If you are a WordPress theme/plugin developer who uses XAMPP, PHP, MySQL and Eclipse for development, these are the steps to use the WordPress Coding Standards along with PHP CodeSniffer in Eclipse.
 
 ***
 
