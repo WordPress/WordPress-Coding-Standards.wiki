@@ -14,7 +14,7 @@ Here you can learn things like how to:
    - [Setting up WPCS to work in Sublime Text](Setting-up-WPCS-to-work-in-Sublime-Text)
    - [Setting up WPCS to work in PHPStorm](https://www.jetbrains.com/help/phpstorm/wordpress-aware-coding-assistance.html#checking_code_with_code_sniffer) (external link)
    - [Setting up WPCS to work in Visual Studio](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
-   - [Setting up WPCS to work in Visual Studio with Remote-SSH](https://www.missionmike.dev/wordpress/setting-up-wordpress-coding-standards-wpcs-with-php_codesniffer-phpcs-in-vs-code-with-remote-ssh/) (external link)
+   - [Setting up WPCS to work in Visual Studio with Remote-SSH](https://www.missionmike.dev/blog/wordpress/wpcs-with-remote-ssh) (external link)
 - Run in CI
   - [Running in GitHub Actions](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Running-in-GitHub-Actions)
   - [Running in Travis](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Running-in-Travis)
