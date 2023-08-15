@@ -19,3 +19,4 @@ Here you can learn things like how to:
   - [Running in GitHub Actions](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Running-in-GitHub-Actions)
   - [Running in Travis](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Running-in-Travis)
 - [Upgrade Guide to WordPressCS 2.0.0 for Developers of external standards](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
+- [Learn about the project's history](Project-Timeline)
