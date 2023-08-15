@@ -20,3 +20,6 @@ Running in CI
 
 For developers
 * [Upgrading to WPCS 2.0.0](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
+
+Project History
+* [Project Timeline](Project-Timeline)
