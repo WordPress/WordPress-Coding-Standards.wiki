@@ -1,6 +1,6 @@
 IDE configuration
 * [Atom](Setting-up-WordPressCS-to-work-in-Atom)
-* [Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
+* [Eclipse with XAMPP](How-to-use-WordPressCS-with-Eclipse-and-XAMPP)
 * [Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
 
 Fixing violations
