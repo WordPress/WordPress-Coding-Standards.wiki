@@ -21,6 +21,7 @@ For ruleset maintainers
 
 For developers
 * [Upgrading to WordPressCS 2.0.0](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
+* [Upgrading to WordPressCS 3.0.0](Upgrade-Guide-to-WordPressCS-3.0.0-for-Developers-of-external-standards)
 
 Project History
 * [Project Timeline](Project-Timeline)
