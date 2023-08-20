@@ -22,7 +22,7 @@ class MyCustomSniff extends Sniff {}
 
 ### The `Sniff::$phpcsCommentTokens` property has been removed
 
-The property was only intended as a temporary workaround while WPCS still supported PHPCS < 3.2.3.
+The property was only intended as a temporary workaround while WordPressCS still supported PHP_CodeSniffer < 3.2.3.
 
 If you have sniffs which used this property, you will need to adjust them to use the PHPCS native property.
 Take note of the change from using the `type` array key to `code`.
@@ -57,7 +57,7 @@ class MyCustomSniff extends Sniff {
 
 ### Support for `@codingStandardsChangeSetting` has been removed
 
-If you extended WPCS classes/methods in your standard and used the `@codingStandardsChangeSetting` annotation in your unit tests, your unit tests may now fail.
+If you extended WordPressCS classes/methods in your standard and used the `@codingStandardsChangeSetting` annotation in your unit tests, your unit tests may now fail.
 
 You need to update these type of annotations to use the PHPCS 3.2.0+ `phpcs:set` syntax and for array properties, the PHPCS 3.3.0+ array syntax for `phpcs:set`.
 
@@ -98,16 +98,16 @@ class MyCustomSniff extends Sniff {
 
 ### PHPCSAliases file has been removed
 
-If you relied on the WPCS `PHPCSAliases` file to provide cross-version PHPCS support in the form of class aliases or the WPCS native class autoloader, you'll now need to implement your own solution for this.
+If you relied on the WordPressCS `PHPCSAliases` file to provide cross-version PHPCS support in the form of class aliases or the WordPressCS native class autoloader, you'll now need to implement your own solution for this.
 
-If you only support PHPCS > 3.1.0, neither the class aliases nor the WPCS native class autoloader should be needed.
+If you only support PHP_CodeSniffer > 3.1.0, neither the class aliases nor the WordPressCS native class autoloader should be needed.
 
 
-### Support for the WPCS native whitelist comments is deprecated
+### Support for the WordPressCS native selective ignore comments is deprecated
 
-The `WordPressCS\WordPress\Sniff::has_whitelist_comment()` method, which supported the WPCS native whitelist comments, has been deprecated and will be removed in WPCS 3.0.0.
+The `WordPressCS\WordPress\Sniff::has_whitelist_comment()` method, which supported the WordPressCS native ignore comments, has been deprecated and will be removed in WordPressCS 3.0.0.
 
-If any of your sniffs added whitelist comments and relied on the WPCS `WordPressCS\WordPress\Sniff::has_whitelist_comment()` method to recognize these, you'll need to encourage your users to switch over to using the [PHPCS native selective ignore annotations](https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.2.0) as introduced in `PHP_CodeSniffer` 3.2.0, or implement your own solution.
+If any of your sniffs added ignore comments and relied on the WordPressCS `WordPressCS\WordPress\Sniff::has_whitelist_comment()` method to recognize these, you'll need to encourage your users to switch over to using the [PHPCS native selective ignore annotations](https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.2.0) as introduced in `PHP_CodeSniffer` 3.2.0, or implement your own solution.
 
 
 ### PHPCSHelper class
@@ -117,4 +117,4 @@ The `WordPressCS\WordPress\PHPCSHelper` class remains in place as a cross-versio
 
 ### Upgrading to PHP_CodeSniffer 3.x
 
-See the PHPCS [Version 3 Upgrade Guide](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Version-3.0-Upgrade-Guide) and the [various changelogs](https://github.com/squizlabs/PHP_CodeSniffer/releases) for the PHPCS versions since, for more information.
+See the PHP_CodeSniffer [Version 3 Upgrade Guide](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Version-3.0-Upgrade-Guide) and the [various changelogs](https://github.com/squizlabs/PHP_CodeSniffer/releases) for the PHPCS versions since, for more information.
