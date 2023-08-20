@@ -11,7 +11,7 @@ Here you can learn things like how to:
 - Set up your IDE to work with PHPCS & WPCS
    - [Setting up WordPressCS to work in Atom](Setting-up-WordPressCS-to-work-in-Atom)
    - [Setting up WPCS when using Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
-   - [Setting up WPCS to work in Sublime Text](Setting-up-WPCS-to-work-in-Sublime-Text)
+   - [Setting up WordPressCS to work in Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
    - [Setting up WPCS to work in PHPStorm](https://www.jetbrains.com/help/phpstorm/wordpress-aware-coding-assistance.html#checking_code_with_code_sniffer) (external link)
    - [Setting up WPCS to work in Visual Studio](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
    - [Setting up WPCS to work in Visual Studio with Remote-SSH](https://www.missionmike.dev/blog/wordpress/wpcs-with-remote-ssh) (external link)
