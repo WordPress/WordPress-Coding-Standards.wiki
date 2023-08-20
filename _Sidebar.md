@@ -3,9 +3,6 @@ IDE configuration
 * [Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
 * [Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
 
-Custom ruleset tweaks
-* [Customizable sniff properties](Customizable-sniff-properties)
-
 Fixing violations
 * [Fixing errors for input data](Fixing-errors-for-input-data)
 * [Sanitizing array input data](Sanitizing-array-input-data)
@@ -17,6 +14,10 @@ Ignoring violations
 Running in CI
 * [Running in GitHub Actions](Running-in-GitHub-Actions)
 * [Running in Travis](Running-in-Travis)
+
+For ruleset maintainers
+* [Customizable sniff properties](Customizable-sniff-properties)
+* [Upgrading to WordPressCS 3.0.0](Upgrade-Guide-to-WordPressCS-3.0.0-for-ruleset-maintainers)
 
 For developers
 * [Upgrading to WordPressCS 2.0.0](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
