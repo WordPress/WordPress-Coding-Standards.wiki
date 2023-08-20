@@ -54,7 +54,7 @@ Then, add that function to the list of custom sanitizing functions:
     </rule>
 ```
 
-WPCS will now automatically recognize that your input is being sanitized.
+WordPressCS will now automatically recognize that your input is being sanitized.
 
 ## Refactoring to sanitize smaller bits
 
