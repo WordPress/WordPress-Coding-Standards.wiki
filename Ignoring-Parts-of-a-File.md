@@ -1,4 +1,4 @@
-Sometimes, a code block will be flagged by PHPCS with a violation you wish to ignore. An example of this could be a variable which is sanitized or escaped elsewhere before being used or output.
+Sometimes, a code block will be flagged by PHPCS with a violation you wish to ignore. An example of this could be a variable that is sanitized or escaped elsewhere before being used or output.
 
 PHPCS allows you to ignore specific errors for a line or block of code. See: https://github.com/squizlabs/PHP_CodeSniffer/wiki/Advanced-Usage#ignoring-parts-of-a-file
 
