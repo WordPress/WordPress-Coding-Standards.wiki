@@ -18,7 +18,8 @@ Here you can learn things like how to:
 - Run in CI
   - [Running in GitHub Actions](Running-in-GitHub-Actions)
   - [Running in Travis](Running-in-Travis)
-- [Upgrade Guide to WordPressCS 3.0.0 for ruleset maintainers](Upgrade-Guide-to-WordPressCS-3.0.0-for-ruleset-maintainers)
-- [Upgrade Guide to WordPressCS 3.0.0 for Developers of external standards](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
-- [Upgrade Guide to WordPressCS 2.0.0 for Developers of external standards](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
+- Upgrade guides
+  - [Upgrade Guide to WordPressCS 3.0.0 for ruleset maintainers](Upgrade-Guide-to-WordPressCS-3.0.0-for-ruleset-maintainers)
+  - [Upgrade Guide to WordPressCS 3.0.0 for Developers of external standards](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
+  - [Upgrade Guide to WordPressCS 2.0.0 for Developers of external standards](Upgrade-Guide-to-WordPressCS-2.0.0-for-Developers-of-external-standards)
 - [Learn about the project's history](Project-Timeline)
