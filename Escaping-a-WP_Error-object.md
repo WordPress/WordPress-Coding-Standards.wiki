@@ -10,20 +10,20 @@ WordPressCS will give you an error like:
 
 > Expected next thing to be an escaping function, not $foo.
 
-If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you could whitelist the call to `wp_die()` so that WordPressCS will ignore it, like this:
+If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you can use the `phpcs:ignore` comment, so that WordPressCS will ignore it, like this:
 
 ```php
 wp_die( $foo ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $foo is escaped before being passed in.
 ```
 
-However, usually you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` objects. So you'd have to create your own custom function, like this:
+However, usually, you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` objects. So you'd have to create your own custom function, like this:
 
 ```php
 /**
  * Escape a WP_Error object for passing directly to wp_die().
  *
  * The wp_die() function accepts an WP_Error object as the first parameter, but it
- * does not escape it's contents before printing it out to the user. By passing
+ * does not escape its contents before printing it out to the user. By passing
  * the object through this function before giving it to wp_die(), the potential for
  * XSS should be avoided.
  *
