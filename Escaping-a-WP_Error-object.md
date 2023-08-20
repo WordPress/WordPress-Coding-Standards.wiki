@@ -6,17 +6,17 @@ if ( is_wp_error( $foo ) ) {
 }
 ```
 
-WPCS will tell give you an error like:
+WordPressCS will give you an error like:
 
 > Expected next thing to be an escaping function, not $foo.
 
-If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you could just whitelist the call to `wp_die()` so that WPCS will ignore it, like this:
+If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you could whitelist the call to `wp_die()` so that WordPressCS will ignore it, like this:
 
 ```php
 wp_die( $foo ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $foo is escaped before being passed in.
 ```
 
-However, usually you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` object. So you'd have to create your own custom function, like this:
+However, usually you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` objects. So you'd have to create your own custom function, like this:
 
 ```php
 /**
@@ -71,7 +71,7 @@ Then you could escape the `WP_Error` object like this:
     wp_die( my_prefix_escape_wp_error( $foo ) );
 ```
 
-Of course, WPCS won't recognize this as an escaping function unless you modify your custom PHPCS ruleset like so:
+Of course, WordPressCS won't recognize this as an escaping function unless you modify your custom PHPCS ruleset like so:
 
 ```xml
 	<rule ref="WordPress.Security.EscapeOutput">
