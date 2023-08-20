@@ -1,10 +1,10 @@
 If you are a WordPress theme/plugin developer who uses XAMPP, PHP, MySQL, and Eclipse for development, these are the steps to use the WordPress Coding Standards along with PHP CodeSniffer in Eclipse.
 
-## ⚠️ Note from the maintainers ⚠️
-
-The PEAR is not the officially supported way of installing WordPressCS, or PHP_CodeSniffer. PHP_CodeSniffer will stop supporting PEAR install with version 4.
-
-We do recommend local Composer installation of WordPressCS. The following guide will install the older version of PHP_CodeSniffer, and WordPressCS, so take it with a grain of salt.
+> ## ⚠️ Note from the WordPressCS maintainers ⚠️
+> 
+> PEAR is not the officially supported way of installing WordPressCS. PHP_CodeSniffer has already announced it will stop supporting installation via PEAR in version 4.0.
+> 
+> We do recommend local Composer installation of WordPressCS. The following guide will install an older version of PHP_CodeSniffer and WordPressCS, so take it with a grain of salt.
 
 ### **Step 1. Install the latest PHP CodeSniffer in XAMPP**
 
