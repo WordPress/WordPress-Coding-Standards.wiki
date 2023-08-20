@@ -1,4 +1,4 @@
-- Install PHP Sniffer and WordPress Coding Standards per the [installation instructions in the readme](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/develop/README.md#installation).
+- Install PHP_CodeSniffer and the WordPress Coding Standards per the [installation instructions for a global install in the readme](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/develop/README.md#installation).
 - Install [linter-phpcs](https://atom.io/packages/linter-phpcs) via Atom's package manager.
 - Run `which phpcs` to get your `phpcs` executable path.
 - Open the linter-phpcs package settings; enter your `phpcs` executable path and one of the coding standards specified above (e.g. `WordPress`, etc.).

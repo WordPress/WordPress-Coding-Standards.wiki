@@ -1,5 +1,5 @@
 IDE configuration
-* [Atom](Setting-up-WPCS-to-work-in-Atom)
+* [Atom](Setting-up-WordPressCS-to-work-in-Atom)
 * [Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
 * [Sublime Text](Setting-up-WPCS-to-work-in-Sublime-Text)
 

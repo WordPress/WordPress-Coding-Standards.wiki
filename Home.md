@@ -9,7 +9,7 @@ Here you can learn things like how to:
    - [Escape a `WP_Error` object](Escaping-a-WP_Error-object).
 - And if all else fails, [you can ignore parts of a file](Ignoring-Parts-of-a-File).
 - Set up your IDE to work with PHPCS & WPCS
-   - [Setting up WPCS to work in Atom](Setting-up-WPCS-to-work-in-Atom)
+   - [Setting up WordPressCS to work in Atom](Setting-up-WordPressCS-to-work-in-Atom)
    - [Setting up WPCS when using Eclipse with XAMPP](How-to-use-WPCS-with-Eclipse-and-XAMPP)
    - [Setting up WPCS to work in Sublime Text](Setting-up-WPCS-to-work-in-Sublime-Text)
    - [Setting up WPCS to work in PHPStorm](https://www.jetbrains.com/help/phpstorm/wordpress-aware-coding-assistance.html#checking_code_with_code_sniffer) (external link)
