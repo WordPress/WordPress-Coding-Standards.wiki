@@ -5,7 +5,7 @@ There are several different sniffs that will flag code that uses input data (the
 If you have the following code:
 
 ```php
-if ( 'Yes' === $_POST['auth_step'] ) ) { // ...
+if ( 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
 You'll get an error about a non-validated input variable. You might get the following errors:
@@ -20,7 +20,7 @@ Our focus right now is that "non-validated input variable" error. What does that
 WordPressCS is asking you to *validate* that the `auth_step` key even exists in the `$_POST` array. To fix that error, you'd modify your code to look like this:
 
 ```php
-if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) { // ...
+if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
 Any time that you are accessing input data, you need to first validate that the data you want was really included in the request. That's what this error is for.
@@ -28,7 +28,7 @@ Any time that you are accessing input data, you need to first validate that the 
 In addition to `isset()` you could also use `empty()` to validate the data. That allows you to check that the value is sent and isn't empty at the same time:
 
 ```php
-if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) { // ...
+if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
 This is sometimes useful.
