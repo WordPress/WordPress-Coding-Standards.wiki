@@ -655,6 +655,7 @@ The above properties allow you to add the names of these functions to the list o
 		<property name="customEscapingFunctions" type="array">
 			<element value="prefix_escape_form_value"/>
 			<element value="prefix_escape_form_id"/>
+			<element value="\QualifiedExample\Namespaced\ClassName::staticMethod"/>
 		</property>
 		<property name="customAutoEscapedFunctions" type="array">
 			<element value="prefix_get_escaped_value"/>
