@@ -13,8 +13,8 @@ Here you can learn things like how to:
    - [Setting up WordPressCS when using Eclipse with XAMPP](How-to-use-WordPressCS-with-Eclipse-and-XAMPP)
    - [Setting up WordPressCS to work in Sublime Text](Setting-up-WordPressCS-to-work-in-Sublime-Text)
    - [Setting up WordPressCS to work in PHPStorm](https://www.jetbrains.com/help/phpstorm/wordpress-aware-coding-assistance.html#checking_code_with_code_sniffer) (external link)
-   - [Setting up WordPressCS to work in Visual Studio](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
-   - [Setting up WordPressCS to work in Visual Studio with Remote-SSH](https://www.missionmike.dev/blog/wordpress/wpcs-with-remote-ssh) (external link)
+   - [Setting up WordPressCS to work in Visual Studio Code](https://tommcfarlin.com/php-codesniffer-in-visual-studio-code/) (external link)
+   - [Setting up WordPressCS to work in Visual Studio Code with Remote-SSH](https://www.missionmike.dev/blog/wordpress/wpcs-with-remote-ssh) (external link)
 - Run in CI
   - [Running in GitHub Actions](Running-in-GitHub-Actions)
   - [Running in Travis](Running-in-Travis)
