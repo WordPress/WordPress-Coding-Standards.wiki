@@ -9,7 +9,7 @@ You can run PHPCS automatically whenever a new commit is pushed to your reposito
 ```yml
 name: PHPCS check
 on:
-  push
+  push:
   pull_request:
   # Allow manually triggering the workflow.
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
         uses: "shivammathur/setup-php@v2"
         with:
           php-version: 'latest'
-          ini-values: memory_limit=1G'
+          ini-values: 'memory_limit=1G'
           coverage: none
           tools: cs2pr
 
