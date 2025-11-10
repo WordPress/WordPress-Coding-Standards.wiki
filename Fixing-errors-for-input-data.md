@@ -1,6 +1,8 @@
 There are several different sniffs that will flag code that uses input data (the `$_POST`, `$_GET`, and `$_REQUEST` superglobal variables, etc.). This page explains what these errors mean, and gives some examples of how to fix them.
 
-## Validation
+## Validating received input
+
+When accessing input data from a superglobal array, you need to first verify that the array key you're trying to access exists. This prevents issues with undefined array keys and ensures the code handles missing input gracefully.
 
 If you have the following code:
 
@@ -8,30 +10,45 @@ If you have the following code:
 if ( 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
-You'll get an error about a non-validated input variable. You might get the following errors:
+You should see the following error:
 
 ```
- WARNING | Detected access of super global var $_POST,probably need manual inspection.
- ERROR   | Detected usage of a non-validated input variable: $_POST 
+ ERROR | Detected usage of a possibly undefined superglobal array index: $_POST['auth_step']. Check that the array index exists before using it.
 ```
 
-Our focus right now is that "non-validated input variable" error. What does that mean?
+To fix this error, you need to check that the `auth_step` key exists in the `$_POST` array before accessing it. The sniff recognizes several approaches, which are documented below. Understanding the differences between these methods and choosing the appropriate one for your use case is left to the developer.
 
-WordPressCS is asking you to *validate* that the `auth_step` key even exists in the `$_POST` array. To fix that error, you'd modify your code to look like this:
+### Using `isset()`
 
 ```php
 if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
-Any time that you are accessing input data, you need to first validate that the data you want was really included in the request. That's what this error is for.
-
-In addition to `isset()` you could also use `empty()` to validate the data. That allows you to check that the value is sent and isn't empty at the same time:
+### Using `empty()`
 
 ```php
 if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
-This is sometimes useful.
+### Using `array_key_exists()`
+
+```php
+if ( array_key_exists( 'auth_step', $_POST ) && 'Yes' === $_POST['auth_step'] ) { // ...
+```
+
+### Using the null coalesce operator `??`
+
+```php
+$_POST['auth_step'] = $_POST['auth_step'] ?? '';
+if ( 'Yes' === $_POST['auth_step'] ) { // ...
+```
+
+### Using the null coalesce assignment operator `??=` (PHP 7.4+)
+
+```php
+$_POST['auth_step'] ??= '';
+if ( 'Yes' === $_POST['auth_step'] ) { // ...
+```
 
 ## Slashing
 
