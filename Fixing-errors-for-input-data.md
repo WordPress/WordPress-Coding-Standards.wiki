@@ -43,13 +43,6 @@ $auth_step = $_POST['auth_step'] ?? '';
 if ( 'Yes' === $auth_step ) { // ...
 ```
 
-### Using the null coalesce assignment operator `??=` (PHP 7.4+)
-
-```php
-$_POST['auth_step'] ??= ''; // Assigning to $_POST is bad practice. Used here only to illustrate what the sniff supports.
-if ( 'Yes' === $_POST['auth_step'] ) { // ...
-```
-
 ## Slashing
 
 Let's look at another example:
