@@ -39,14 +39,14 @@ if ( array_key_exists( 'auth_step', $_POST ) && 'Yes' === $_POST['auth_step'] ) 
 ### Using the null coalesce operator `??`
 
 ```php
-$_POST['auth_step'] = $_POST['auth_step'] ?? '';
-if ( 'Yes' === $_POST['auth_step'] ) { // ...
+$auth_step = $_POST['auth_step'] ?? '';
+if ( 'Yes' === $auth_step ) { // ...
 ```
 
 ### Using the null coalesce assignment operator `??=` (PHP 7.4+)
 
 ```php
-$_POST['auth_step'] ??= '';
+$_POST['auth_step'] ??= ''; // Assigning to $_POST is bad practice. Used here only to illustrate what the sniff supports.
 if ( 'Yes' === $_POST['auth_step'] ) { // ...
 ```
 
