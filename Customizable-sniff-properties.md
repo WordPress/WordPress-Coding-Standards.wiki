@@ -43,7 +43,7 @@ WordPressCS also uses a number of upstream sniffs.
   * [WordPress.WhiteSpace.ControlStructureSpacing: blank lines at the start and end of control structures](#wordpresswhitespacecontrolstructurespacing-blank-lines-at-the-start-and-end-of-control-structures)
   * [WordPress.WhiteSpace.ControlStructureSpacing: blank lines after control structures](#wordpresswhitespacecontrolstructurespacing-blank-lines-after-control-structures)
   * [WordPress.WhiteSpace.ControlStructureSpacing: space before colon in alternative syntax](#wordpresswhitespacecontrolstructurespacing-space-before-colon-in-alternative-syntax)
-  * [WordPress.Arrays.ArrayDeclarationSpacing: forcing single item associative arrays to be multi-line](#wordpressarraysarraydeclarationspacing-forcing-single-item-associative-arrays-to-be-multi-line)
+  * [WordPress.Arrays.ArrayDeclarationSpacing: forcing single item arrays with explicit keys to be multi-line](#wordpressarraysarraydeclarationspacing-forcing-single-item-arrays-with-explicit-keys-to-be-multi-line)
   * [WordPress.Arrays.MultipleStatementAlignment: allow for new lines](#wordpressarraysmultiplestatementalignment-allow-for-new-lines)
   * [WordPress.Arrays.MultipleStatementAlignment: allow non-exact alignment](#wordpressarraysmultiplestatementalignment-allow-non-exact-alignment)
   * [WordPress.Arrays.MultipleStatementAlignment: maximum column](#wordpressarraysmultiplestatementalignment-maximum-column)
@@ -655,6 +655,7 @@ The above properties allow you to add the names of these functions to the list o
 		<property name="customEscapingFunctions" type="array">
 			<element value="prefix_escape_form_value"/>
 			<element value="prefix_escape_form_id"/>
+			<element value="\QualifiedExample\Namespaced\ClassName::staticMethod"/>
 		</property>
 		<property name="customAutoEscapedFunctions" type="array">
 			<element value="prefix_get_escaped_value"/>
@@ -800,16 +801,16 @@ You can change this requirement by setting the `space_before_colon` property. Al
 <p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
-### WordPress.Arrays.ArrayDeclarationSpacing: forcing single item associative arrays to be multi-line
+### WordPress.Arrays.ArrayDeclarationSpacing: forcing single item arrays with explicit keys to be multi-line
 
 | Property name                                      | Type | Default: | Available since: |
 |----------------------------------------------------|------|----------|------------------|
 | `allow_single_item_single_line_associative_arrays` | bool | `true`   | 0.14.0           |
 
-Since WordPressCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any associative array was multi-line.
-In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item associative arrays and the sniff has been adjusted accordingly. This change is included in WordPressCS since version 0.14.0.
+Since WordPressCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any array with explicit keys was multi-line.
+In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item arrays with explicit keys and the sniff has been adjusted accordingly. This change is included in WordPressCS since version 0.14.0.
 
-By setting the `allow_single_item_single_line_associative_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all associative arrays, independently of the number of array items.
+By setting the `allow_single_item_single_line_associative_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all arrays with explicit keys, independently of the number of array items.
 
 ```xml
 <rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
