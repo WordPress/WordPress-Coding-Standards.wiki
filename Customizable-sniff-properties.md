@@ -802,17 +802,17 @@ You can change this requirement by setting the `space_before_colon` property. Al
 
 ### WordPress.Arrays.ArrayDeclarationSpacing: forcing single item arrays with explicit keys to be multi-line
 
-| Property name                                                                    | Type | Default: | Available since: |
-|----------------------------------------------------------------------------------|------|----------|------------------|
-| `allow_single_item_single_line_explicit_key_arrays`                              | bool | `true`   | 3.4.0            |
-| `allow_single_item_single_line_associative_arrays` (deprecated since WPCS 3.4.0) | bool | `true`   | 0.14.0           |
+| Property name                                       | Type | Default: | Available since: | Deprecated since: |
+|-----------------------------------------------------|------|----------|------------------|-------------------|
+| `allow_single_item_single_line_associative_arrays`  | bool | `true`   | 0.14.0           | 3.4.0             |
+| `allow_single_item_single_line_explicit_key_arrays` | bool | `true`   | 3.4.0            |                   |
+
+> :point_right: The property was renamed in WordPressCS 3.4.0 and the old `allow_single_item_single_line_associative_arrays` property will be removed in WordPressCS 4.0.0.
 
 Since WordPressCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any array with explicit keys was multi-line.
 In August 2017, the WP Core handbook has been adjusted to only demand this for multi-item arrays with explicit keys and the sniff has been adjusted accordingly. This change is included in WordPressCS since version 0.14.0.
 
 By setting the `allow_single_item_single_line_explicit_key_arrays` property to `false`, the sniff will revert to its original behaviour and continue to demand multi-line formatting for all arrays with explicit keys, independently of the number of array items.
-
-> **Note:** The `allow_single_item_single_line_associative_arrays` property has been renamed to `allow_single_item_single_line_explicit_key_arrays` in WordPressCS 3.4.0. The old property name is deprecated and will be removed in 4.0.0.
 
 ```xml
 <rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
