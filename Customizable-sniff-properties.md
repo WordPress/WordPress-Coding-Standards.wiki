@@ -802,8 +802,8 @@ You can change this requirement by setting the `space_before_colon` property. Al
 
 ### WordPress.Arrays.ArrayDeclarationSpacing: forcing single item arrays with explicit keys to be multi-line
 
-| Property name                                          | Type | Default: | Available since: |
-|--------------------------------------------------------|------|----------|------------------|
+| Property name                                       | Type | Default: | Available since: |
+|-----------------------------------------------------|------|----------|------------------|
 | `allow_single_item_single_line_explicit_key_arrays` | bool | `true`   | 3.4.0            |
 
 Since WordPressCS 0.11.0, the `WordPress.Arrays.ArrayDeclarationSpacing` sniff contained a check that any array with explicit keys was multi-line.
